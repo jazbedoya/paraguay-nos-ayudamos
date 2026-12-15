@@ -152,6 +152,16 @@ create table if not exists public.ofertas (
   resuelto_en    timestamptz
 );
 
+-- Ofertas públicas: quien ofrece ayuda puede pedir que su oferta se publique con su contacto.
+-- publicar  = la persona lo pidió y dio su permiso en el formulario.
+-- publicado = se muestra en la app. Se activa sola al enviarla si tiene nombre y ciudad y no parece
+--             publicidad o estafa; se apaga sola con 3 reportes. No hace falta un moderador.
+alter table public.ofertas add column if not exists publicar  boolean not null default false;
+alter table public.ofertas add column if not exists publicado boolean not null default false;
+alter table public.ofertas drop constraint if exists ofertas_publicado_con_permiso;
+alter table public.ofertas add constraint ofertas_publicado_con_permiso check (not publicado or publicar);
+create index if not exists ofertas_pub_idx on public.ofertas (recibido desc) where publicado;
+
 create table if not exists public.reportes (
   id             text primary key,
   recibido       timestamptz not null default now(),
@@ -303,7 +313,8 @@ returns json language sql stable security definer set search_path = public as $$
                                         'detalle', detalle, 'fuente', fuente, 'fuente_url', fuente_url, 'verificado', verificado,
                                         'departamentos', array_to_string(departamentos, ', '))
                       order by cat, nombre)
-      from public.puntos where publicado), '[]'::json),
+      from public.puntos where publicado
+        and not (cat = 'cajero' and estado = 'reporte' and actualizado < now() - interval '6 hours')), '[]'::json),
     'canales', coalesce((
       select json_agg(json_build_object('id', id, 'grupo', grupo, 'nombre', nombre, 'detalle', detalle,
                                         'tel', tel, 'url', url, 'fuente', fuente,
@@ -315,6 +326,13 @@ returns json language sql stable security definer set search_path = public as $$
                                         'estado', estado, 'origen', origen,
                                         'departamentos', array_to_string(departamentos, ', ')) order by fecha desc)
       from (select * from public.noticias where publicado and fecha > now() - interval '10 days' order by fecha desc limit 40) n), '[]'::json),
+    'ofertas', coalesce((
+      select json_agg(json_build_object('id', id, 'ofrece', ofrece, 'detalle', detalle, 'departamento', departamento, 'ciudad', ciudad,
+                                        'disponibilidad', disponibilidad, 'nombre', nombre, 'contacto', contacto,
+                                        'fecha', to_char(recibido at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"')) order by recibido desc)
+      from (select * from public.ofertas
+            where publicar and publicado and estado_gestion not in ('resuelto','descartado') and recibido > now() - interval '14 days'
+            order by recibido desc limit 200) o), '[]'::json),
     'deptos', coalesce((
       select json_agg(json_build_object('nombre', nombre, 'emergencia', emergencia, 'nota', nota, 'fuente_url', fuente_url) order by nombre)
       from public.departamentos), '[]'::json),
@@ -388,14 +406,32 @@ begin
             public.texto(datos ->> 'ciudad', 60), public.texto(datos ->> 'barrio', 80), public.texto(datos ->> 'nombre', 60),
             v_contacto, public.texto(datos ->> 'comentario', 300));
   elsif v_tipo = 'oferta' then
-    insert into public.ofertas (id, departamento, ofrece, detalle, ciudad, disponibilidad, nombre, contacto, comentario)
+    insert into public.ofertas (id, departamento, ofrece, detalle, ciudad, disponibilidad, nombre, contacto, comentario, publicar)
     values (v_id, v_depto, public.texto(datos ->> 'ofrece', 200), public.texto(datos ->> 'detalle', 120),
             public.texto(datos ->> 'ciudad', 60), public.texto(datos ->> 'disponibilidad', 40), public.texto(datos ->> 'nombre', 60),
-            v_contacto, public.texto(datos ->> 'comentario', 300));
+            v_contacto, public.texto(datos ->> 'comentario', 300), coalesce(datos ->> 'publicar', '') = 'true');
+    -- Publicación automática: con permiso, nombre y ciudad, y sin enlaces ni palabras típicas de estafas.
+    update public.ofertas o set publicado = true
+     where o.id = v_id and o.publicar and o.nombre <> '' and o.ciudad <> ''
+       and (o.ofrece || ' ' || o.detalle || ' ' || o.nombre || ' ' || o.ciudad) !~* '(https?:|www\.|\.com|\.net|\.py/|t\.me|pr[eé]stamo|cr[eé]dito|inversi[oó]n|cripto|bitcoin|gan[aá] dinero|casino|apuesta)';
   else
     insert into public.reportes (id, departamento, punto_id, punto_nombre, motivo, texto, contacto)
     values (v_id, v_depto, public.texto(datos ->> 'punto_id', 40), public.texto(datos ->> 'punto_nombre', 160),
             public.texto(datos ->> 'motivo', 80), public.texto(datos ->> 'texto', 300), v_contacto);
+    -- Una oferta con 3 reportes se oculta sola.
+    if (datos ->> 'punto_id') like 'oferta:%' then
+      update public.ofertas o set publicado = false
+       where 'oferta:' || o.id = datos ->> 'punto_id'
+         and (select count(*) from public.reportes r where r.punto_id = datos ->> 'punto_id') >= 3;
+    end if;
+    -- Aviso de cajero: se publica al instante como "reporte ciudadano" y vence a las 6 horas.
+    if (datos ->> 'punto_id') = 'cajero' and v_depto <> '' and length(public.texto(datos ->> 'punto_nombre', 160)) >= 3 then
+      insert into public.puntos (id, publicado, cat, nombre, estado, operativo, detalle, fuente, verificado, verificado_por, departamentos)
+      values ('k-' || lower(substr(v_id, 3)), true, 'cajero', public.texto(datos ->> 'punto_nombre', 160), 'reporte',
+              case when (datos ->> 'motivo') ilike '%entrega dinero%' then 'si' when (datos ->> 'motivo') ilike '%no tiene dinero%' then 'parcial' else 'no' end,
+              'Lo avisó una persona desde la app. Nadie lo verificó.', 'Reporte ciudadano',
+              to_char(now() at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"'), 'aviso ciudadano', array[v_depto]);
+    end if;
   end if;
   return json_build_object('ok', true, 'id', v_id);
 end $$;

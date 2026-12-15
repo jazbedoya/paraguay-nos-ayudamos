@@ -99,6 +99,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 .news a.n small{display:block;font-size:13.5px;color:var(--mut);margin-top:5px}
 .news a.n small em{font-style:normal;color:var(--blue);text-decoration:underline}
 .nnew{display:inline-block;background:var(--emer);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 7px;margin-right:6px;vertical-align:2px}
+.of h3{margin:4px 0 2px;font-size:18px}
+.of .who{font-size:16px;font-weight:600;margin-top:6px}
+#depOf{width:100%;margin-top:8px;text-align:left}
 .dep{margin-bottom:16px}
 .dep label{font-weight:700;font-size:18px}
 .dep select{width:100%;min-height:48px;margin-top:6px;border:1.5px solid var(--blue);border-radius:12px;background:var(--card);padding:6px 12px;font-size:17px;font-weight:600}
@@ -124,10 +127,11 @@ button,input,select,textarea{font:inherit;color:inherit}
     <select id="dep"></select>
     <div id="depInfo"></div>
     <div class="depsum" id="depSum"></div>
+    <button class="btn" type="button" id="depOf" data-go-of></button>
   </div>
 
   <div class="need">
-    <a class="n1" href="#necesito">Necesito ayuda<small>Agua, comida, remedios, traslado</small></a>
+    <a class="n1" href="#necesito">Necesito ayuda<small>Ver quién ofrece ayuda cerca</small></a>
     <a class="n2" href="#puedo">Puedo ayudar<small>Ofrecer transporte, techo, tiempo</small></a>
   </div>
 
@@ -135,7 +139,7 @@ button,input,select,textarea{font:inherit;color:inherit}
   <div class="q" id="quick"></div>
 
   <div class="sec"><h3>Últimas noticias</h3><span class="mut" id="newsAt"></span></div>
-  <p class="mut" id="newsScope">Se actualizan solas. Las carga un sistema automático desde fuentes oficiales y medios; el equipo las revisa después.</p>
+  <p class="mut" id="newsScope">Se actualizan solas. Las carga un sistema automático desde fuentes oficiales y medios. Confirmá siempre en la fuente.</p>
   <div class="card news" id="news"></div>
   <button class="btn hide" type="button" id="newsMore" style="width:100%;margin-top:8px">Ver más noticias</button>
 
@@ -221,18 +225,19 @@ textarea.in{min-height:84px;resize:vertical}
 </style>
 <section class="view wrap hide" id="v-necesito" aria-label="Necesito ayuda">
   <h2>Necesito ayuda</h2>
-  <p class="mut">Tu pedido lo ve solo el equipo de moderación, que lo deriva a organizaciones que coordinan la ayuda. No se publica.</p>
-  <div class="warnbox hide" id="demoN">Versión de prueba: este formulario todavía no está conectado a la central de moderación. Si necesitás ayuda ahora, llamá a los números de emergencia o acercate a tu refugio.</div>
+  <p class="mut">Acá ves a las personas que ofrecen ayuda, con su ciudad y su teléfono, para escribirles directo. Tus datos no se publican: vos elegís a quién contactar.</p>
+  <div class="warnbox hide" id="demoN">Versión de prueba: las ofertas de ayuda aparecen cuando la app está conectada. Si necesitás ayuda ahora, llamá a los números de emergencia o acercate a tu refugio.</div>
+  <p><button class="btn" type="button" data-go-of id="necOf"></button></p>
   <div id="gateN">
     <p><b>¿Hay peligro para la vida ahora?</b> (agua que sube, alguien herido, atrapado o sin poder respirar)</p>
     <div class="gate">
       <button class="btn" type="button" id="gYes" style="background:#B3261E;border-color:#B3261E;color:#fff">Sí, hay peligro ahora</button>
-      <button class="btn" type="button" id="gNo">No, necesito otra ayuda</button>
+      <button class="btn" type="button" id="gNo">No, busco quién me ayude</button>
     </div>
   </div>
   <div id="urgN" class="hide">
     <div class="sos"><p>Llamá ya. No esperes a este formulario.</p><div class="g"><a href="tel:911">911<span>Policía y emergencias</span></a><a href="tel:132">132<span>Bomberos</span></a><a href="tel:141">141<span>Ambulancia</span></a></div></div>
-    <button class="btn" type="button" id="toFormN">Después, completar el pedido</button>
+    <button class="btn" type="button" id="toFormN">Después, ver quién ofrece ayuda</button>
   </div>
   <form id="fN" class="hide" novalidate>
     <fieldset><legend>¿Qué necesitás?</legend>
@@ -266,13 +271,18 @@ textarea.in{min-height:84px;resize:vertical}
     <p class="mut" id="errN" role="alert"></p>
   </form>
   <div id="doneN" class="hide" role="status"></div>
-</section>
 
+  <div class="sec" id="ofSec"><h3>Personas que ofrecen ayuda</h3></div>
+  <p class="mut" id="ofScope"></p>
+  <div class="safe" style="margin:10px 0">Son ofertas de personas voluntarias, publicadas por ellas mismas y bajo su responsabilidad. Nadie las verificó. La ayuda es gratis: no pagues ni des claves o datos bancarios. Encontrate en un lugar público y avisale a alguien de confianza. Si algo te parece raro, tocá Reportar: con 3 reportes la oferta se oculta sola.</div>
+  <div id="ofList"></div>
+  <p class="mut" style="margin-top:14px">También podés buscar <a href="#mapa">agua, refugios, comida y salud en el Mapa de ayuda</a>.</p>
+</section>
 <section class="view wrap hide" id="v-puedo" aria-label="Puedo ayudar">
   <h2>Puedo ayudar</h2>
-  <p class="mut">Contanos qué podés ofrecer. Te conectamos con organizaciones que coordinan la ayuda de forma segura.</p>
-  <div class="warnbox hide" id="demoP">Versión de prueba: este formulario todavía no está conectado a la central de moderación.</div>
-  <div class="safe" style="margin:10px 0">No vayas por tu cuenta a zonas inundadas ni a buscar a personas. Esperá que una organización te asigne una tarea segura.</div>
+  <p class="mut">Contanos cómo podés ayudar y de qué ciudad sos. Tu oferta se publica con tu nombre, ciudad y teléfono para que quien necesite te escriba directo.</p>
+  <div class="warnbox hide" id="demoP">Versión de prueba: este formulario todavía no está conectado.</div>
+  <div class="safe" style="margin:10px 0">No entres a zonas inundadas. Coordiná la entrega en un lugar seguro y público, y nunca pidas ni aceptes dinero por ayudar.</div>
   <form id="fP" novalidate>
     <fieldset><legend>¿Qué podés ofrecer?</legend>
       <div class="opts">
@@ -292,14 +302,15 @@ textarea.in{min-height:84px;resize:vertical}
       <div><label class="l" for="pDep">Departamento</label><select class="in" id="pDep" name="departamento"></select></div>
       <div><label class="l" for="pDisp">¿Cuándo?</label><select class="in" id="pDisp" name="disponibilidad"><option>Hoy</option><option>Esta semana</option><option>Fines de semana</option><option>A coordinar</option></select></div>
     </div>
-    <div><label class="l" for="pCity">Ciudad o zona</label><input class="in" id="pCity" name="ciudad" maxlength="60" placeholder="Ej.: Luque"></div>
+    <div><label class="l" for="pCity">¿De qué ciudad sos?</label><input class="in" id="pCity" name="ciudad" maxlength="60" placeholder="Ej.: Luque"></div>
     <div class="row2">
       <div><label class="l" for="pNom">Nombre u organización</label><input class="in" id="pNom" name="nombre" maxlength="60"></div>
       <div><label class="l" for="pTel">Teléfono o WhatsApp</label><input class="in" id="pTel" name="contacto" type="tel" maxlength="20" inputmode="tel"></div>
     </div>
     <div><label class="l" for="pCom">Algo más <span class="hint">· opcional</span></label><textarea class="in" id="pCom" name="comentario" maxlength="300"></textarea></div>
     <input class="hp" tabindex="-1" autocomplete="off" name="web" aria-hidden="true">
-    <label class="cons"><input type="checkbox" name="ok" required>Acepto que el equipo de moderación comparta mi contacto con organizaciones que coordinan la ayuda.</label>
+    <label class="cons"><input type="checkbox" name="publicar" id="pPub" checked><span><b>Publicar mi oferta en la app</b> con mi nombre, mi ciudad y mi teléfono, para que las personas que necesitan ayuda me escriban directo. Se publica al instante, bajo mi responsabilidad, y se quita sola a los 14 días.</span></label>
+    <label class="cons"><input type="checkbox" name="ok" required>Autorizo el uso de estos datos para coordinar ayuda en la emergencia.</label>
     <div class="safe">¿Querés donar para familias afectadas? Llevá tus donaciones a un <a href="#mapa" data-cat="acopio">centro de acopio oficial</a>. Para sostener esta app, mirá <a href="#info" data-g="donar">Cuentas claras</a>.</div>
     <div class="big"><button class="btn pri" type="submit">Enviar oferta</button></div>
     <p class="mut" id="errP" role="alert"></p>
@@ -393,10 +404,10 @@ textarea.in{min-height:84px;resize:vertical}
 
   <div class="sec"><h3>Sobre esta app</h3></div>
   <details class="gd" id="g-ver"><summary>Cómo verificamos</summary><div class="b">
-    <ul><li><span class="bd confirmado">Confirmado</span> dato de una institución oficial, o verificado por teléfono o en el lugar por una persona del equipo.</li><li><span class="bd pendiente">Pendiente</span> una sola fuente, dato viejo o sin confirmar hoy.</li><li><span class="bd reporte">Reporte ciudadano</span> lo informó una persona y todavía no lo verificamos.</li><li><b>Últimas noticias:</b> las carga un sistema automático cada hora, solo de organismos oficiales y medios conocidos, siempre con enlace a la fuente. Dicen "automático, sin verificar por el equipo" hasta que una persona las revisa. Los cajeros, refugios y lugares de ayuda nunca se publican en automático.</li><li>Cada lugar muestra la fecha de su última verificación. Si pasaron más de 24 horas, te avisamos.</li><li>Nunca inventamos lugares ni coordenadas: un punto aparece en el mapa solo cuando alguien verificó su ubicación.</li></ul>
+    <ul><li><span class="bd confirmado">Confirmado</span> dato de una institución oficial, o confirmado en el lugar.</li><li><span class="bd pendiente">Pendiente</span> una sola fuente, dato viejo o sin confirmar hoy.</li><li><span class="bd reporte">Reporte ciudadano</span> lo informó una persona y todavía no lo verificamos.</li><li><b>Últimas noticias:</b> las carga un sistema automático cada hora, solo de organismos oficiales y medios conocidos, siempre con enlace a la fuente. Dicen "carga automática": confirmá en la fuente. Los avisos de cajeros y las ofertas de ayuda los publican las personas, sin verificación: se muestran como reporte ciudadano o como oferta voluntaria.</li><li>Cada lugar muestra la fecha de su última verificación. Si pasaron más de 24 horas, te avisamos.</li><li>Nunca inventamos lugares ni coordenadas: un punto aparece en el mapa solo cuando alguien verificó su ubicación.</li></ul>
   </div></details>
   <details class="gd" id="g-priv"><summary>Privacidad</summary><div class="b">
-    <ul><li>Los pedidos y ofertas no se publican. Los ve solo el equipo de moderación.</li><li>Pedimos barrio, nunca la dirección exacta.</li><li>Los datos se usan solo para conectar con ayuda y se borran 30 días después de resuelto el pedido.</li><li>No pedimos contraseñas ni datos bancarios, y nadie te puede pedir dinero a cambio de ayuda.</li><li>Las donaciones para mantener la app se hacen fuera de la app, en la plataforma de pago, y se publican en Cuentas claras.</li></ul>
+    <ul><li>Si necesitás ayuda, no te pedimos datos: vos elegís a quién escribirle.</li><li>Una oferta de ayuda se publica solo si quien la hace lo autoriza. Muestra su nombre, ciudad y teléfono, se quita sola a los 14 días y se oculta con 3 reportes.</li><li>Pedimos barrio, nunca la dirección exacta.</li><li>Los datos se usan solo para conectar con ayuda y se borran 30 días después de resuelto el pedido.</li><li>No pedimos contraseñas ni datos bancarios, y nadie te puede pedir dinero a cambio de ayuda.</li><li>Las donaciones para mantener la app se hacen fuera de la app, en la plataforma de pago, y se publican en Cuentas claras.</li></ul>
   </div></details>
   <div class="acts"><button class="btn" type="button" id="repGen">Reportar un error</button><button class="btn" type="button" id="refresh">Actualizar datos</button></div>
   <p class="note">Esta app no es oficial ni reemplaza a la SEN, la Municipalidad o los servicios de emergencia.</p>
@@ -474,7 +485,7 @@ const NOTE = {
   acopio:'Antes de llevar donaciones, preguntá qué hace falta. La Municipalidad no recibe dinero directamente.',
   alimentos:'La SEN asiste a familias damnificadas censadas. Si estás en un refugio, pedí que tu familia figure en el censo.',
   energia:'Todavía no hay puntos de carga verificados. ¿Tenés generador o paneles y podés ofrecer carga? <a href="#puedo">Ofrecelo acá</a>: lo verificamos antes de publicarlo.',
-  cajero:'Ningún banco ni red publica hoy qué cajeros funcionan. Aquí aparecen solo los cajeros que alguien del equipo confirmó, y cada dato vence a las 6 horas. ¿Sacaste plata recién o encontraste uno sin servicio? <button class="btn sm" type="button" data-atm>Avisar sobre un cajero</button> Otras formas de sacar efectivo, en <a href="#info" data-g="g-plata">Dinero</a>.',
+  cajero:'Ningún banco ni red publica hoy qué cajeros funcionan. Aquí aparecen los avisos de otras personas, como reporte ciudadano sin verificar, y cada uno vence a las 6 horas. ¿Sacaste plata recién o encontraste uno sin servicio? <button class="btn sm" type="button" data-atm>Avisar sobre un cajero</button> Otras formas de sacar efectivo, en <a href="#info" data-g="g-plata">Dinero</a>.',
   inundacion:'Zonas afectadas por el agua según fuentes oficiales. No entres a zonas inundadas salvo para evacuar. El nivel del río en Asunción está en el <a href="https://emergencia.asuncion.gov.py/" target="_blank" rel="noopener">Portal Municipal de Emergencia</a>.',
   corte:'Rutas, puentes y calles cerrados o con paso restringido según el MOPC y la Patrulla Caminera. Antes de viajar, confirmá en los canales oficiales del MOPC. Nunca cruces una calle, ruta o puente con agua encima.',
   animales:'Si ves un animal atrapado en el agua, no entres solo: avisá a un grupo de rescate. Si hay personas en riesgo, llamá al <a href="tel:132">132</a>. Podés ayudar con alimento balanceado, medicamentos o transportadoras, o como hogar temporal: <a href="#puedo">ofrecelo acá</a>.'
@@ -574,12 +585,29 @@ function renderNews(){
     const u = safeUrl(n.fuente_url), fresh = seen && String(n.fecha) > seen;
     return '<a class="n" href="' + esc(u || '#inicio') + '"' + (u ? ' target="_blank" rel="noopener"' : '') + '><b>' + (fresh ? '<i class="nnew">Nuevo</i>' : '') + esc(n.titulo) + '</b>' +
       (n.resumen ? '<span>' + esc(n.resumen) + '</span>' : '') +
-      '<small>' + esc(newsWhen(n.fecha)) + ' · Según <em>' + esc(n.fuente) + '</em> · ' + (n.estado === 'confirmado' ? 'Revisado por el equipo' : 'Automático, sin verificar por el equipo') + '</small></a>';
+      '<small>' + esc(newsWhen(n.fecha)) + ' · Según <em>' + esc(n.fuente) + '</em> · ' + (n.estado === 'confirmado' ? 'Revisado' : 'Carga automática') + '</small></a>';
   }).join('') || '<p class="mut" style="padding:10px 0">Todavía no hay noticias' + (S.depto ? ' para ' + esc(S.depto) : '') + '.</p>';
   $('#newsMore').classList.toggle('hide', all.length <= NEWS_N);
   const f = store.get('fetched');
   $('#newsAt').textContent = LIVE && f ? 'Actualizado ' + pad(new Date(f).getHours()) + ':' + pad(new Date(f).getMinutes()) : '';
   if(all.length && String(all[0].fecha) > seen) setTimeout(() => store.set('newsSeen', String(all[0].fecha)), 4000);
+}
+function ofList(){ return (DATA.ofertas || []).filter((o) => !S.depto || !o.departamento || o.departamento === S.depto); }
+function telWa(c){ let d = String(c || '').replace(/\D/g, ''); if(d.charAt(0) === '0') d = '595' + d.slice(1); return d.length >= 9 ? d : ''; }
+function renderOfertas(){
+  const L = ofList(), n = L.length, t = (n === 1 ? '1 persona ofrece ayuda' : n + ' personas ofrecen ayuda') + (S.depto ? ' en ' + S.depto : '');
+  $('#depOf').innerHTML = '<b>' + esc(t) + '</b> · ver';
+  $('#necOf').textContent = 'Ver quién ofrece ayuda' + (S.depto ? ' en ' + S.depto : '') + ' (' + n + ')';
+  $('#ofScope').textContent = S.depto ? 'Ofertas de ' + S.depto + '. Para ver otras, cambiá el departamento en Inicio.' : 'Ofertas de todo el país. Elegí tu departamento en Inicio para ver las más cercanas.';
+  $('#ofList').innerHTML = L.map((o) => {
+    const w = telWa(o.contacto), tel = String(o.contacto || '').replace(/[^0-9+]/g, ''), where = [o.ciudad, o.departamento].filter(Boolean).join(' · ');
+    return '<article class="card pt of"><div class="cat">' + esc(where || 'Sin ciudad') + ' · publicada ' + esc(newsWhen(o.fecha)) + '</div><h3>' + esc(o.ofrece) + '</h3>' +
+      (o.detalle ? '<div class="det">' + esc(o.detalle) + '</div>' : '') + (o.disponibilidad ? '<div class="meta">Cuándo: ' + esc(o.disponibilidad) + '</div>' : '') +
+      '<div class="who">' + esc(o.nombre || 'Persona voluntaria') + '</div><div class="acts">' +
+      (w ? '<a class="btn pri sm" target="_blank" rel="noopener" href="https://wa.me/' + w + '?text=' + encodeURIComponent('Hola, vi tu oferta de ayuda en Paraguay Nos Ayudamos.') + '">WhatsApp</a>' : '') +
+      (tel ? '<a class="btn sm" href="tel:' + esc(tel) + '">Llamar</a>' : '') +
+      '<button class="btn sm" type="button" data-rep="oferta:' + esc(o.id) + '">Reportar</button></div></article>';
+  }).join('') || '<div class="card empty"><b>Todavía no hay ofertas publicadas' + (S.depto ? ' en ' + esc(S.depto) : '') + '.</b><p>Si podés ayudar, publicá la tuya.</p><a class="btn" href="#puedo">Puedo ayudar</a></div>';
 }
 function renderQuick(){
   $('#quick').innerHTML = Object.keys(SHORT).map((k) => '<button type="button" data-cat="' + k + '"><i style="background:' + CATS[k].c + '"></i>' + esc(SHORT[k]) + '</button>').join('') +
@@ -669,7 +697,7 @@ function card(p){
 function renderList(){
   const L = filtered();
   $('#list').innerHTML = L.map(card).join('') ||
-    '<div class="card empty"><b>Todavía no hay datos verificados' + (S.depto ? ' para ' + esc(S.depto) : '') + ' aquí.</b><p>Cuando el equipo verifique un lugar, aparece en esta lista con su fecha.</p>' + (F.cat === 'cajero' ? '<button class="btn" type="button" data-atm>Avisar sobre un cajero</button>' : '<a class="btn" href="#puedo">Ofrecer un lugar o servicio</a>') + '</div>';
+    '<div class="card empty"><b>Todavía no hay datos verificados' + (S.depto ? ' para ' + esc(S.depto) : '') + ' aquí.</b><p>Cuando haya un dato con fuente, aparece en esta lista con su fecha.</p>' + (F.cat === 'cajero' ? '<button class="btn" type="button" data-atm>Avisar sobre un cajero</button>' : '<a class="btn" href="#puedo">Ofrecer un lugar o servicio</a>') + '</div>';
   if(F.view === 'mapa') drawMap();
 }
 let MAP = null, LAYER = null;
@@ -772,6 +800,8 @@ function submitForm(form, kind, err, done){
     }else{
       p.ofrece = vals(form, 'ofr').join(', '); p.detalle = fd.get('detalle'); p.disponibilidad = fd.get('disponibilidad');
       if(!p.ofrece){ msg.textContent = 'Elegí al menos una opción.'; return; }
+      p.publicar = !!fd.get('publicar');
+      if(p.publicar && (!String(fd.get('ciudad') || '').trim() || !String(fd.get('nombre') || '').trim())){ msg.textContent = 'Para publicar tu oferta, escribí tu nombre y tu ciudad.'; return; }
     }
     p.nombre = fd.get('nombre'); p.contacto = fd.get('contacto'); p.comentario = fd.get('comentario');
     p.departamento = fd.get('departamento'); p.ciudad = fd.get('ciudad');
@@ -784,7 +814,7 @@ function submitForm(form, kind, err, done){
     const coord = CONFIG.WHATSAPP_COORD ? '<p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/' + esc(CONFIG.WHATSAPP_COORD) + '?text=' + encodeURIComponent(summary) + '">Enviar también por WhatsApp a coordinación</a></p>' : '';
     const show = (html) => { form.classList.add('hide'); const d = $(done); d.innerHTML = html; d.classList.remove('hide'); d.scrollIntoView({block:'start'}); };
     if(!LIVE){
-      show('<div class="warnbox"><b>No se envió.</b> Esta es la versión de prueba y todavía no está conectada a la central de moderación. Si necesitás ayuda ahora, llamá al <a href="tel:911">911</a>, al <a href="tel:132">132</a> o al <a href="tel:141">141</a>, o acercate a tu refugio.</div>' + coord + '<p><button class="btn" type="button" data-reset="' + form.id + '">Volver al formulario</button></p>');
+      show('<div class="warnbox"><b>No se envió.</b> Esta es la versión de prueba y todavía no está conectada a la base de datos. Si necesitás ayuda ahora, llamá al <a href="tel:911">911</a>, al <a href="tel:132">132</a> o al <a href="tel:141">141</a>, o acercate a tu refugio.</div>' + coord + '<p><button class="btn" type="button" data-reset="' + form.id + '">Volver al formulario</button></p>');
       return;
     }
     const queued = () => { const b = outbox(); b.push(p); store.set('outbox', b);
@@ -792,7 +822,7 @@ function submitForm(form, kind, err, done){
     if(!navigator.onLine) return queued();
     send(p).then((j) => {
       if(!(j && j.ok)){ msg.textContent = errMsg(j); return; }
-      show('<div class="ok"><b>Recibido.</b> Número de seguimiento: ' + esc(j.id) + '. El equipo de moderación te va a contactar. Nunca te vamos a pedir dinero ni claves.</div>' + coord + (kind === 'pedido' ? '<p class="mut">Si la situación empeora, llamá al 911, 132 o 141.</p>' : ''));
+      show('<div class="ok"><b>Recibido.</b> Número de seguimiento: ' + esc(j.id) + '. ' + (p.publicar ? 'Tu oferta ya aparece en la app con tu nombre, ciudad y teléfono (si incluye enlaces o publicidad, no se muestra). Se quita sola a los 14 días.' : 'Tu oferta quedó guardada sin publicarse.') + ' Nunca te vamos a pedir dinero ni claves.</div>' + coord + (kind === 'pedido' ? '<p class="mut">Si la situación empeora, llamá al 911, 132 o 141.</p>' : ''));
     }).catch(queued);
   };
 }
@@ -800,12 +830,13 @@ function submitForm(form, kind, err, done){
 /* ---------- reportes y mensajes ---------- */
 function say(title, html){ $('#mT').textContent = title; $('#mB').innerHTML = html + '<p><button class="btn" type="button" data-close>Cerrar</button></p>'; $('#modal').classList.remove('hide'); }
 function report(id){
-  const p = DATA.puntos.find((x) => x.id === id);
+  const of = /^oferta:/.test(id) ? (DATA.ofertas || []).find((x) => 'oferta:' + x.id === id) : null;
+  const p = of ? {id:id, nombre:'Oferta de ' + (of.nombre || 'voluntario') + ': ' + of.ofrece} : DATA.puntos.find((x) => x.id === id);
   say('Reportar un error', '<p class="mut">' + (p ? esc(p.nombre) : 'Información de la app') + '</p><form id="fR" novalidate><div><label class="l" for="rMot">¿Qué está mal?</label><select class="in" id="rMot" name="motivo"><option>Está cerrado o no funciona</option><option>La dirección está mal</option><option>El horario está mal</option><option>Ya no tiene lo que dice</option><option>Otro</option></select></div><div><label class="l" for="rTxt">Contanos más <span class="hint">· opcional</span></label><textarea class="in" id="rTxt" name="texto" maxlength="300"></textarea></div><div><label class="l" for="rTel">Tu contacto <span class="hint">· opcional</span></label><input class="in" id="rTel" name="contacto" maxlength="20" inputmode="tel"></div><button class="btn pri" type="submit">Enviar reporte</button></form>');
   $('#fR').addEventListener('submit', (ev) => {
     ev.preventDefault(); const fd = new FormData(ev.target);
     const r = {tipo:'reporte', punto_id:p ? p.id : '', punto_nombre:p ? p.nombre : '', motivo:fd.get('motivo'), texto:fd.get('texto'), contacto:fd.get('contacto'), enviado:new Date().toString()};
-    if(!LIVE){ say('No se envió', '<p>Esta versión de prueba todavía no está conectada a la central de moderación. Gracias por avisar.</p>'); return; }
+    if(!LIVE){ say('No se envió', '<p>Esta versión de prueba todavía no está conectada a la base de datos. Gracias por avisar.</p>'); return; }
     const q = () => { const b = outbox(); b.push(r); store.set('outbox', b); say('Guardado', '<p>Se enviará cuando haya conexión. Gracias: lo vamos a revisar antes de cambiar el dato.</p>'); };
     if(!navigator.onLine) return q();
     send(r).then((j) => (j && j.ok) ? say('Gracias', '<p>Recibimos tu reporte. Lo revisamos antes de cambiar el dato.</p>') : say('No se pudo enviar', '<p>' + esc(errMsg(j)) + '</p>')).catch(q);
@@ -813,7 +844,7 @@ function report(id){
 }
 
 function atmReport(){
-  say('Avisar sobre un cajero', '<p class="mut">Lo verificamos antes de publicarlo. Cada dato de cajero vence a las 6 horas.</p><form id="fA" novalidate>' +
+  say('Avisar sobre un cajero', '<p class="mut">Se publica al instante como reporte ciudadano y vence a las 6 horas.</p><form id="fA" novalidate>' +
     '<div class="row2"><div><label class="l" for="aDep">Departamento</label><select class="in" id="aDep" name="departamento">' + depOpts(S.depto, 'Elegí') + '</select></div>' +
     '<div><label class="l" for="aCity">Ciudad</label><input class="in" id="aCity" name="ciudad" maxlength="50"></div></div>' +
     '<div><label class="l" for="aLugar">¿Dónde está?</label><input class="in" id="aLugar" name="lugar" maxlength="60" placeholder="Ej.: estación de servicio, shopping, sucursal"></div>' +
@@ -825,10 +856,10 @@ function atmReport(){
     ev.preventDefault(); const fd = new FormData(ev.target);
     if(!fd.get('departamento') || !String(fd.get('lugar')).trim()){ $('#errA').textContent = 'Elegí el departamento y decinos dónde está el cajero.'; return; }
     const r = {tipo:'reporte', departamento:fd.get('departamento'), punto_id:'cajero', punto_nombre:[fd.get('banco'), fd.get('lugar'), fd.get('ciudad')].filter(Boolean).join(' · ').slice(0, 160), motivo:'Cajero: ' + fd.get('estado'), texto:'', contacto:fd.get('contacto'), enviado:new Date().toString()};
-    if(!LIVE){ say('No se envió', '<p>Esta versión de prueba todavía no está conectada a la central de moderación. Gracias por avisar.</p>'); return; }
+    if(!LIVE){ say('No se envió', '<p>Esta versión de prueba todavía no está conectada a la base de datos. Gracias por avisar.</p>'); return; }
     const q = () => { const b = outbox(); b.push(r); store.set('outbox', b); say('Guardado', '<p>Se enviará cuando haya conexión. Gracias.</p>'); };
     if(!navigator.onLine) return q();
-    send(r).then((j) => (j && j.ok) ? say('Gracias', '<p>Lo verificamos y, si se confirma, aparece en la lista de cajeros de ' + esc(r.departamento) + '.</p>') : say('No se pudo enviar', '<p>' + esc(errMsg(j)) + '</p>')).catch(q);
+    send(r).then((j) => (j && j.ok) ? say('Gracias', '<p>Ya aparece en la lista de cajeros de ' + esc(r.departamento) + ' como reporte ciudadano. Vence a las 6 horas.</p>') : say('No se pudo enviar', '<p>' + esc(errMsg(j)) + '</p>')).catch(q);
   });
 }
 
@@ -841,12 +872,13 @@ function route(){
   window.scrollTo(0, 0);
   if(v === 'mapa' && F.view === 'mapa') drawMap();
 }
-function renderAll(){ if(deptoList().indexOf(S.depto) < 0) S.depto = ''; renderDep(); renderFresh(); renderNews(); renderAvisos(); renderQuick(); renderChips(); renderList(); renderCanales(); renderDonar(); }
+function renderAll(){ if(deptoList().indexOf(S.depto) < 0) S.depto = ''; renderDep(); renderFresh(); renderNews(); renderOfertas(); renderAvisos(); renderQuick(); renderChips(); renderList(); renderCanales(); renderDonar(); }
 
 document.addEventListener('click', (ev) => {
-  const t = ev.target.closest('[data-cat],[data-f],[data-rep],[data-sg],[data-g],[data-close],[data-reset],[data-atm]');
+  const t = ev.target.closest('[data-cat],[data-f],[data-rep],[data-sg],[data-g],[data-close],[data-reset],[data-atm],[data-go-of]');
   if(!t) return;
   if(t.dataset.atm !== undefined){ atmReport(); return; }
+  if(t.dataset.goOf !== undefined){ location.hash = '#necesito'; setTimeout(() => $('#ofSec').scrollIntoView({block:'start'}), 80); return; }
   if(t.dataset.cat !== undefined){ ev.preventDefault(); F.cat = t.dataset.cat; renderChips(); renderList(); location.hash = '#mapa'; route(); }
   else if(t.dataset.f !== undefined){ F.cat = t.dataset.f; renderChips(); renderList(); }
   else if(t.dataset.rep !== undefined){ report(t.dataset.rep); }
@@ -863,8 +895,9 @@ $('#fDep').addEventListener('change', (ev) => setDep(ev.target.value));
 $('#dep').addEventListener('change', (ev) => setDep(ev.target.value));
 $('#fQ').addEventListener('input', (ev) => { F.q = ev.target.value; renderList(); });
 $('#gYes').addEventListener('click', () => { $('#gateN').classList.add('hide'); $('#urgN').classList.remove('hide'); });
-$('#gNo').addEventListener('click', () => { $('#gateN').classList.add('hide'); $('#fN').classList.remove('hide'); T0.fN = Date.now(); });
-$('#toFormN').addEventListener('click', () => { $('#urgN').classList.add('hide'); $('#fN').classList.remove('hide'); T0.fN = Date.now(); });
+const toOf = () => $('#ofSec').scrollIntoView({block:'start'});
+$('#gNo').addEventListener('click', toOf);
+$('#toFormN').addEventListener('click', toOf);
 $('#fN').addEventListener('submit', submitForm($('#fN'), 'pedido', '#errN', '#doneN'));
 $('#fP').addEventListener('submit', submitForm($('#fP'), 'oferta', '#errP', '#doneP'));
 $('#fP').addEventListener('focusin', () => { if(!T0.fP) T0.fP = Date.now(); });

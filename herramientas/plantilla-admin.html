@@ -94,7 +94,7 @@ ENUM.departamento = [''].concat(DEPTOS);
 const ACTIVOS = ['nuevo','contactado','derivado'];
 const T = {
   pedidos:  {n:'Pedidos',  priv:true, dep:'departamento', order:'recibido', title:(r) => r.necesidades || 'Pedido', show:['departamento','ciudad','barrio','personas','nombre','contacto','comentario'], edit:['estado_gestion','derivado_a','responsable','notas']},
-  ofertas:  {n:'Ofertas',  priv:true, dep:'departamento', order:'recibido', title:(r) => r.ofrece || 'Oferta', show:['departamento','ciudad','detalle','disponibilidad','nombre','contacto','comentario'], edit:['estado_gestion','derivado_a','responsable','notas']},
+  ofertas:  {n:'Ofertas',  priv:true, dep:'departamento', order:'recibido', title:(r) => r.ofrece || 'Oferta', show:['departamento','ciudad','detalle','disponibilidad','nombre','contacto','comentario'], edit:['publicado','estado_gestion','derivado_a','responsable','notas']},
   reportes: {n:'Reportes', priv:true, dep:'departamento', order:'recibido', title:(r) => (r.motivo || 'Reporte') + (r.punto_nombre ? ' · ' + r.punto_nombre : ''), show:['departamento','texto','contacto','punto_id'], edit:['estado_gestion','responsable','notas']},
   puntos:   {n:'Lugares',  dep:'departamentos', order:'actualizado', verify:true, title:(r) => r.nombre, show:['cat','departamentos','ciudad','direccion','estado','operativo','verificado','verificado_por'], edit:['publicado','cat','nombre','departamentos','ciudad','zona','direccion','lat','lng','horario','telefono','estado','operativo','detalle','fuente','fuente_url','notas_internas']},
   avisos:   {n:'Avisos',   dep:'departamentos', order:'orden', asc:true, verify:true, title:(r) => r.titulo, show:['departamentos','estado','fecha','fuente'], edit:['publicado','titulo','texto','departamentos','estado','fuente','fuente_url','orden']},
@@ -135,7 +135,7 @@ function render(){
 }
 function card(r, t){
   const head = t.priv
-    ? '<span class="bd ' + esc(r.estado_gestion) + '">' + esc(r.estado_gestion) + '</span> ' + esc(r.id) + ' · ' + esc(new Date(r.recibido).toLocaleString('es-PY'))
+    ? '<span class="bd ' + esc(r.estado_gestion) + '">' + esc(r.estado_gestion) + '</span> ' + esc(r.id) + ' · ' + esc(new Date(r.recibido).toLocaleString('es-PY')) + (TAB === 'ofertas' ? (r.publicado ? ' <span class="bd si">publicada en la app</span>' : r.publicar ? ' <span class="bd no">pidió publicarla: revisar</span>' : ' <span class="bd">no quiere publicarla</span>') : '')
     : t.fixed ? (r.emergencia ? '<span class="bd no">en emergencia</span>' : '<span class="bd">sin declaración de emergencia</span>')
     : '<span class="bd ' + (r.publicado ? 'si' : 'no') + '">' + (r.publicado ? 'publicado' : 'oculto') + '</span>' + (r.estado ? ' <span class="bd ' + esc(r.estado) + '">' + esc(r.estado) + '</span>' : '');
   const kv = t.show.filter((k) => r[k] !== '' && r[k] != null && typeof r[k] !== 'boolean').map((k) => {
@@ -151,6 +151,7 @@ function card(r, t){
 }
 function field(k, v){
   const id = 'x-' + k;
+  if(k === 'publicado' && TAB === 'ofertas' && !(ROWS.find((r) => String(r.id) === EDIT) || {}).publicar) return '<p class="row">Esta persona no pidió publicar su oferta: no se puede mostrar en la app.</p>';
   if(BOOL.indexOf(k) > -1) return '<label class="f"><input type="checkbox" id="' + id + '"' + (v ? ' checked' : '') + '> ' + (k === 'publicado' ? 'Publicado en la app' : 'En emergencia declarada') + '</label>';
   if(k === 'departamentos'){ const sel = Array.isArray(v) ? v : []; return '<fieldset class="f" style="grid-column:1/-1;border:1px solid var(--line);border-radius:10px"><legend>departamentos (ninguno = todo el país)</legend><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">' + DEPTOS.map((d) => '<label><input type="checkbox" name="x-departamentos" value="' + esc(d) + '"' + (sel.indexOf(d) > -1 ? ' checked' : '') + '> ' + esc(d) + '</label>').join('') + '</div></fieldset>'; }
   if(ENUM[k]) return '<label class="f">' + esc(k.replace(/_/g, ' ')) + '<select class="in" id="' + id + '">' + ENUM[k].map((o) => '<option value="' + esc(o) + '"' + (o === (v == null ? '' : String(v)) ? ' selected' : '') + '>' + esc(o || '(sin dato)') + '</option>').join('') + '</select></label>';
