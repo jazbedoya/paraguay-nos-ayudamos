@@ -1,6 +1,6 @@
 /* Paraguay Nos Ayudamos: modo sin conexión.
    Cambiá VERSION cada vez que publiques una nueva versión de index.html. */
-const VERSION = 'pna-v9-2026-12-15';
+const VERSION = 'pna-v10-2026-12-15';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
