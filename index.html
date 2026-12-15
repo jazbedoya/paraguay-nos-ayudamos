@@ -62,16 +62,16 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 <style>
 .view{padding-top:16px;padding-bottom:8px}
-.sos{background:#B3261E;color:#fff;border-radius:18px;padding:14px;margin-bottom:16px}
-.sos p{margin:0 0 10px;font-weight:700;font-size:18px}
+.sos{background:#B3261E;color:#fff;border-radius:16px;padding:10px 12px 12px;margin-bottom:12px}
+.sos p{margin:0 0 8px;font-weight:700;font-size:16px}
 .sos .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.sos a{display:block;background:#fff;color:#8f1d16;border-radius:14px;text-align:center;text-decoration:none;padding:10px 4px;font-weight:800;font-size:28px;line-height:1}
-.sos a span{display:block;font-size:13px;font-weight:600;color:#3b0d0a;margin-top:5px}
+.sos a{display:block;background:#fff;color:#8f1d16;border-radius:14px;text-align:center;text-decoration:none;padding:8px 4px;font-weight:800;font-size:24px;line-height:1}
+.sos a span{display:block;font-size:12.5px;font-weight:600;color:#3b0d0a;margin-top:3px}
 .sos .more{margin-top:10px;font-size:14px}
 .sos .more a{display:inline;background:none;color:#fff;font-size:14px;padding:0;font-weight:700;text-decoration:underline}
-.need{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 18px}
-.need a{display:flex;flex-direction:column;justify-content:center;min-height:92px;padding:14px;border-radius:16px;text-decoration:none;font-weight:700;font-size:19px;line-height:1.15}
-.need a small{font-weight:500;font-size:14px;margin-top:4px;opacity:.9}
+.need{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 4px}
+.need a{display:flex;flex-direction:column;justify-content:center;min-height:64px;padding:10px 12px;border-radius:14px;text-decoration:none;font-weight:700;font-size:18px;line-height:1.15}
+.need a small{font-weight:500;font-size:13px;margin-top:3px;opacity:.9}
 .need .n1{background:var(--blue);color:#fff}
 .need .n2{background:var(--card);color:var(--ink);border:1.5px solid var(--blue)}
 :root[data-theme=dark] .need .n1{color:#0b111b}
@@ -93,16 +93,15 @@ button,input,select,textarea{font:inherit;color:inherit}
 .old{color:var(--pend);font-weight:600}
 .note{font-size:14px;color:var(--mut);margin-top:16px}
 .news{display:grid;gap:0;padding:4px 14px}
-.news a.n{display:block;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.news a.n{display:block;padding:9px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
 .news a.n:last-of-type{border-bottom:0}
-.news a.n b{display:block;font-size:17px;line-height:1.25}
+.news a.n b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:16px;line-height:1.25}
 .news a.n span{display:block;font-size:15px;color:var(--mut);margin-top:3px}
-.news a.n small{display:block;font-size:13.5px;color:var(--mut);margin-top:5px}
+.news a.n small{display:block;font-size:13px;color:var(--mut);margin-top:3px}
 .news a.n small em{font-style:normal;color:var(--blue);text-decoration:underline}
 .nnew{display:inline-block;background:var(--emer);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 7px;margin-right:6px;vertical-align:2px}
 .of h3{margin:4px 0 2px;font-size:18px}
 .of .who{font-size:16px;font-weight:600;margin-top:6px}
-#depOf{display:block;width:100%;margin-top:8px;text-align:left;font-weight:400}
 .pt .det,.news a.n span,#com article p,.av .card p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .open .det,#com article.open p,.av .card.open p{display:block}
 .pt,.av .card{cursor:pointer}
@@ -113,45 +112,44 @@ button,input,select,textarea{font:inherit;color:inherit}
 .dep select{width:100%;min-height:48px;margin-top:6px;border:1.5px solid var(--blue);border-radius:12px;background:var(--card);padding:6px 12px;font-size:17px;font-weight:600}
 .dep p{margin:10px 0 0;font-size:15px}
 .emer{color:var(--emer)}
-.depsum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
-.depsum button{min-height:56px;border-radius:12px;border:1px solid var(--line);background:var(--bg);text-align:left;padding:8px 12px;font-size:14px;cursor:pointer;line-height:1.2}
-.depsum b{display:block;font-size:22px}
+.depsum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pick label{display:block;font-size:13px;font-weight:700;color:var(--mut);margin-bottom:3px}
+.pick select{width:100%;min-height:46px;border:1.5px solid var(--blue);border-radius:12px;background:var(--card);padding:4px 8px;font-size:16px;font-weight:600}
+#depInfo p{margin:8px 0 0;font-size:14px}
+.depsum button{min-height:54px;border-radius:12px;border:1px solid var(--line);background:var(--card);text-align:center;padding:6px 2px;font-size:12px;cursor:pointer;line-height:1.15}
+.depsum b{display:block;font-size:19px}
 </style>
 <section class="view wrap" id="v-inicio" aria-label="Inicio">
   <div class="sos" role="region" aria-label="Números de emergencia">
-    <p>¿Hay peligro para la vida ahora? Llamá:</p>
+    <p>¿Peligro ahora? Llamá:</p>
     <div class="g">
-      <a href="tel:911">911<span>Policía y emergencias</span></a>
+      <a href="tel:911">911<span>Policía</span></a>
       <a href="tel:132">132<span>Bomberos</span></a>
-      <a href="tel:141">141<span>Ambulancia (SEME)</span></a>
+      <a href="tel:141">141<span>Ambulancia</span></a>
     </div>
-    <div class="more">También: <a href="tel:147">147</a> Fono Ayuda niñez · <a href="tel:137">137</a> Mujer</div>
   </div>
 
-  <div class="card dep" id="depBox">
-    <label for="dep">¿En qué departamento estás?</label>
-    <select id="dep"></select>
-    <div id="depInfo"></div>
-    <div class="depsum" id="depSum"></div>
-    <button class="btn" type="button" id="depOf" data-go-of></button>
+  <div class="pick" id="depBox">
+    <div><label for="dep">Departamento</label><select id="dep"></select></div>
+    <div><label for="quickSel">¿Qué buscás?</label><select id="quickSel"></select></div>
   </div>
+  <div id="depInfo"></div>
+  <div class="depsum" id="depSum"></div>
 
   <div class="need">
-    <a class="n1" href="#necesito">Necesito ayuda<small>Foro: quién ofrece ayuda cerca</small></a>
-    <a class="n2" href="#puedo">Puedo ayudar<small>Ofrecer transporte, techo, tiempo</small></a>
+    <a class="n1" href="#necesito">Necesito ayuda<small id="depOf"></small></a>
+    <a class="n2" href="#puedo">Puedo ayudar<small>Publicar mi oferta</small></a>
   </div>
 
-  <div class="sec"><h3>¿Qué estás buscando?</h3></div>
-  <div class="q" id="quick"></div>
-
   <div class="sec"><h3>Últimas noticias</h3><span class="mut" id="newsAt"></span></div>
-  <p class="mut" id="newsScope">Carga automática. Confirmá en la fuente.</p>
   <div class="card news" id="news"></div>
   <button class="btn hide" type="button" id="newsMore" style="width:100%;margin-top:8px">Ver más noticias</button>
 
-  <div class="sec"><h3>Situación hoy</h3><a href="#info" data-g="g-ver" class="mut">Cómo verificamos</a></div>
-  <p class="mut" id="avScope"></p>
-  <div class="av" id="avisos"></div>
+  <details class="gd" id="sit" style="margin-top:16px"><summary>Situación hoy <span class="mut" id="avScope"></span></summary><div class="b">
+    <div class="av" id="avisos"></div>
+    <p><a href="#info" data-g="g-ver">Cómo verificamos</a></p>
+  </div></details>
 
   <p class="note">App no oficial. Funciona sin conexión.</p>
 </section>
@@ -580,7 +578,7 @@ function renderAvisos(){
       '<div class="meta">Fuente: ' + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(a.fuente) + '</a>' : esc(a.fuente)) + '</div></article>';
   }).join('') || '<p class="mut">Sin avisos por ahora.</p>';
 }
-let NEWS_N = 5;
+let NEWS_N = 4;
 function newsWhen(s){
   const x = parseD(s); if(!x) return '';
   const h = (Date.now() - x.d) / 36e5;
@@ -594,8 +592,7 @@ function renderNews(){
   $('#news').innerHTML = all.slice(0, NEWS_N).map((n) => {
     const u = safeUrl(n.fuente_url), fresh = seen && String(n.fecha) > seen;
     return '<a class="n" href="' + esc(u || '#inicio') + '"' + (u ? ' target="_blank" rel="noopener"' : '') + '><b>' + (fresh ? '<i class="nnew">Nuevo</i>' : '') + esc(n.titulo) + '</b>' +
-      (n.resumen ? '<span>' + esc(n.resumen) + '</span>' : '') +
-      '<small>' + esc(newsWhen(n.fecha)) + ' · Según <em>' + esc(n.fuente) + '</em> · ' + (n.estado === 'confirmado' ? 'Revisado' : 'Carga automática') + '</small></a>';
+      '<small>' + esc(newsWhen(n.fecha)) + ' · ' + esc(n.fuente) + (n.departamentos ? ' · ' + esc(n.departamentos) : '') + '</small></a>';
   }).join('') || '<p class="mut" style="padding:10px 0">Todavía no hay noticias' + (S.depto ? ' para ' + esc(S.depto) : '') + '.</p>';
   $('#newsMore').classList.toggle('hide', all.length <= NEWS_N);
   const f = store.get('fetched');
@@ -606,7 +603,7 @@ function ofList(){ return (DATA.ofertas || []).filter((o) => !S.depto || !o.depa
 function telWa(c){ let d = String(c || '').replace(/\D/g, ''); if(d.charAt(0) === '0') d = '595' + d.slice(1); return d.length >= 9 ? d : ''; }
 function renderOfertas(){
   const L = ofList(), n = L.length, t = (n === 1 ? '1 persona ofrece ayuda' : n + ' personas ofrecen ayuda') + (S.depto ? ' en ' + S.depto : '');
-  $('#depOf').innerHTML = '<b>Foro:</b> ' + esc(t) + ' y ' + (DATA.comunidad || []).filter((c) => !S.depto || c.departamento === S.depto).length + ' mensajes · ver';
+  $('#depOf').textContent = 'Foro: ' + n + (n === 1 ? ' oferta' : ' ofertas') + ' y ' + (DATA.comunidad || []).filter((c) => !S.depto || c.departamento === S.depto).length + ' mensajes';
   $('#necOf').classList.add('hide');
   $('#ofScope').textContent = S.depto || 'Todo el país';
   $('#ofList').innerHTML = L.map((o) => {
@@ -655,8 +652,7 @@ function comForm(){
   });
 }
 function renderQuick(){
-  $('#quick').innerHTML = Object.keys(SHORT).map((k) => '<button type="button" data-cat="' + k + '"><i style="background:' + CATS[k].c + '"></i>' + esc(SHORT[k]) + '</button>').join('') +
-    '<button type="button" data-g="g-agua"><i style="background:var(--blue)"></i>Guías</button>';
+  $('#quickSel').innerHTML = '<option value="">Elegí</option>' + Object.keys(SHORT).map((k) => '<option value="' + k + '">' + esc(SHORT[k]) + '</option>').join('') + '<option value="_foro">Quién ofrece ayuda</option><option value="_guias">Guías prácticas</option>';
 }
 
 /* ---------- mapa / directorio ---------- */
@@ -690,11 +686,11 @@ function renderDep(){
   const ayuda = ['agua', 'refugio', 'salud', 'alimentos', 'acopio', 'animales', 'energia'];
   $('#depSum').innerHTML = [
     ['inundacion', n((p) => p.cat === 'inundacion'), 'zonas inundadas'],
-    ['corte', n((p) => p.cat === 'corte'), 'rutas y calles cortadas'],
-    ['cajero', n((p) => p.cat === 'cajero' && p.operativo === 'si' && !isOld(p.verificado, 6)) || '?', 'cajeros: avisá si uno funciona'],
+    ['corte', n((p) => p.cat === 'corte'), 'rutas cortadas'],
+    ['cajero', n((p) => p.cat === 'cajero' && p.operativo === 'si' && !isOld(p.verificado, 6)) || '?', 'cajeros'],
     ['', n((p) => ayuda.indexOf(p.cat) > -1), 'lugares de ayuda']
   ].map((r) => '<button type="button" data-cat="' + r[0] + '"><b>' + r[1] + '</b>' + r[2] + '</button>').join('');
-  $('#avScope').textContent = S.depto ? 'Avisos de ' + S.depto + ' y de todo el país.' : 'Avisos de todo el país.';
+  $('#avScope').textContent = '· ' + DATA.avisos.filter(inDep).length + ' avisos';
 }
 function renderChips(){
   const n = {}, vis = DATA.puntos.filter(inDep); vis.forEach((p) => { n[p.cat] = (n[p.cat] || 0) + 1; });
@@ -945,6 +941,12 @@ $('#vLista').addEventListener('click', () => setView('lista'));
 $('#vMapa').addEventListener('click', () => setView('mapa'));
 $('#fDep').addEventListener('change', (ev) => setDep(ev.target.value));
 $('#dep').addEventListener('change', (ev) => setDep(ev.target.value));
+$('#quickSel').addEventListener('change', (ev) => {
+  const v = ev.target.value; ev.target.value = '';
+  if(v === '_foro') location.hash = '#necesito';
+  else if(v === '_guias') location.hash = '#info';
+  else if(v){ F.cat = v; renderChips(); renderList(); location.hash = '#mapa'; }
+});
 $('#fQ').addEventListener('input', (ev) => { F.q = ev.target.value; renderList(); });
 $('#gYes').addEventListener('click', () => { $('#gateN').classList.add('hide'); $('#urgN').classList.remove('hide'); });
 const toOf = () => $('#ofSec').scrollIntoView({block:'start'});
