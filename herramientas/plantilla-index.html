@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paraguay Nos Ayudamos</title>
+<meta name="claude:search" content="Web app gratuita y liviana para la emergencia por inundaciones y temporales en Paraguay. Reúne números de emergencia, avisos con fuente y hora, un directorio y mapa de agua, refugios, salud y centros de acopio, formularios para pedir u ofrecer ayuda y guías prácticas que funcionan sin conexión. Interfaz móvil en azul, blanco y rojo, con barra de navegación inferior, parecida a una app de protección civil.">
+<meta name="description" content="Información verificada para la emergencia en Paraguay: agua, refugios, salud, cómo pedir y ofrecer ayuda. Funciona sin conexión.">
+<meta name="theme-color" content="#0038A8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230038A8'/%3E%3Cpath d='M256 70C222 128 122 214 122 304a134 134 0 0 0 268 0C390 214 290 128 256 70Z' fill='%23fff'/%3E%3Cpath d='M256 380C246 372 190 335 190 297c0-22 16-38 37-38 13 0 23 7 29 18 6-11 16-18 29-18 21 0 37 16 37 38 0 38-56 75-66 83Z' fill='%23D52B1E'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#f2f4f8;--card:#fff;--ink:#0f1a2a;--mut:#4a5668;--line:#d6dce6;--blue:#0038A8;--blue2:#e6edfc;--top:#0038A8;--red:#B3261E;--ok:#1b7a4b;--okb:#e3f3ea;--pend:#8a5200;--pendb:#fcefd8;--rep:#56616f;--repb:#eaedf1;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b111b;--card:#141d2c;--ink:#eef2f7;--mut:#a9b4c4;--line:#29354a;--blue:#8fb0ff;--blue2:#17264d;--top:#0a1f5c;--ok:#62d39c;--okb:#11301f;--pend:#f2b660;--pendb:#36270e;--rep:#b9c2ce;--repb:#1e2635;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0b111b;--card:#141d2c;--ink:#eef2f7;--mut:#a9b4c4;--line:#29354a;--blue:#8fb0ff;--blue2:#17264d;--top:#0a1f5c;--ok:#62d39c;--okb:#11301f;--pend:#f2b660;--pendb:#36270e;--rep:#b9c2ce;--repb:#1e2635;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+a{color:var(--blue)}
+h1,h2,h3{line-height:1.15;margin:0}
+h2{font-size:26px;margin-bottom:6px}
+h3{font-size:18px}
+p{margin:6px 0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #ffbf00;outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.mut{color:var(--mut);font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:16px;text-decoration:none;color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+:root[data-theme=dark] .btn.pri{color:#0b111b}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.pri{color:#0b111b}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--top);color:#fff;padding:12px 0 10px}
+.top .wrap{display:flex;align-items:center;gap:10px}
+.top svg{flex:none;width:40px;height:40px}
+.top b{display:block;font-size:19px;line-height:1.1}
+.top small{display:block;font-size:13px;opacity:.85}
+.top .sh{flex:none;margin-left:auto;background:rgba(255,255,255,.14);border:0;color:#fff;min-height:44px;padding:6px 12px;border-radius:12px;font-weight:600;font-size:15px;cursor:pointer}
+.fresh{background:var(--blue2);color:var(--ink);font-size:14px;padding:7px 0}
+.fresh .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ok);margin-right:6px;vertical-align:1px}
+.fresh.off .dot{background:var(--pend)}
+</style>
+<header class="top">
+  <div class="wrap">
+    <svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#fff" fill-opacity=".14"/><path d="M256 70C222 128 122 214 122 304a134 134 0 0 0 268 0C390 214 290 128 256 70Z" fill="#fff"/><path d="M256 380C246 372 190 335 190 297c0-22 16-38 37-38 13 0 23 7 29 18 6-11 16-18 29-18 21 0 37 16 37 38 0 38-56 75-66 83Z" fill="#D52B1E"/></svg>
+    <div><b>Paraguay Nos Ayudamos</b><small>Info verificada, con fuente y hora</small></div>
+    <button class="sh" id="shareApp" type="button">Compartir</button>
+  </div>
+</header>
+<div class="fresh" id="fresh"><div class="wrap"><span class="dot"></span><span id="freshTxt">Cargando datos guardados…</span></div></div>
+
+<main>
+
+<style>
+.view{padding-top:16px;padding-bottom:8px}
+.sos{background:#B3261E;color:#fff;border-radius:18px;padding:14px;margin-bottom:16px}
+.sos p{margin:0 0 10px;font-weight:700;font-size:18px}
+.sos .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sos a{display:block;background:#fff;color:#8f1d16;border-radius:14px;text-align:center;text-decoration:none;padding:10px 4px;font-weight:800;font-size:28px;line-height:1}
+.sos a span{display:block;font-size:13px;font-weight:600;color:#3b0d0a;margin-top:5px}
+.sos .more{margin-top:10px;font-size:14px}
+.sos .more a{display:inline;background:none;color:#fff;font-size:14px;padding:0;font-weight:700;text-decoration:underline}
+.need{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 18px}
+.need a{display:flex;flex-direction:column;justify-content:center;min-height:92px;padding:14px;border-radius:16px;text-decoration:none;font-weight:700;font-size:19px;line-height:1.15}
+.need a small{font-weight:500;font-size:14px;margin-top:4px;opacity:.9}
+.need .n1{background:var(--blue);color:#fff}
+.need .n2{background:var(--card);color:var(--ink);border:1.5px solid var(--blue)}
+:root[data-theme=dark] .need .n1{color:#0b111b}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .need .n1{color:#0b111b}}
+.q{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 20px}
+.q button{min-height:76px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600;padding:8px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;line-height:1.15}
+.q i{width:14px;height:14px;border-radius:50%;display:block}
+@media(max-width:380px){.q{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:18px 0 8px}
+.sec h3{font-size:20px}
+.av{display:grid;gap:10px}
+.av .card h3{font-size:17px;margin:6px 0 2px}
+.av .card p{font-size:16px;margin:2px 0 8px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;color:var(--mut)}
+.bd{display:inline-block;font-size:13px;font-weight:700;padding:3px 9px;border-radius:999px}
+.bd.confirmado{background:var(--okb);color:var(--ok)}
+.bd.pendiente{background:var(--pendb);color:var(--pend)}
+.bd.reporte{background:var(--repb);color:var(--rep)}
+.old{color:var(--pend);font-weight:600}
+.note{font-size:14px;color:var(--mut);margin-top:16px}
+</style>
+<section class="view wrap" id="v-inicio" aria-label="Inicio">
+  <div class="sos" role="region" aria-label="Números de emergencia">
+    <p>¿Hay peligro para la vida ahora? Llamá:</p>
+    <div class="g">
+      <a href="tel:911">911<span>Policía y emergencias</span></a>
+      <a href="tel:132">132<span>Bomberos</span></a>
+      <a href="tel:141">141<span>Ambulancia (SEME)</span></a>
+    </div>
+    <div class="more">También: <a href="tel:147">147</a> Fono Ayuda niñez · <a href="tel:137">137</a> Mujer</div>
+  </div>
+
+  <div class="need">
+    <a class="n1" href="#necesito">Necesito ayuda<small>Agua, comida, remedios, traslado</small></a>
+    <a class="n2" href="#puedo">Puedo ayudar<small>Ofrecer transporte, techo, tiempo</small></a>
+  </div>
+
+  <div class="sec"><h3>¿Qué estás buscando?</h3></div>
+  <div class="q" id="quick"></div>
+
+  <div class="sec"><h3>Situación hoy</h3><a href="#info" data-g="g-ver" class="mut">Cómo verificamos</a></div>
+  <div class="av" id="avisos"></div>
+
+  <p class="note">Esta app no es oficial. Reúne información de fuentes oficiales y verificadas, siempre con fecha. Si ves algo mal, tocá “Reportar error”. Una vez abierta, funciona sin conexión.</p>
+</section>
+
+<style>
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{min-height:42px;padding:6px 16px;border:0;background:var(--card);font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+:root[data-theme=dark] .seg button[aria-pressed=true]{color:#0b111b}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .seg button[aria-pressed=true]{color:#0b111b}}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
+.chips button{flex:none;min-height:42px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.chips button[aria-pressed=true]{border-color:var(--blue);background:var(--blue2);color:var(--blue)}
+.chips i,.cat i{display:inline-block;width:10px;height:10px;border-radius:50%}
+.chips em{font-style:normal;color:var(--mut);font-weight:500}
+.f2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.f2 select,.f2 input{min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:6px 10px;font-size:16px;width:100%}
+.cnote{background:var(--blue2);border-radius:14px;padding:12px 14px;font-size:15px;margin:10px 0}
+.cnote a{font-weight:600}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:14px;margin:4px 0 10px}
+.list{display:grid;gap:10px}
+.pt .cat{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.pt h3{margin:4px 0 2px}
+.pt .dir{font-size:16px}
+.pt .det{font-size:15px;color:var(--mut);margin:6px 0}
+.pt .src{font-size:14px;margin-top:4px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.acts .btn{font-size:15px;min-height:42px;padding:6px 12px}
+.empty{text-align:center;padding:22px 14px;color:var(--mut)}
+#map{height:62vh;min-height:320px;border-radius:16px;border:1px solid var(--line);overflow:hidden;background:var(--card)}
+.maptxt{padding:28px 18px;text-align:center;color:var(--mut)}
+</style>
+<section class="view wrap hide" id="v-mapa" aria-label="Mapa de ayuda">
+  <h2>Mapa de ayuda</h2>
+  <p class="mut">Lugares y servicios con su fuente y la fecha en que se verificaron.</p>
+  <div class="tools">
+    <div class="seg" role="group" aria-label="Vista">
+      <button id="vLista" type="button" aria-pressed="true">Lista</button>
+      <button id="vMapa" type="button" aria-pressed="false">Mapa</button>
+    </div>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Categorías"></div>
+  <div class="f2">
+    <select id="fCity" aria-label="Ciudad"><option value="">Todas las ciudades</option></select>
+    <input id="fQ" type="search" placeholder="Buscar" aria-label="Buscar por nombre o barrio">
+  </div>
+  <div class="cnote hide" id="cnote"></div>
+  <div class="legend"><span class="bd confirmado">Confirmado</span><span class="bd pendiente">Pendiente</span><span class="bd reporte">Reporte ciudadano</span><a href="#info" data-g="g-ver">¿Qué significa?</a></div>
+  <div class="list" id="list"></div>
+  <div id="mapBox" class="hide"><div id="map"></div><p class="mut" id="mapInfo"></p></div>
+</section>
+
+<style>
+form{display:grid;gap:14px}
+fieldset{border:0;padding:0;margin:0}
+legend,label.l{font-weight:700;font-size:17px;margin-bottom:6px;display:block}
+.hint{font-weight:400;font-size:14px;color:var(--mut)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font-size:16px;cursor:pointer}
+.opts input{width:20px;height:20px;accent-color:var(--blue)}
+.opts label:has(input:checked){border-color:var(--blue);background:var(--blue2)}
+.in{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:8px 12px;font-size:16px}
+textarea.in{min-height:84px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.cons{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.cons input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--blue)}
+.safe{border-left:4px solid var(--blue);background:var(--blue2);padding:10px 12px;border-radius:0 12px 12px 0;font-size:15px}
+.warnbox{margin:10px 0;border-left:4px solid var(--pend);background:var(--pendb);padding:10px 12px;border-radius:0 12px 12px 0;font-size:15px}
+.hp{position:absolute;left:-9999px}
+.gate{display:grid;gap:10px;margin:12px 0}
+.gate .btn{width:100%;min-height:56px;font-size:18px}
+.ok{background:var(--okb);color:var(--ink);border-radius:14px;padding:14px}
+.ok b{color:var(--ok)}
+.big .btn{width:100%;min-height:52px;font-size:18px}
+</style>
+<section class="view wrap hide" id="v-necesito" aria-label="Necesito ayuda">
+  <h2>Necesito ayuda</h2>
+  <p class="mut">Tu pedido lo ve solo el equipo de moderación, que lo deriva a organizaciones que coordinan la ayuda. No se publica.</p>
+  <div class="warnbox hide" id="demoN">Versión de prueba: este formulario todavía no está conectado a la central de moderación. Si necesitás ayuda ahora, llamá a los números de emergencia o acercate a tu refugio.</div>
+  <div id="gateN">
+    <p><b>¿Hay peligro para la vida ahora?</b> (agua que sube, alguien herido, atrapado o sin poder respirar)</p>
+    <div class="gate">
+      <button class="btn" type="button" id="gYes" style="background:#B3261E;border-color:#B3261E;color:#fff">Sí, hay peligro ahora</button>
+      <button class="btn" type="button" id="gNo">No, necesito otra ayuda</button>
+    </div>
+  </div>
+  <div id="urgN" class="hide">
+    <div class="sos"><p>Llamá ya. No esperes a este formulario.</p><div class="g"><a href="tel:911">911<span>Policía y emergencias</span></a><a href="tel:132">132<span>Bomberos</span></a><a href="tel:141">141<span>Ambulancia</span></a></div></div>
+    <button class="btn" type="button" id="toFormN">Después, completar el pedido</button>
+  </div>
+  <form id="fN" class="hide" novalidate>
+    <fieldset><legend>¿Qué necesitás?</legend>
+      <div class="opts">
+        <label><input type="checkbox" name="nec" value="Agua">Agua</label>
+        <label><input type="checkbox" name="nec" value="Alimentos">Alimentos</label>
+        <label><input type="checkbox" name="nec" value="Medicamentos">Medicamentos</label>
+        <label><input type="checkbox" name="nec" value="Transporte">Transporte</label>
+        <label><input type="checkbox" name="nec" value="Alojamiento">Alojamiento</label>
+        <label><input type="checkbox" name="nec" value="Persona mayor">Ayuda para persona mayor</label>
+        <label><input type="checkbox" name="nec" value="Persona con discapacidad">Ayuda para persona con discapacidad</label>
+      </div>
+    </fieldset>
+    <div class="row2">
+      <div><label class="l" for="nPers">¿Cuántas personas?</label><select class="in" id="nPers" name="personas"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10 o más</option></select></div>
+      <div><label class="l" for="nCity">Ciudad</label><select class="in" id="nCity" name="ciudad"></select></div>
+    </div>
+    <div><label class="l" for="nBarrio">Barrio o refugio <span class="hint">· sin dirección exacta</span></label><input class="in" id="nBarrio" name="barrio" maxlength="80" autocomplete="off" placeholder="Ej.: Bañado Sur"></div>
+    <div class="row2">
+      <div><label class="l" for="nNom">Nombre o apodo</label><input class="in" id="nNom" name="nombre" maxlength="60" autocomplete="given-name"></div>
+      <div><label class="l" for="nTel">Teléfono o WhatsApp</label><input class="in" id="nTel" name="contacto" type="tel" maxlength="20" inputmode="tel" autocomplete="tel"></div>
+    </div>
+    <div><label class="l" for="nCom">Algo más <span class="hint">· opcional, 300 letras</span></label><textarea class="in" id="nCom" name="comentario" maxlength="300"></textarea></div>
+    <input class="hp" tabindex="-1" autocomplete="off" name="web" aria-hidden="true">
+    <label class="cons"><input type="checkbox" name="ok" required>Acepto que el equipo de moderación y las organizaciones que coordinan la ayuda vean estos datos solo para contactarme. Se borran 30 días después de resuelto el pedido.</label>
+    <div class="safe">Nunca te vamos a pedir dinero, contraseñas ni datos bancarios. Si alguien lo hace en nombre de esta app, es una estafa.</div>
+    <div class="big"><button class="btn pri" type="submit">Enviar pedido</button></div>
+    <p class="mut" id="errN" role="alert"></p>
+  </form>
+  <div id="doneN" class="hide" role="status"></div>
+</section>
+
+<section class="view wrap hide" id="v-puedo" aria-label="Puedo ayudar">
+  <h2>Puedo ayudar</h2>
+  <p class="mut">Contanos qué podés ofrecer. Te conectamos con organizaciones que coordinan la ayuda de forma segura.</p>
+  <div class="warnbox hide" id="demoP">Versión de prueba: este formulario todavía no está conectado a la central de moderación.</div>
+  <div class="safe" style="margin:10px 0">No vayas por tu cuenta a zonas inundadas ni a buscar a personas. Esperá que una organización te asigne una tarea segura.</div>
+  <form id="fP" novalidate>
+    <fieldset><legend>¿Qué podés ofrecer?</legend>
+      <div class="opts">
+        <label><input type="checkbox" name="ofr" value="Agua y alimentos">Agua y alimentos</label>
+        <label><input type="checkbox" name="ofr" value="Transporte">Transporte</label>
+        <label><input type="checkbox" name="ofr" value="Alojamiento">Alojamiento</label>
+        <label><input type="checkbox" name="ofr" value="Donación de materiales">Materiales (chapas, colchones, ropa)</label>
+        <label><input type="checkbox" name="ofr" value="Voluntariado">Voluntariado</label>
+        <label><input type="checkbox" name="ofr" value="Servicios profesionales">Servicio profesional</label>
+        <label><input type="checkbox" name="ofr" value="Carga de celulares">Carga de celulares o energía</label>
+      </div>
+    </fieldset>
+    <div><label class="l" for="pDet">Detalle <span class="hint">· ej.: camioneta para 6, enfermera, generador</span></label><input class="in" id="pDet" name="detalle" maxlength="120"></div>
+    <div class="row2">
+      <div><label class="l" for="pCity">Ciudad</label><select class="in" id="pCity" name="ciudad"></select></div>
+      <div><label class="l" for="pDisp">¿Cuándo?</label><select class="in" id="pDisp" name="disponibilidad"><option>Hoy</option><option>Esta semana</option><option>Fines de semana</option><option>A coordinar</option></select></div>
+    </div>
+    <div class="row2">
+      <div><label class="l" for="pNom">Nombre u organización</label><input class="in" id="pNom" name="nombre" maxlength="60"></div>
+      <div><label class="l" for="pTel">Teléfono o WhatsApp</label><input class="in" id="pTel" name="contacto" type="tel" maxlength="20" inputmode="tel"></div>
+    </div>
+    <div><label class="l" for="pCom">Algo más <span class="hint">· opcional</span></label><textarea class="in" id="pCom" name="comentario" maxlength="300"></textarea></div>
+    <input class="hp" tabindex="-1" autocomplete="off" name="web" aria-hidden="true">
+    <label class="cons"><input type="checkbox" name="ok" required>Acepto que el equipo de moderación comparta mi contacto con organizaciones que coordinan la ayuda.</label>
+    <div class="safe">¿Querés donar? Llevá tus donaciones a un <a href="#mapa" data-cat="acopio">centro de acopio oficial</a>. Esta app no recibe dinero.</div>
+    <div class="big"><button class="btn pri" type="submit">Enviar oferta</button></div>
+    <p class="mut" id="errP" role="alert"></p>
+  </form>
+  <div id="doneP" class="hide" role="status"></div>
+</section>
+
+<style>
+.gd{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px}
+.gd summary{list-style:none;cursor:pointer;padding:14px 44px 14px 16px;font-weight:700;font-size:18px;position:relative;min-height:52px}
+.gd summary::-webkit-details-marker{display:none}
+.gd summary::after{content:"+";position:absolute;right:16px;top:10px;font-size:26px;font-weight:400;color:var(--blue)}
+.gd[open] summary::after{content:"−"}
+.gd .b{padding:0 16px 14px}
+.gd ul{margin:6px 0;padding-left:20px}
+.gd li{margin:5px 0}
+.gd h4{margin:12px 0 2px;font-size:16px}
+.gd .src{font-size:13px;color:var(--mut)}
+.ch{display:grid;gap:8px}
+.ch .card{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.ch .tel{font-weight:800;font-size:22px;text-decoration:none;color:var(--blue);flex:none}
+.ch b{display:block}
+</style>
+<section class="view wrap hide" id="v-info" aria-label="Información útil">
+  <h2>Información útil</h2>
+  <p class="mut">Guías cortas para actuar. Se guardan en tu teléfono y podés compartirlas por WhatsApp.</p>
+
+  <details class="gd" id="g-inund"><summary>Inundación: antes, durante y después</summary><div class="b">
+    <h4>Si el agua se acerca</h4>
+    <ul><li>Guardá documentos y remedios en una bolsa plástica cerrada.</li><li>Cargá el celular y llevá el cargador.</li><li>Subí lo valioso a lo más alto de la casa.</li><li>Acordá con tu familia un lugar de encuentro.</li><li>Seguí solo los avisos oficiales.</li></ul>
+    <h4>Durante</h4>
+    <ul><li>Si te indican evacuar, hacelo sin demora.</li><li>Cortá la luz desde la llave general solo si no tenés que tocar agua.</li><li>No camines ni manejes por calles inundadas: poca agua en movimiento puede arrastrar a una persona o a un auto.</li><li>Alejate de cables caídos y de postes inclinados.</li></ul>
+    <h4>Después</h4>
+    <ul><li>Volvé solo cuando las autoridades lo permitan.</li><li>No toques enchufes ni aparatos mojados.</li><li>Tirá los alimentos que tocaron el agua.</li><li>Limpiá con botas y guantes: el agua de inundación puede transmitir leptospirosis.</li></ul>
+    <button class="btn" type="button" data-sg="g-inund">Compartir por WhatsApp</button>
+  </div></details>
+
+  <details class="gd" id="g-luz"><summary>Sin electricidad</summary><div class="b">
+    <ul><li>Desenchufá heladera, televisor y computadora para cuidarlos cuando vuelva la luz.</li><li>El generador va siempre afuera, lejos de puertas y ventanas: su humo (monóxido de carbono) puede matar.</li><li>Usá linterna antes que velas.</li><li>Abrí la heladera lo menos posible.</li><li>Si ves un cable caído, alejate y avisá a la ANDE.</li><li>Si alguien depende de un equipo eléctrico de salud, consultá a su médico o centro de salud por un plan alternativo.</li></ul>
+    <button class="btn" type="button" data-sg="g-luz">Compartir por WhatsApp</button>
+  </div></details>
+
+  <details class="gd" id="g-agua"><summary>Agua segura para tomar</summary><div class="b">
+    <ul><li><b>Lo más seguro: hervir.</b> Dejá el agua 1 minuto con burbujeo fuerte y esperá que se enfríe.</li><li><b>Si no podés hervir:</b> usá lavandina (cloro) sin perfume que diga en la etiqueta 4 % a 6 %. Poné 2 gotas por litro de agua clara, mezclá y esperá 30 minutos antes de tomar.</li><li>Si el agua está turbia, dejala reposar, filtrala con un paño limpio y usá el doble de gotas.</li><li>Si no sabés qué concentración tiene la lavandina, herví.</li><li>Guardá el agua en recipientes limpios y tapados.</li><li>Nunca tomes agua de la inundación.</li></ul>
+    <p class="src">Fuente: guías de agua en emergencias de CDC y EPA.</p>
+    <button class="btn" type="button" data-sg="g-agua">Compartir por WhatsApp</button>
+  </div></details>
+
+  <details class="gd" id="g-salud"><summary>Salud en refugios y después del agua</summary><div class="b">
+    <ul><li>Lavate las manos con agua segura y jabón antes de comer y después del baño.</li><li>Si tenés fiebre en los días después de estar en agua de inundación, consultá en un servicio de salud y contá que estuviste en el agua. No te automediques.</li><li>Si un niño tiene diarrea, dale líquidos seguros y consultá enseguida.</li><li>Eliminá recipientes con agua estancada para evitar el dengue.</li><li>Si tomás remedios todos los días, llevá la lista y la receta.</li><li>Emergencia médica: 141.</li></ul>
+    <p class="src">Riesgos señalados por OPS/OMS para los refugios de Paraguay: diarreas, leptospirosis, infecciones respiratorias y dengue.</p>
+    <button class="btn" type="button" data-sg="g-salud">Compartir por WhatsApp</button>
+  </div></details>
+
+  <details class="gd" id="g-vuln"><summary>Niños, personas mayores, discapacidad y mascotas</summary><div class="b">
+    <ul><li>Poné en el bolsillo de cada niño un papel con su nombre y el teléfono de un adulto.</li><li>Tené a mano los remedios, anteojos, audífonos y bastones de las personas mayores.</li><li>Si alguien no puede caminar o necesita equipos, pedí traslado temprano, antes de que suba el agua.</li><li>Llevá a tu mascota con correa, agua y un collar con tu teléfono.</li><li>Ante cualquier abuso o maltrato a un niño: 147. Violencia contra la mujer: 137.</li></ul>
+    <button class="btn" type="button" data-sg="g-vuln">Compartir por WhatsApp</button>
+  </div></details>
+
+  <details class="gd" id="g-bat"><summary>Celular con poca batería o poca señal</summary><div class="b">
+    <ul><li>Activá el modo ahorro de batería y bajá el brillo.</li><li>Apagá wifi, bluetooth y ubicación si no los usás.</li><li>Avisá a tu familia una sola vez y acordá una hora para volver a hablar.</li><li>Si no hay datos, probá con SMS: necesitan menos señal.</li><li>Esta app funciona sin conexión una vez que la abriste.</li></ul>
+    <button class="btn" type="button" data-sg="g-bat">Compartir por WhatsApp</button>
+  </div></details>
+
+  <details class="gd" id="g-plata"><summary>Dinero, bancos y estafas</summary><div class="b">
+    <ul><li>Antes de ir lejos, confirmá en la app o en los canales oficiales de tu banco qué cajeros funcionan.</li><li>Nunca compartas tu PIN, claves ni códigos que llegan por SMS.</li><li>Ueno Bank: la única información oficial sobre la devolución de depósitos es la del Banco Central del Paraguay.</li><li>La ANDE suspendió los cortes por falta de pago hasta el 31 de diciembre.</li><li>Doná solo en centros de acopio oficiales u organizaciones conocidas. Desconfiá de cuentas personales, enlaces raros y mensajes con mucha urgencia.</li><li>Nadie puede cobrarte por la ayuda del Estado.</li></ul>
+    <button class="btn" type="button" data-sg="g-plata">Compartir por WhatsApp</button>
+  </div></details>
+
+  <div class="sec"><h3>Canales oficiales</h3></div>
+  <div class="ch" id="canales"></div>
+
+  <div class="sec"><h3>Sobre esta app</h3></div>
+  <details class="gd" id="g-ver"><summary>Cómo verificamos</summary><div class="b">
+    <ul><li><span class="bd confirmado">Confirmado</span> dato de una institución oficial, o verificado por teléfono o en el lugar por una persona del equipo.</li><li><span class="bd pendiente">Pendiente</span> una sola fuente, dato viejo o sin confirmar hoy.</li><li><span class="bd reporte">Reporte ciudadano</span> lo informó una persona y todavía no lo verificamos.</li><li>Cada lugar muestra la fecha de su última verificación. Si pasaron más de 24 horas, te avisamos.</li><li>Nunca inventamos lugares ni coordenadas: un punto aparece en el mapa solo cuando alguien verificó su ubicación.</li></ul>
+  </div></details>
+  <details class="gd" id="g-priv"><summary>Privacidad</summary><div class="b">
+    <ul><li>Los pedidos y ofertas no se publican. Los ve solo el equipo de moderación.</li><li>Pedimos barrio, nunca la dirección exacta.</li><li>Los datos se usan solo para conectar con ayuda y se borran 30 días después de resuelto el pedido.</li><li>No pedimos contraseñas, datos bancarios ni dinero.</li></ul>
+  </div></details>
+  <div class="acts"><button class="btn" type="button" id="repGen">Reportar un error</button><button class="btn" type="button" id="refresh">Actualizar datos</button></div>
+  <p class="note">Esta app no es oficial ni reemplaza a la SEN, la Municipalidad o los servicios de emergencia.</p>
+</section>
+
+</main>
+
+<style>
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:1000}
+.tabs .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0 4px}
+.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;text-decoration:none;color:var(--mut);font-size:12.5px;font-weight:600;text-align:center;line-height:1.1}
+.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabs a[aria-current=page]{color:var(--blue)}
+.tabs a[aria-current=page] svg{stroke-width:2.6}
+.modal{position:fixed;inset:0;background:rgba(5,10,20,.55);display:flex;align-items:flex-end;justify-content:center;z-index:2000;padding:10px}
+.modal .card{width:100%;max-width:560px;max-height:90vh;overflow:auto;border-radius:20px 20px 16px 16px;padding:18px}
+.modal h3{margin-bottom:8px}
+</style>
+<nav class="tabs" aria-label="Secciones">
+  <div class="wrap">
+    <a href="#inicio" data-v="inicio"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a>
+    <a href="#mapa" data-v="mapa"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mapa</a>
+    <a href="#necesito" data-v="necesito"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Necesito</a>
+    <a href="#puedo" data-v="puedo"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.4 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg>Puedo ayudar</a>
+    <a href="#info" data-v="info"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Info útil</a>
+  </div>
+</nav>
+
+<div class="modal hide" id="modal" role="dialog" aria-modal="true" aria-labelledby="mT"><div class="card"><h3 id="mT"></h3><div id="mB"></div></div></div>
+
+<script id="seed" type="application/json">/*SEED*/</script>
+<script>
+{
+'use strict';
+/* ====== CONFIGURACIÓN: completar al publicar ====== */
+const CONFIG = {
+  API_URL: '',          // URL de la web app de Apps Script (termina en /exec). Vacío = versión de prueba.
+  WHATSAPP_COORD: '',   // Número de coordinación, formato 5959XXXXXXXX. Vacío = no se muestra.
+  APP_URL: ''           // Enlace público de la app, para compartir. Vacío = enlace actual.
+};
+/* ================================================== */
+
+const CATS = {
+  agua:{n:'Agua potable',c:'#0b72b9'},
+  refugio:{n:'Refugios',c:'#6b3fa0'},
+  salud:{n:'Salud',c:'#c62828'},
+  acopio:{n:'Centros de acopio',c:'#b45309'},
+  alimentos:{n:'Alimentos',c:'#2e7d32'},
+  energia:{n:'Luz y carga de celulares',c:'#7c6f00'},
+  cajero:{n:'Cajeros y bancos',c:'#607d8b'}
+};
+const SHORT = {agua:'Agua',refugio:'Refugio',salud:'Salud',acopio:'Donar',alimentos:'Comida',energia:'Cargar celular',cajero:'Cajeros'};
+const NOTE = {
+  agua:'ESSAP reparte agua con camiones cisterna, canillas en refugios y botellas, pero no publicó la lista de lugares. Mientras tanto, <a href="#info" data-g="g-agua">hacé segura el agua</a> hirviéndola o con lavandina.',
+  refugio:'En Asunción, el mapa oficial de los refugios está en el <a href="https://emergencia.asuncion.gov.py/" target="_blank" rel="noopener">Portal Municipal de Emergencia</a>. En otras ciudades, consultá a tu municipalidad o a la SEN.',
+  salud:'En una emergencia médica llamá al <a href="tel:141">141</a> (SEME). La situación de cada hospital cambia: confirmá antes de trasladarte.',
+  acopio:'Antes de llevar donaciones, preguntá qué hace falta. La Municipalidad no recibe dinero directamente.',
+  alimentos:'La SEN asiste a familias damnificadas censadas. Si estás en un refugio, pedí que tu familia figure en el censo.',
+  energia:'Todavía no hay puntos de carga verificados. ¿Tenés generador o paneles y podés ofrecer carga? <a href="#puedo">Ofrecelo acá</a>: lo verificamos antes de publicarlo.',
+  cajero:'No publicamos el estado de cajeros sin confirmación del banco. Consultá la app o los canales oficiales de tu banco. Ueno Bank: solo información del <a href="https://www.bcp.gov.py" target="_blank" rel="noopener">Banco Central</a>.'
+};
+const EST = {confirmado:'Confirmado',pendiente:'Pendiente de verificación',reporte:'Reporte ciudadano'};
+const CITIES = ['Asunción','Luque','San Lorenzo','Lambaré','Fernando de la Mora','Mariano Roque Alonso','Limpio','Capiatá','Ñemby','Villa Elisa','Villa Hayes','Concepción','Pilar','Otra ciudad'];
+const MES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => Array.prototype.slice.call(document.querySelectorAll(s));
+const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl = (u) => /^https?:\/\//i.test(String(u || '')) ? String(u) : '';
+const store = {
+  get(k){ try{ return JSON.parse(localStorage.getItem('pna:' + k)); }catch(e){ return null; } },
+  set(k, v){ try{ localStorage.setItem('pna:' + k, JSON.stringify(v)); }catch(e){} }
+};
+const pad = (n) => (n < 10 ? '0' : '') + n;
+function parseD(s){
+  if(!s) return null;
+  s = String(s);
+  if(/^\d{4}-\d{2}-\d{2}$/.test(s)){ const p = s.split('-'); return {d:new Date(+p[0], +p[1] - 1, +p[2], 12), only:true}; }
+  const d = new Date(s); return isNaN(d) ? null : {d:d, only:false};
+}
+function fmt(s){
+  const x = parseD(s); if(!x) return 'sin fecha';
+  let t = x.d.getDate() + ' ' + MES[x.d.getMonth()];
+  if(!x.only) t += ', ' + pad(x.d.getHours()) + ':' + pad(x.d.getMinutes());
+  return t;
+}
+function ageDays(s){
+  const x = parseD(s); if(!x) return 99;
+  const a = new Date(); a.setHours(12,0,0,0);
+  const b = new Date(x.d); b.setHours(12,0,0,0);
+  return Math.round((a - b) / 864e5);
+}
+function ago(s){
+  const x = parseD(s); if(!x) return '';
+  if(!x.only){ const h = (Date.now() - x.d) / 36e5; if(h < 1) return 'hace minutos'; if(h < 24) return 'hace ' + Math.floor(h) + ' h'; }
+  const d = ageDays(s);
+  return d <= 0 ? 'hoy' : d === 1 ? 'ayer' : 'hace ' + d + ' días';
+}
+const isOld = (s) => { const x = parseD(s); if(!x) return true; return x.only ? ageDays(s) >= 2 : (Date.now() - x.d) > 864e5; };
+const appUrl = () => CONFIG.APP_URL || location.href.split('#')[0];
+const wa = (txt) => 'https://wa.me/?text=' + encodeURIComponent(txt);
+
+/* ---------- datos ---------- */
+let DATA = {generado:'', avisos:[], puntos:[], canales:[]};
+let SRC = 'seed';
+function valid(d){ return d && Array.isArray(d.puntos) && Array.isArray(d.avisos) && Array.isArray(d.canales); }
+function loadLocal(){
+  let seed = null;
+  try{ seed = JSON.parse($('#seed').textContent); }catch(e){}
+  const cache = store.get('data');
+  if(valid(cache) && (!valid(seed) || String(cache.generado) >= String(seed.generado))){ DATA = cache; SRC = 'cache'; }
+  else if(valid(seed)){ DATA = seed; SRC = 'seed'; }
+}
+function refresh(manual){
+  if(!CONFIG.API_URL){ if(manual) say('Versión de prueba', '<p>Esta copia todavía no está conectada a la hoja de datos. Muestra los datos incluidos en la app.</p>'); return; }
+  if(!navigator.onLine){ if(manual) say('Sin conexión', '<p>Mostramos los datos guardados. Se actualizan solos cuando vuelva la conexión.</p>'); return; }
+  fetch(CONFIG.API_URL + '?action=data', {cache:'no-store'}).then((r) => r.json()).then((d) => {
+    if(!valid(d)) throw new Error('datos');
+    DATA = d; SRC = 'live'; store.set('data', d); store.set('fetched', Date.now()); renderAll();
+  }).catch(() => { if(manual) say('No se pudo actualizar', '<p>Seguimos mostrando los datos guardados en tu teléfono.</p>'); renderFresh(); });
+}
+function renderFresh(){
+  const el = $('#fresh'), on = navigator.onLine;
+  let t = 'Datos del ' + fmt(DATA.generado);
+  if(SRC === 'seed' && !CONFIG.API_URL) t += ' · versión de prueba';
+  if(!on) t += ' · sin conexión, datos guardados';
+  el.classList.toggle('off', !on || isOld(DATA.generado));
+  $('#freshTxt').textContent = t;
+}
+
+/* ---------- inicio ---------- */
+function badge(e){ e = EST[e] ? e : 'reporte'; return '<span class="bd ' + e + '">' + esc(EST[e]) + '</span>'; }
+function renderAvisos(){
+  const list = DATA.avisos.slice().sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
+  $('#avisos').innerHTML = list.map((a) => {
+    const u = safeUrl(a.fuente_url);
+    return '<article class="card"><div class="meta">' + badge(a.estado) + '<span>' + esc(fmt(a.fecha)) + ' · ' + esc(ago(a.fecha)) + '</span></div>' +
+      '<h3>' + esc(a.titulo) + '</h3><p>' + esc(a.texto) + '</p>' +
+      '<div class="meta">Fuente: ' + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(a.fuente) + '</a>' : esc(a.fuente)) + '</div></article>';
+  }).join('') || '<p class="mut">Sin avisos por ahora.</p>';
+}
+function renderQuick(){
+  $('#quick').innerHTML = Object.keys(CATS).map((k) => '<button type="button" data-cat="' + k + '"><i style="background:' + CATS[k].c + '"></i>' + esc(SHORT[k]) + '</button>').join('') +
+    '<button type="button" data-g="g-agua"><i style="background:var(--blue)"></i>Guías</button>';
+}
+
+/* ---------- mapa / directorio ---------- */
+const F = {cat:'', city:'', q:'', view:'lista'};
+function filtered(){
+  const q = F.q.trim().toLowerCase();
+  return DATA.puntos.filter((p) => (!F.cat || p.cat === F.cat) && (!F.city || p.ciudad === F.city) &&
+    (!q || [p.nombre, p.zona, p.direccion, p.ciudad, p.detalle].join(' ').toLowerCase().indexOf(q) > -1));
+}
+function renderChips(){
+  const n = {}; DATA.puntos.forEach((p) => { n[p.cat] = (n[p.cat] || 0) + 1; });
+  $('#chips').innerHTML = '<button type="button" data-f="" aria-pressed="' + (!F.cat) + '">Todo <em>' + DATA.puntos.length + '</em></button>' +
+    Object.keys(CATS).map((k) => '<button type="button" data-f="' + k + '" aria-pressed="' + (F.cat === k) + '"><i style="background:' + CATS[k].c + '"></i>' + esc(CATS[k].n) + ' <em>' + (n[k] || 0) + '</em></button>').join('');
+  const cities = Array.from(new Set(DATA.puntos.map((p) => p.ciudad).filter(Boolean))).sort();
+  $('#fCity').innerHTML = '<option value="">Todas las ciudades</option>' + cities.map((c) => '<option' + (c === F.city ? ' selected' : '') + '>' + esc(c) + '</option>').join('');
+  const cn = $('#cnote');
+  cn.classList.toggle('hide', !F.cat);
+  cn.innerHTML = F.cat ? NOTE[F.cat] : '';
+}
+function dirLink(p){
+  if(p.lat && p.lng) return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(p.lat + ',' + p.lng);
+  if(p.direccion) return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.nombre + ', ' + p.direccion + ', ' + p.ciudad + ', Paraguay');
+  return '';
+}
+function shareText(p){
+  return '*' + p.nombre + '*' + ' (' + (CATS[p.cat] ? CATS[p.cat].n : '') + ')\n' +
+    (p.direccion ? p.direccion + ', ' : '') + (p.ciudad || '') + '\n' +
+    (p.horario ? p.horario + '\n' : '') +
+    (EST[p.estado] || '') + ' · verificado el ' + fmt(p.verificado) + '\nFuente: ' + p.fuente + '\n' +
+    'Más info verificada: ' + appUrl();
+}
+function card(p){
+  const c = CATS[p.cat] || {n:p.cat, c:'#777'}, u = safeUrl(p.fuente_url), d = dirLink(p);
+  const op = p.operativo === 'si' ? 'Funcionando' : p.operativo === 'parcial' ? 'Funciona con limitaciones' : p.operativo === 'no' ? 'No funciona' : 'Funcionamiento sin confirmar';
+  return '<article class="card pt"><div class="cat"><i style="background:' + c.c + '"></i>' + esc(c.n) + (p.ciudad ? ' · ' + esc(p.ciudad) : '') + '</div>' +
+    '<h3>' + esc(p.nombre) + '</h3>' +
+    (p.direccion ? '<div class="dir">' + esc(p.direccion) + (p.zona ? ' · ' + esc(p.zona) : '') + '</div>' : (p.zona ? '<div class="dir">' + esc(p.zona) + '</div>' : '')) +
+    (p.horario ? '<div class="dir"><b>' + esc(p.horario) + '</b></div>' : '') +
+    (p.detalle ? '<p class="det">' + esc(p.detalle) + '</p>' : '') +
+    '<div class="meta">' + badge(p.estado) + '<span>' + esc(op) + '</span></div>' +
+    '<div class="meta" style="margin-top:6px">Verificado: ' + esc(fmt(p.verificado)) + ' · ' + esc(ago(p.verificado)) + (isOld(p.verificado) ? ' · <span class="old">confirmá antes de ir</span>' : '') + '</div>' +
+    '<div class="src">Fuente: ' + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(p.fuente) + '</a>' : esc(p.fuente)) + '</div>' +
+    '<div class="acts">' + (d ? '<a class="btn" href="' + esc(d) + '" target="_blank" rel="noopener">Cómo llegar</a>' : '') +
+    (p.telefono ? '<a class="btn" href="tel:' + esc(String(p.telefono).replace(/[^\d+]/g, '')) + '">Llamar ' + esc(p.telefono) + '</a>' : '') +
+    '<a class="btn" href="' + esc(wa(shareText(p))) + '" target="_blank" rel="noopener">Compartir</a>' +
+    '<button class="btn" type="button" data-rep="' + esc(p.id) + '">Reportar error</button></div></article>';
+}
+function renderList(){
+  const L = filtered();
+  $('#list').innerHTML = L.map(card).join('') ||
+    '<div class="card empty"><b>Todavía no hay lugares verificados aquí.</b><p>Cuando el equipo verifique un lugar, aparece en esta lista con su fecha.</p><a class="btn" href="#puedo">Ofrecer un lugar o servicio</a></div>';
+  if(F.view === 'mapa') drawMap();
+}
+let MAP = null, LAYER = null;
+function drawMap(){
+  const L0 = filtered().filter((p) => isFinite(parseFloat(p.lat)) && isFinite(parseFloat(p.lng)));
+  const info = $('#mapInfo');
+  if(!L0.length){
+    $('#map').innerHTML = '<div class="maptxt"><b>Todavía no hay lugares con ubicación verificada en esta selección.</b><br>Solo marcamos en el mapa los lugares cuya ubicación alguien confirmó. Mientras tanto, usá la lista y el botón “Cómo llegar”.</div>';
+    if(MAP){ MAP.remove(); MAP = null; }
+    info.textContent = ''; return;
+  }
+  loadLeaflet(() => {
+    if(!MAP){ $('#map').innerHTML = ''; MAP = window.L.map('map').setView([-25.29, -57.62], 12);
+      window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:18, attribution:'© OpenStreetMap'}).addTo(MAP); }
+    if(LAYER) LAYER.remove();
+    LAYER = window.L.featureGroup(L0.map((p) => window.L.circleMarker([+p.lat, +p.lng], {radius:9, color:'#fff', weight:2, fillColor:(CATS[p.cat] || {}).c || '#777', fillOpacity:1})
+      .bindPopup('<b>' + esc(p.nombre) + '</b><br>' + esc(EST[p.estado] || '') + ' · ' + esc(fmt(p.verificado)) + (dirLink(p) ? '<br><a href="' + esc(dirLink(p)) + '" target="_blank" rel="noopener">Cómo llegar</a>' : '')))).addTo(MAP);
+    MAP.fitBounds(LAYER.getBounds().pad(0.2), {maxZoom:15});
+    info.textContent = L0.length + ' lugares con ubicación verificada. El mapa necesita conexión; la lista funciona sin ella.';
+  });
+}
+function loadLeaflet(cb){
+  if(window.L) return cb();
+  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'; document.head.appendChild(css);
+  const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
+  s.onload = cb; s.onerror = () => { $('#map').innerHTML = '<div class="maptxt">No se pudo cargar el mapa. Usá la lista: funciona sin conexión.</div>'; };
+  document.head.appendChild(s);
+}
+function setView(v){
+  F.view = v;
+  $('#vLista').setAttribute('aria-pressed', v === 'lista'); $('#vMapa').setAttribute('aria-pressed', v === 'mapa');
+  $('#list').classList.toggle('hide', v !== 'lista'); $('#mapBox').classList.toggle('hide', v !== 'mapa');
+  if(v === 'mapa'){ drawMap(); if(MAP) setTimeout(() => MAP.invalidateSize(), 50); }
+}
+
+/* ---------- canales ---------- */
+function renderCanales(){
+  const g = {emergencia:'Emergencias', oficial:'Información oficial', organizaciones:'Organizaciones'};
+  $('#canales').innerHTML = ['emergencia', 'oficial', 'organizaciones'].map((k) => {
+    const L = DATA.canales.filter((c) => c.grupo === k); if(!L.length) return '';
+    return '<div class="mut" style="margin-top:6px;font-weight:700">' + g[k] + '</div>' + L.map((c) => {
+      const u = safeUrl(c.url), tel = String(c.tel || '').replace(/[^\d+]/g, '');
+      return '<div class="card"><div><b>' + esc(c.nombre) + '</b><span class="mut">' + esc(c.detalle) + '</span>' +
+        (u ? '<div><a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')) + '</a></div>' : '') +
+        (c.tel && c.grupo !== 'emergencia' ? '<div class="mut">Tel.: ' + esc(c.tel) + '</div>' : '') + '</div>' +
+        (c.grupo === 'emergencia' && tel ? '<a class="tel" href="tel:' + esc(tel) + '">' + esc(c.tel) + '</a>' : '') + '</div>';
+    }).join('');
+  }).join('');
+}
+
+/* ---------- formularios ---------- */
+const T0 = {};
+function fill(sel){ $(sel).innerHTML = '<option value="">Elegí</option>' + CITIES.map((c) => '<option>' + esc(c) + '</option>').join(''); }
+function vals(form, name){ return $$('#' + form.id + ' input[name="' + name + '"]:checked').map((i) => i.value); }
+function outbox(){ return store.get('outbox') || []; }
+function send(payload){
+  return fetch(CONFIG.API_URL, {method:'POST', body:JSON.stringify(payload)}).then((r) => r.json()).then((j) => { if(!j || !j.ok) throw new Error((j && j.error) || 'error'); return j; });
+}
+function flush(){
+  if(!CONFIG.API_URL || !navigator.onLine) return;
+  const box = outbox(); if(!box.length) return;
+  const rest = [];
+  Promise.all(box.map((p) => send(p).catch(() => { rest.push(p); }))).then(() => { store.set('outbox', rest); if(box.length > rest.length) say('Envío completado', '<p>Se enviaron ' + (box.length - rest.length) + ' formularios que habían quedado guardados.</p>'); });
+}
+function submitForm(form, kind, err, done){
+  return (ev) => {
+    ev.preventDefault();
+    const fd = new FormData(form);
+    const p = {tipo:kind, enviado:new Date().toString(), web:fd.get('web') || ''};
+    const msg = $(err); msg.textContent = '';
+    if(kind === 'pedido'){
+      p.necesidades = vals(form, 'nec').join(', '); p.personas = fd.get('personas'); p.ciudad = fd.get('ciudad'); p.barrio = fd.get('barrio');
+      if(!p.necesidades){ msg.textContent = 'Elegí al menos una necesidad.'; return; }
+    }else{
+      p.ofrece = vals(form, 'ofr').join(', '); p.detalle = fd.get('detalle'); p.ciudad = fd.get('ciudad'); p.disponibilidad = fd.get('disponibilidad');
+      if(!p.ofrece){ msg.textContent = 'Elegí al menos una opción.'; return; }
+    }
+    p.nombre = fd.get('nombre'); p.contacto = fd.get('contacto'); p.comentario = fd.get('comentario');
+    if(!p.ciudad){ msg.textContent = 'Elegí la ciudad.'; return; }
+    if(String(p.contacto || '').replace(/\D/g, '').length < 6){ msg.textContent = 'Escribí un teléfono o WhatsApp para que te contacten.'; return; }
+    if(!fd.get('ok')){ msg.textContent = 'Necesitamos tu permiso para usar estos datos.'; return; }
+    if(Date.now() - (T0[form.id] || 0) < 3000){ msg.textContent = 'Revisá los datos y volvé a tocar Enviar.'; T0[form.id] = 0; return; }
+    const summary = (kind === 'pedido' ? 'Pedido de ayuda: ' + p.necesidades + ' · ' + p.personas + ' persona(s)' : 'Oferta de ayuda: ' + p.ofrece + (p.detalle ? ' (' + p.detalle + ')' : '')) +
+      ' · ' + p.ciudad + (p.barrio ? ', ' + p.barrio : '') + ' · ' + (p.nombre || '') + ' ' + p.contacto + (p.comentario ? ' · ' + p.comentario : '');
+    const coord = CONFIG.WHATSAPP_COORD ? '<p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/' + esc(CONFIG.WHATSAPP_COORD) + '?text=' + encodeURIComponent(summary) + '">Enviar también por WhatsApp a coordinación</a></p>' : '';
+    const show = (html) => { form.classList.add('hide'); const d = $(done); d.innerHTML = html; d.classList.remove('hide'); d.scrollIntoView({block:'start'}); };
+    if(!CONFIG.API_URL){
+      show('<div class="warnbox"><b>No se envió.</b> Esta es la versión de prueba y todavía no está conectada a la central de moderación. Si necesitás ayuda ahora, llamá al <a href="tel:911">911</a>, al <a href="tel:132">132</a> o al <a href="tel:141">141</a>, o acercate a tu refugio.</div>' + coord + '<p><button class="btn" type="button" data-reset="' + form.id + '">Volver al formulario</button></p>');
+      return;
+    }
+    const queued = () => { const b = outbox(); b.push(p); store.set('outbox', b);
+      show('<div class="ok"><b>Guardado en tu teléfono.</b> No hay conexión ahora: se enviará solo cuando vuelva la señal. Podés cerrar la app.</div>' + coord); };
+    if(!navigator.onLine) return queued();
+    send(p).then((j) => show('<div class="ok"><b>Recibido.</b> Número de seguimiento: ' + esc(j.id) + '. El equipo de moderación te va a contactar. Nunca te vamos a pedir dinero ni claves.</div>' + coord + (kind === 'pedido' ? '<p class="mut">Si la situación empeora, llamá al 911, 132 o 141.</p>' : ''))).catch(queued);
+  };
+}
+
+/* ---------- reportes y mensajes ---------- */
+function say(title, html){ $('#mT').textContent = title; $('#mB').innerHTML = html + '<p><button class="btn" type="button" data-close>Cerrar</button></p>'; $('#modal').classList.remove('hide'); }
+function report(id){
+  const p = DATA.puntos.find((x) => x.id === id);
+  say('Reportar un error', '<p class="mut">' + (p ? esc(p.nombre) : 'Información de la app') + '</p><form id="fR" novalidate><div><label class="l" for="rMot">¿Qué está mal?</label><select class="in" id="rMot" name="motivo"><option>Está cerrado o no funciona</option><option>La dirección está mal</option><option>El horario está mal</option><option>Ya no tiene lo que dice</option><option>Otro</option></select></div><div><label class="l" for="rTxt">Contanos más <span class="hint">· opcional</span></label><textarea class="in" id="rTxt" name="texto" maxlength="300"></textarea></div><div><label class="l" for="rTel">Tu contacto <span class="hint">· opcional</span></label><input class="in" id="rTel" name="contacto" maxlength="20" inputmode="tel"></div><button class="btn pri" type="submit">Enviar reporte</button></form>');
+  $('#fR').addEventListener('submit', (ev) => {
+    ev.preventDefault(); const fd = new FormData(ev.target);
+    const r = {tipo:'reporte', punto_id:p ? p.id : '', punto_nombre:p ? p.nombre : '', motivo:fd.get('motivo'), texto:fd.get('texto'), contacto:fd.get('contacto'), enviado:new Date().toString()};
+    if(!CONFIG.API_URL){ say('No se envió', '<p>Esta versión de prueba todavía no está conectada a la central de moderación. Gracias por avisar.</p>'); return; }
+    const q = () => { const b = outbox(); b.push(r); store.set('outbox', b); say('Guardado', '<p>Se enviará cuando haya conexión. Gracias: lo vamos a revisar antes de cambiar el dato.</p>'); };
+    if(!navigator.onLine) return q();
+    send(r).then(() => say('Gracias', '<p>Recibimos tu reporte. Lo revisamos antes de cambiar el dato.</p>')).catch(q);
+  });
+}
+
+/* ---------- navegación ---------- */
+const VIEWS = ['inicio', 'mapa', 'necesito', 'puedo', 'info'];
+function route(){
+  const h = (location.hash || '#inicio').slice(1), v = VIEWS.indexOf(h) > -1 ? h : 'inicio';
+  VIEWS.forEach((k) => $('#v-' + k).classList.toggle('hide', k !== v));
+  $$('.tabs a').forEach((a) => { if(a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  window.scrollTo(0, 0);
+  if(v === 'mapa' && F.view === 'mapa') drawMap();
+}
+function renderAll(){ renderFresh(); renderAvisos(); renderQuick(); renderChips(); renderList(); renderCanales(); }
+
+document.addEventListener('click', (ev) => {
+  const t = ev.target.closest('[data-cat],[data-f],[data-rep],[data-sg],[data-g],[data-close],[data-reset]');
+  if(!t) return;
+  if(t.dataset.cat !== undefined){ ev.preventDefault(); F.cat = t.dataset.cat; renderChips(); renderList(); location.hash = '#mapa'; route(); }
+  else if(t.dataset.f !== undefined){ F.cat = t.dataset.f; renderChips(); renderList(); }
+  else if(t.dataset.rep !== undefined){ report(t.dataset.rep); }
+  else if(t.dataset.sg){ const g = $('#' + t.dataset.sg); const txt = '*' + g.querySelector('summary').textContent + '*\n' + $$('#' + t.dataset.sg + ' li').map((li) => '• ' + li.textContent).join('\n') + '\n\nMás info verificada: ' + appUrl(); window.location.href = wa(txt); }
+  else if(t.dataset.g){ ev.preventDefault(); location.hash = '#info'; route(); const g = $('#' + t.dataset.g); g.open = true; g.scrollIntoView({block:'start'}); }
+  else if(t.dataset.close !== undefined){ $('#modal').classList.add('hide'); }
+  else if(t.dataset.reset){ const f = $('#' + t.dataset.reset); f.classList.remove('hide'); $(f.id === 'fN' ? '#doneN' : '#doneP').classList.add('hide'); T0[f.id] = Date.now(); }
+});
+$('#modal').addEventListener('click', (ev) => { if(ev.target.id === 'modal') $('#modal').classList.add('hide'); });
+document.addEventListener('keydown', (ev) => { if(ev.key === 'Escape') $('#modal').classList.add('hide'); });
+$('#vLista').addEventListener('click', () => setView('lista'));
+$('#vMapa').addEventListener('click', () => setView('mapa'));
+$('#fCity').addEventListener('change', (ev) => { F.city = ev.target.value; renderList(); });
+$('#fQ').addEventListener('input', (ev) => { F.q = ev.target.value; renderList(); });
+$('#gYes').addEventListener('click', () => { $('#gateN').classList.add('hide'); $('#urgN').classList.remove('hide'); });
+$('#gNo').addEventListener('click', () => { $('#gateN').classList.add('hide'); $('#fN').classList.remove('hide'); T0.fN = Date.now(); });
+$('#toFormN').addEventListener('click', () => { $('#urgN').classList.add('hide'); $('#fN').classList.remove('hide'); T0.fN = Date.now(); });
+$('#fN').addEventListener('submit', submitForm($('#fN'), 'pedido', '#errN', '#doneN'));
+$('#fP').addEventListener('submit', submitForm($('#fP'), 'oferta', '#errP', '#doneP'));
+$('#fP').addEventListener('focusin', () => { if(!T0.fP) T0.fP = Date.now(); });
+$('#repGen').addEventListener('click', () => report(''));
+$('#refresh').addEventListener('click', () => refresh(true));
+$('#shareApp').addEventListener('click', () => { window.location.href = wa('Paraguay Nos Ayudamos: agua, refugios, salud y cómo ayudar, con fuente y hora. Funciona sin conexión. ' + appUrl()); });
+window.addEventListener('hashchange', route);
+window.addEventListener('online', () => { renderFresh(); refresh(false); flush(); });
+window.addEventListener('offline', renderFresh);
+
+fill('#nCity'); fill('#pCity');
+if(!CONFIG.API_URL){ $('#demoN').classList.remove('hide'); $('#demoP').classList.remove('hide'); }
+loadLocal(); renderAll(); route(); refresh(false); flush();
+if('serviceWorker' in navigator && location.protocol === 'https:'){ try{ navigator.serviceWorker.register('sw.js').catch(() => {}); }catch(e){} }
+}
+</script>
+</body>
+</html>
