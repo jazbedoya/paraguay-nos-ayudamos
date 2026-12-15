@@ -106,6 +106,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .open .det,#com article.open p,.av .card.open p{display:block}
 .pt,.av .card{cursor:pointer}
 .btn.yel{background:#FFC400;border-color:#E0A800;color:#1a1300;font-weight:700}
+.seg.fo{display:flex;margin:6px 0 4px}
+.seg.fo button{flex:1;min-height:48px;font-size:16px}
 .bk{flex:none;width:44px;height:44px;margin-left:-8px;border:0;border-radius:12px;background:rgba(255,255,255,.16);display:grid;place-items:center;cursor:pointer;padding:0}
 .dep{margin-bottom:16px}
 .dep label{font-weight:700;font-size:18px}
@@ -228,11 +230,11 @@ textarea.in{min-height:84px;resize:vertical}
 .big .btn{width:100%;min-height:52px;font-size:18px}
 </style>
 <section class="view wrap hide" id="v-necesito" aria-label="Necesito ayuda">
-  <h2>Foro de ayuda</h2>
-  <p class="mut">Escribile directo a quien ofrece ayuda.</p>
+  <h2>Foro</h2>
+  <div class="seg fo" role="group" aria-label="Qué ver"><button type="button" data-fo="of" aria-pressed="true" id="foBtnOf">Ofrecen ayuda</button><button type="button" data-fo="com" aria-pressed="false" id="foBtnCom">Avisos</button></div>
   <div class="warnbox hide" id="demoN">Versión de prueba, sin conexión a la base.</div>
-  <p><button class="btn" type="button" data-go-of id="necOf"></button></p>
-  <div id="gateN">
+  <p class="hide"><button class="btn" type="button" data-go-of id="necOf"></button></p>
+  <div id="gateN" class="hide">
     <p><b>¿Hay peligro para la vida ahora?</b> (agua que sube, alguien herido, atrapado o sin poder respirar)</p>
     <div class="gate">
       <button class="btn" type="button" id="gYes" style="background:#B3261E;border-color:#B3261E;color:#fff">Sí, hay peligro ahora</button>
@@ -276,15 +278,21 @@ textarea.in{min-height:84px;resize:vertical}
   </form>
   <div id="doneN" class="hide" role="status"></div>
 
-  <div class="sec" id="ofSec"><h3>Personas que ofrecen ayuda</h3><a class="btn sm" href="#puedo">Ofrecer ayuda</a></div>
-  <p class="mut" id="ofScope"></p>
-  <div class="safe" style="margin:10px 0">Nadie verificó estas ofertas. La ayuda es gratis: no pagues ni des claves. ¿Algo raro? Tocá Reportar.</div>
-  <div id="ofList"></div>
-
-  <div class="sec" id="comSec"><h3>Mensajes de la comunidad</h3><button class="btn sm yel" type="button" data-com>Publicar un aviso</button></div>
-  <p class="mut">Sin verificar. Se borran a las 48 horas.</p>
-  <div class="av" id="com"></div>
-  <button class="btn hide" type="button" id="comMore" style="width:100%;margin-top:8px">Ver más avisos</button>
+  <div id="foOf">
+    <div class="sec" id="ofSec"><h3>Personas que ofrecen ayuda</h3></div>
+    <p class="mut">Escribiles directo por WhatsApp o llamá. <span id="ofScope"></span></p>
+    <a class="btn pri" href="#puedo" style="display:flex;align-items:center;justify-content:center;margin:10px 0">Quiero ofrecer ayuda</a>
+    <div id="ofList"></div>
+    <p class="note">Nadie verificó estas ofertas. La ayuda es gratis: no pagues ni des claves.</p>
+  </div>
+  <div id="foCom" class="hide">
+    <div class="sec" id="comSec"><h3>Avisos de la comunidad</h3></div>
+    <p class="mut">Datos útiles que comparte la gente: un lugar de ayuda, una calle cortada.</p>
+    <button class="btn yel" type="button" data-com style="width:100%;margin:10px 0">Publicar un aviso</button>
+    <div class="av" id="com"></div>
+    <button class="btn hide" type="button" id="comMore" style="width:100%;margin-top:8px">Ver más avisos</button>
+    <p class="note">Sin verificar. Se borran a las 48 horas.</p>
+  </div>
 </section>
 <section class="view wrap hide" id="v-puedo" aria-label="Puedo ayudar">
   <h2>Puedo ayudar</h2>
@@ -605,7 +613,8 @@ function renderOfertas(){
   const L = ofList(), n = L.length, t = (n === 1 ? '1 persona ofrece ayuda' : n + ' personas ofrecen ayuda') + (S.depto ? ' en ' + S.depto : '');
   $('#depOf').textContent = 'Foro: ' + n + (n === 1 ? ' oferta' : ' ofertas') + ' y ' + (DATA.comunidad || []).filter((c) => !S.depto || c.departamento === S.depto).length + ' mensajes';
   $('#necOf').classList.add('hide');
-  $('#ofScope').textContent = S.depto || 'Todo el país';
+  $('#ofScope').textContent = S.depto ? 'Mostrando ' + S.depto + '.' : '';
+  $('#foBtnOf').textContent = 'Ofrecen ayuda (' + n + ')';
   $('#ofList').innerHTML = L.map((o) => {
     const w = telWa(o.contacto), tel = String(o.contacto || '').replace(/[^0-9+]/g, ''), where = [o.ciudad, o.departamento].filter(Boolean).join(' · ');
     return '<article class="card pt of"><div class="cat">' + esc(where || 'Sin ciudad') + ' · publicada ' + esc(newsWhen(o.fecha)) + '</div><h3>' + esc(o.ofrece) + '</h3>' +
@@ -627,6 +636,7 @@ function renderCom(){
       '<div class="acts">' + (w ? '<a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/' + w + '">WhatsApp</a>' : '') + '<button class="btn sm" type="button" data-rep="aviso:' + esc(c.id) + '">Reportar</button></div></article>';
   }).join('') || '<p class="mut">Todavía no hay avisos' + (S.depto ? ' en ' + esc(S.depto) : '') + '.</p>';
   $('#comMore').classList.toggle('hide', L.length <= COM_N);
+  $('#foBtnCom').textContent = 'Avisos (' + L.length + ')';
 }
 function comForm(){
   say('Publicar un aviso', '<p class="mut">Solo ayuda y avisos. Sin enlaces ni pedidos de dinero.</p><form id="fC" novalidate>' +
@@ -647,12 +657,16 @@ function comForm(){
     const r = {tipo:'comunidad', clase:g('clase'), texto:g('texto'), departamento:g('departamento'), ciudad:g('ciudad'), nombre:g('nombre'), contacto:g('contacto'), mostrar_contacto:!!fd.get('mostrar'), web:g('web')};
     if(!LIVE){ say('No se publicó', '<p>Esta versión de prueba todavía no está conectada a la base de datos.</p>'); return; }
     if(!navigator.onLine){ e.textContent = 'No hay conexión. Probá de nuevo cuando vuelva la señal.'; return; }
-    send(r).then((j) => { if(j && j.ok){ say('Publicado', '<p>Tu aviso ya está en el foro.</p>'); refresh(false); } else e.textContent = errMsg(j); })
+    send(r).then((j) => { if(j && j.ok){ foro('com'); say('Publicado', '<p>Tu aviso ya está en el foro.</p>'); refresh(false); } else e.textContent = errMsg(j); })
       .catch(() => { e.textContent = 'No se pudo enviar. Probá de nuevo.'; });
   });
 }
+function foro(k){
+  $('#foOf').classList.toggle('hide', k !== 'of'); $('#foCom').classList.toggle('hide', k !== 'com');
+  $('#foBtnOf').setAttribute('aria-pressed', k === 'of'); $('#foBtnCom').setAttribute('aria-pressed', k === 'com');
+}
 function renderQuick(){
-  $('#quickSel').innerHTML = '<option value="">Elegí</option>' + Object.keys(SHORT).map((k) => '<option value="' + k + '">' + esc(SHORT[k]) + '</option>').join('') + '<option value="_foro">Quién ofrece ayuda</option><option value="_guias">Guías prácticas</option>';
+  $('#quickSel').innerHTML = '<option value="">Elegí</option>' + Object.keys(SHORT).map((k) => '<option value="' + k + '">' + esc(SHORT[k]) + '</option>').join('') + '<option value="_foro">Quién ofrece ayuda</option><option value="_avisos">Avisos de la comunidad</option><option value="_guias">Guías prácticas</option>';
 }
 
 /* ---------- mapa / directorio ---------- */
@@ -922,11 +936,12 @@ function renderAll(){ if(deptoList().indexOf(S.depto) < 0) S.depto = ''; renderD
 
 document.addEventListener('click', (ev) => { const c = ev.target.closest('.pt,.av .card'); if(c && !ev.target.closest('a,button')) c.classList.toggle('open'); });
 document.addEventListener('click', (ev) => {
-  const t = ev.target.closest('[data-cat],[data-f],[data-rep],[data-sg],[data-g],[data-close],[data-reset],[data-atm],[data-go-of],[data-com]');
+  const t = ev.target.closest('[data-cat],[data-f],[data-rep],[data-sg],[data-g],[data-close],[data-reset],[data-atm],[data-go-of],[data-com],[data-fo]');
   if(!t) return;
   if(t.dataset.atm !== undefined){ atmReport(); return; }
   if(t.dataset.com !== undefined){ comForm(); return; }
-  if(t.dataset.goOf !== undefined){ location.hash = '#necesito'; setTimeout(() => $('#ofSec').scrollIntoView({block:'start'}), 80); return; }
+  if(t.dataset.goOf !== undefined){ foro('of'); location.hash = '#necesito'; return; }
+  if(t.dataset.fo){ foro(t.dataset.fo); return; }
   if(t.dataset.cat !== undefined){ ev.preventDefault(); F.cat = t.dataset.cat; renderChips(); renderList(); location.hash = '#mapa'; route(); }
   else if(t.dataset.f !== undefined){ F.cat = t.dataset.f; renderChips(); renderList(); }
   else if(t.dataset.rep !== undefined){ report(t.dataset.rep); }
@@ -943,7 +958,7 @@ $('#fDep').addEventListener('change', (ev) => setDep(ev.target.value));
 $('#dep').addEventListener('change', (ev) => setDep(ev.target.value));
 $('#quickSel').addEventListener('change', (ev) => {
   const v = ev.target.value; ev.target.value = '';
-  if(v === '_foro') location.hash = '#necesito';
+  if(v === '_foro' || v === '_avisos'){ foro(v === '_foro' ? 'of' : 'com'); location.hash = '#necesito'; }
   else if(v === '_guias') location.hash = '#info';
   else if(v){ F.cat = v; renderChips(); renderList(); location.hash = '#mapa'; }
 });
