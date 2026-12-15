@@ -106,6 +106,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 .open .det,#com article.open p,.av .card.open p{display:block}
 .pt,.av .card{cursor:pointer}
 .btn.yel{background:#FFC400;border-color:#E0A800;color:#1a1300;font-weight:700}
+.fo2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 12px}
+.fo2 .btn{min-height:52px;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;font-size:16px;font-weight:700;padding:6px 8px;text-align:center;line-height:1.15}
+.fo2 svg{width:20px;height:20px;flex:none}
 .seg.fo{display:flex;margin:6px 0 4px}
 .seg.fo button{flex:1;min-height:48px;font-size:16px}
 .bk{flex:none;width:44px;height:44px;margin-left:-8px;border:0;border-radius:12px;background:rgba(255,255,255,.16);display:grid;place-items:center;cursor:pointer;padding:0}
@@ -231,7 +234,10 @@ textarea.in{min-height:84px;resize:vertical}
 </style>
 <section class="view wrap hide" id="v-necesito" aria-label="Necesito ayuda">
   <h2>Foro</h2>
-  <button class="btn yel" type="button" data-com style="width:100%;margin:4px 0 10px">Publicar un aviso: algo que falta en la app</button>
+  <div class="fo2">
+    <a class="btn pri" href="#puedo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.4-7 10-7 10Z" fill="currentColor"/></svg>Puedo ayudar</a>
+    <button class="btn yel" type="button" data-com>Publicar información</button>
+  </div>
   <div class="seg fo" role="group" aria-label="Qué ver"><button type="button" data-fo="of" aria-pressed="true" id="foBtnOf">Ofrecen ayuda</button><button type="button" data-fo="com" aria-pressed="false" id="foBtnCom">Avisos</button></div>
   <div class="warnbox hide" id="demoN">Versión de prueba, sin conexión a la base.</div>
   <p class="hide"><button class="btn" type="button" data-go-of id="necOf"></button></p>
@@ -282,13 +288,12 @@ textarea.in{min-height:84px;resize:vertical}
   <div id="foOf">
     <div class="sec" id="ofSec"><h3>Personas que ofrecen ayuda</h3></div>
     <p class="mut">Escribiles directo por WhatsApp o llamá. <span id="ofScope"></span></p>
-    <a class="btn pri" href="#puedo" style="display:flex;align-items:center;justify-content:center;margin:10px 0">Quiero ofrecer ayuda</a>
     <div id="ofList"></div>
     <p class="note">Nadie verificó estas ofertas. La ayuda es gratis: no pagues ni des claves.</p>
   </div>
   <div id="foCom" class="hide">
     <div class="sec" id="comSec"><h3>Avisos de la comunidad</h3></div>
-    <p class="mut">Datos útiles que comparte la gente: un lugar de ayuda, una calle cortada.</p>
+    <p class="mut">Información que falta en la app: un lugar de ayuda, una calle cortada.</p>
     <div class="av" id="com"></div>
     <button class="btn hide" type="button" id="comMore" style="width:100%;margin-top:8px">Ver más avisos</button>
     <p class="note">Sin verificar. Se borran a las 48 horas.</p>
@@ -639,7 +644,7 @@ function renderCom(){
   $('#foBtnCom').textContent = 'Avisos (' + L.length + ')';
 }
 function comForm(){
-  say('Publicar un aviso', '<p class="mut">Solo ayuda y avisos. Sin enlaces ni pedidos de dinero.</p><form id="fC" novalidate>' +
+  say('Publicar información', '<p class="mut">Solo ayuda y avisos. Sin enlaces ni pedidos de dinero.</p><form id="fC" novalidate>' +
     '<div><label class="l" for="cTipo">¿Qué querés avisar?</label><select class="in" id="cTipo" name="clase"><option value="lugar">Un lugar de ayuda que no está en la app</option><option value="aviso">Un aviso útil (calle, cajero, refugio, agua)</option><option value="app">Algo sobre la app</option></select></div>' +
     '<div><label class="l" for="cTxt">Tu aviso <span class="hint">· hasta 300 letras</span></label><textarea class="in" id="cTxt" name="texto" maxlength="300" placeholder="Qué es, dónde queda y en qué horario"></textarea></div>' +
     '<div class="row2"><div><label class="l" for="cDep">Departamento</label><select class="in" id="cDep" name="departamento">' + depOpts(S.depto, 'Elegí') + '</select></div>' +
