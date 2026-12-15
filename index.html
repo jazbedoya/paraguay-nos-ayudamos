@@ -50,8 +50,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 </style>
 <header class="top">
   <div class="wrap">
+    <button class="bk hide" id="back" type="button" aria-label="Volver atrás"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:26px;height:26px"><path d="M15 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#fff" fill-opacity=".14"/><path d="M256 70C222 128 122 214 122 304a134 134 0 0 0 268 0C390 214 290 128 256 70Z" fill="#fff"/><path d="M256 380C246 372 190 335 190 297c0-22 16-38 37-38 13 0 23 7 29 18 6-11 16-18 29-18 21 0 37 16 37 38 0 38-56 75-66 83Z" fill="#D52B1E"/></svg>
-    <div><b>Paraguay Nos Ayudamos</b><small>Info verificada, con fuente y hora</small></div>
+    <div><b>Paraguay Nos Ayudamos</b><small>Ayuda e información, con fuente y hora</small></div>
     <button class="sh" id="shareApp" type="button">Compartir</button>
   </div>
 </header>
@@ -102,6 +103,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .of h3{margin:4px 0 2px;font-size:18px}
 .of .who{font-size:16px;font-weight:600;margin-top:6px}
 #depOf{width:100%;margin-top:8px;text-align:left}
+.bk{flex:none;width:44px;height:44px;margin-left:-8px;border:0;border-radius:12px;background:rgba(255,255,255,.16);display:grid;place-items:center;cursor:pointer;padding:0}
 .dep{margin-bottom:16px}
 .dep label{font-weight:700;font-size:18px}
 .dep select{width:100%;min-height:48px;margin-top:6px;border:1.5px solid var(--blue);border-radius:12px;background:var(--card);padding:6px 12px;font-size:17px;font-weight:600}
@@ -870,6 +872,7 @@ function route(){
   VIEWS.forEach((k) => $('#v-' + k).classList.toggle('hide', k !== v));
   $$('.tabs a').forEach((a) => { if(a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   window.scrollTo(0, 0);
+  $('#back').classList.toggle('hide', v === 'inicio');
   if(v === 'mapa' && F.view === 'mapa') drawMap();
 }
 function renderAll(){ if(deptoList().indexOf(S.depto) < 0) S.depto = ''; renderDep(); renderFresh(); renderNews(); renderOfertas(); renderAvisos(); renderQuick(); renderChips(); renderList(); renderCanales(); renderDonar(); }
@@ -902,6 +905,12 @@ $('#fN').addEventListener('submit', submitForm($('#fN'), 'pedido', '#errN', '#do
 $('#fP').addEventListener('submit', submitForm($('#fP'), 'oferta', '#errP', '#doneP'));
 $('#fP').addEventListener('focusin', () => { if(!T0.fP) T0.fP = Date.now(); });
 $('#repGen').addEventListener('click', () => report(''));
+let NAV = 0;
+window.addEventListener('hashchange', () => { NAV++; });
+$('#back').addEventListener('click', () => {
+  const m = $('[data-close]'); if(m && m.offsetParent){ m.click(); return; }
+  if(NAV > 0){ NAV -= 2; history.back(); } else location.hash = '#inicio';
+});
 $('#refresh').addEventListener('click', () => refresh(true));
 $('#newsMore').addEventListener('click', () => { NEWS_N += 10; renderNews(); });
 /* Como un diario: se actualiza solo cada 5 minutos mientras la app está a la vista, y al volver a ella. */
