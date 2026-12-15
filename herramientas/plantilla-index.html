@@ -102,7 +102,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 .nnew{display:inline-block;background:var(--emer);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 7px;margin-right:6px;vertical-align:2px}
 .of h3{margin:4px 0 2px;font-size:18px}
 .of .who{font-size:16px;font-weight:600;margin-top:6px}
-#depOf{width:100%;margin-top:8px;text-align:left}
+#depOf{display:block;width:100%;margin-top:8px;text-align:left;font-weight:400}
+.pt .det,.news a.n span,#com article p,.av .card p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.open .det,#com article.open p,.av .card.open p{display:block}
+.pt,.av .card{cursor:pointer}
 .bk{flex:none;width:44px;height:44px;margin-left:-8px;border:0;border-radius:12px;background:rgba(255,255,255,.16);display:grid;place-items:center;cursor:pointer;padding:0}
 .dep{margin-bottom:16px}
 .dep label{font-weight:700;font-size:18px}
@@ -133,7 +136,7 @@ button,input,select,textarea{font:inherit;color:inherit}
   </div>
 
   <div class="need">
-    <a class="n1" href="#necesito">Necesito ayuda<small>Ver quién ofrece ayuda cerca</small></a>
+    <a class="n1" href="#necesito">Necesito ayuda<small>Foro: quién ofrece ayuda cerca</small></a>
     <a class="n2" href="#puedo">Puedo ayudar<small>Ofrecer transporte, techo, tiempo</small></a>
   </div>
 
@@ -141,20 +144,15 @@ button,input,select,textarea{font:inherit;color:inherit}
   <div class="q" id="quick"></div>
 
   <div class="sec"><h3>Últimas noticias</h3><span class="mut" id="newsAt"></span></div>
-  <p class="mut" id="newsScope">Se actualizan solas. Las carga un sistema automático desde fuentes oficiales y medios. Confirmá siempre en la fuente.</p>
+  <p class="mut" id="newsScope">Carga automática. Confirmá en la fuente.</p>
   <div class="card news" id="news"></div>
   <button class="btn hide" type="button" id="newsMore" style="width:100%;margin-top:8px">Ver más noticias</button>
-
-  <div class="sec"><h3>Avisos de la comunidad</h3><button class="btn sm" type="button" data-com>Publicar un aviso</button></div>
-  <p class="mut">Los escriben personas como vos: un lugar de ayuda que falta en la app, una calle cortada, un dato útil. Nadie los verificó. Se borran solos a las 48 horas.</p>
-  <div class="av" id="com"></div>
-  <button class="btn hide" type="button" id="comMore" style="width:100%;margin-top:8px">Ver más avisos</button>
 
   <div class="sec"><h3>Situación hoy</h3><a href="#info" data-g="g-ver" class="mut">Cómo verificamos</a></div>
   <p class="mut" id="avScope"></p>
   <div class="av" id="avisos"></div>
 
-  <p class="note">Esta app no es oficial. Reúne información de fuentes oficiales y verificadas, siempre con fecha. Si ves algo mal, tocá “Reportar error”. Una vez abierta, funciona sin conexión.</p>
+  <p class="note">App no oficial. Funciona sin conexión.</p>
 </section>
 
 <style>
@@ -188,7 +186,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 </style>
 <section class="view wrap hide" id="v-mapa" aria-label="Mapa de ayuda">
   <h2>Mapa de ayuda</h2>
-  <p class="mut">Lugares y servicios con su fuente y la fecha en que se verificaron.</p>
+  <p class="mut">Con fuente y fecha.</p>
   <div class="tools">
     <div class="seg" role="group" aria-label="Vista">
       <button id="vLista" type="button" aria-pressed="true">Lista</button>
@@ -231,9 +229,9 @@ textarea.in{min-height:84px;resize:vertical}
 .big .btn{width:100%;min-height:52px;font-size:18px}
 </style>
 <section class="view wrap hide" id="v-necesito" aria-label="Necesito ayuda">
-  <h2>Necesito ayuda</h2>
-  <p class="mut">Acá ves a las personas que ofrecen ayuda, con su ciudad y su teléfono, para escribirles directo. Tus datos no se publican: vos elegís a quién contactar.</p>
-  <div class="warnbox hide" id="demoN">Versión de prueba: las ofertas de ayuda aparecen cuando la app está conectada. Si necesitás ayuda ahora, llamá a los números de emergencia o acercate a tu refugio.</div>
+  <h2>Foro de ayuda</h2>
+  <p class="mut">Escribile directo a quien ofrece ayuda.</p>
+  <div class="warnbox hide" id="demoN">Versión de prueba, sin conexión a la base.</div>
   <p><button class="btn" type="button" data-go-of id="necOf"></button></p>
   <div id="gateN">
     <p><b>¿Hay peligro para la vida ahora?</b> (agua que sube, alguien herido, atrapado o sin poder respirar)</p>
@@ -279,17 +277,21 @@ textarea.in{min-height:84px;resize:vertical}
   </form>
   <div id="doneN" class="hide" role="status"></div>
 
-  <div class="sec" id="ofSec"><h3>Personas que ofrecen ayuda</h3></div>
+  <div class="sec" id="ofSec"><h3>Personas que ofrecen ayuda</h3><a class="btn sm" href="#puedo">Ofrecer ayuda</a></div>
   <p class="mut" id="ofScope"></p>
-  <div class="safe" style="margin:10px 0">Son ofertas de personas voluntarias, publicadas por ellas mismas y bajo su responsabilidad. Nadie las verificó. La ayuda es gratis: no pagues ni des claves o datos bancarios. Encontrate en un lugar público y avisale a alguien de confianza. Si algo te parece raro, tocá Reportar: con 3 reportes la oferta se oculta sola.</div>
+  <div class="safe" style="margin:10px 0">Nadie verificó estas ofertas. La ayuda es gratis: no pagues ni des claves. ¿Algo raro? Tocá Reportar.</div>
   <div id="ofList"></div>
-  <p class="mut" style="margin-top:14px">También podés buscar <a href="#mapa">agua, refugios, comida y salud en el Mapa de ayuda</a>.</p>
+
+  <div class="sec" id="comSec"><h3>Mensajes de la comunidad</h3><button class="btn sm" type="button" data-com>Publicar un aviso</button></div>
+  <p class="mut">Sin verificar. Se borran a las 48 horas.</p>
+  <div class="av" id="com"></div>
+  <button class="btn hide" type="button" id="comMore" style="width:100%;margin-top:8px">Ver más avisos</button>
 </section>
 <section class="view wrap hide" id="v-puedo" aria-label="Puedo ayudar">
   <h2>Puedo ayudar</h2>
-  <p class="mut">Contanos cómo podés ayudar y de qué ciudad sos. Tu oferta se publica con tu nombre, ciudad y teléfono para que quien necesite te escriba directo.</p>
+  <p class="mut">Tu oferta se publica con tu nombre, ciudad y teléfono.</p>
   <div class="warnbox hide" id="demoP">Versión de prueba: este formulario todavía no está conectado.</div>
-  <div class="safe" style="margin:10px 0">No entres a zonas inundadas. Coordiná la entrega en un lugar seguro y público, y nunca pidas ni aceptes dinero por ayudar.</div>
+  <div class="safe" style="margin:10px 0">Entregá en un lugar público. Nunca pidas ni aceptes dinero.</div>
   <form id="fP" novalidate>
     <fieldset><legend>¿Qué podés ofrecer?</legend>
       <div class="opts">
@@ -316,9 +318,9 @@ textarea.in{min-height:84px;resize:vertical}
     </div>
     <div><label class="l" for="pCom">Algo más <span class="hint">· opcional</span></label><textarea class="in" id="pCom" name="comentario" maxlength="300"></textarea></div>
     <input class="hp" tabindex="-1" autocomplete="off" name="web" aria-hidden="true">
-    <label class="cons"><input type="checkbox" name="publicar" id="pPub" checked><span><b>Publicar mi oferta en la app</b> con mi nombre, mi ciudad y mi teléfono, para que las personas que necesitan ayuda me escriban directo. Se publica al instante, bajo mi responsabilidad, y se quita sola a los 14 días.</span></label>
-    <label class="cons"><input type="checkbox" name="ok" required>Autorizo el uso de estos datos para coordinar ayuda en la emergencia.</label>
-    <div class="safe">¿Querés donar para familias afectadas? Llevá tus donaciones a un <a href="#mapa" data-cat="acopio">centro de acopio oficial</a>. Para sostener esta app, mirá <a href="#info" data-g="donar">Cuentas claras</a>.</div>
+    <label class="cons"><input type="checkbox" name="publicar" id="pPub" checked><span><b>Publicar mi oferta</b> con mi nombre, ciudad y teléfono, bajo mi responsabilidad. Se quita a los 14 días.</span></label>
+    <label class="cons"><input type="checkbox" name="ok" required>Autorizo el uso de estos datos.</label>
+
     <div class="big"><button class="btn pri" type="submit">Enviar oferta</button></div>
     <p class="mut" id="errP" role="alert"></p>
   </form>
@@ -352,7 +354,7 @@ textarea.in{min-height:84px;resize:vertical}
 </style>
 <section class="view wrap hide" id="v-info" aria-label="Información útil">
   <h2>Información útil</h2>
-  <p class="mut">Guías cortas para actuar. Se guardan en tu teléfono y podés compartirlas por WhatsApp.</p>
+
 
   <details class="gd" id="g-inund"><summary>Inundación: antes, durante y después</summary><div class="b">
     <h4>Si el agua se acerca</h4>
@@ -437,7 +439,7 @@ textarea.in{min-height:84px;resize:vertical}
   <div class="wrap">
     <a href="#inicio" data-v="inicio"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a>
     <a href="#mapa" data-v="mapa"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mapa</a>
-    <a href="#necesito" data-v="necesito"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Necesito</a>
+    <a href="#necesito" data-v="necesito"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Foro</a>
     <a href="#puedo" data-v="puedo"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.4 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg>Puedo ayudar</a>
     <a href="#info" data-v="info"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Info útil</a>
   </div>
@@ -486,16 +488,16 @@ const CATS = {
 const SHORT = {inundacion:'Zonas inundadas',corte:'Rutas cortadas',agua:'Agua',refugio:'Refugio',salud:'Salud',alimentos:'Comida',cajero:'Cajeros',acopio:'Donar',animales:'Animales',energia:'Cargar celular'};
 const DEPTOS = ['Alto Paraguay','Alto Paraná','Amambay','Asunción','Boquerón','Caaguazú','Caazapá','Canindeyú','Central','Concepción','Cordillera','Guairá','Itapúa','Misiones','Ñeembucú','Paraguarí','Presidente Hayes','San Pedro'];
 const NOTE = {
-  agua:'ESSAP reparte agua con camiones cisterna, canillas en refugios y botellas, pero no publicó la lista de lugares. Mientras tanto, <a href="#info" data-g="g-agua">hacé segura el agua</a> hirviéndola o con lavandina.',
-  refugio:'En Asunción, el mapa oficial de los refugios está en el <a href="https://emergencia.asuncion.gov.py/" target="_blank" rel="noopener">Portal Municipal de Emergencia</a>. En otras ciudades, consultá a tu municipalidad o a la SEN.',
-  salud:'En una emergencia médica llamá al <a href="tel:141">141</a> (SEME). La situación de cada hospital cambia: confirmá antes de trasladarte.',
-  acopio:'Antes de llevar donaciones, preguntá qué hace falta. La Municipalidad no recibe dinero directamente.',
-  alimentos:'La SEN asiste a familias damnificadas censadas. Si estás en un refugio, pedí que tu familia figure en el censo.',
-  energia:'Todavía no hay puntos de carga verificados. ¿Tenés generador o paneles y podés ofrecer carga? <a href="#puedo">Ofrecelo acá</a>: lo verificamos antes de publicarlo.',
-  cajero:'Ningún banco ni red publica hoy qué cajeros funcionan. Aquí aparecen los avisos de otras personas, como reporte ciudadano sin verificar, y cada uno vence a las 6 horas. ¿Sacaste plata recién o encontraste uno sin servicio? <button class="btn sm" type="button" data-atm>Avisar sobre un cajero</button> Otras formas de sacar efectivo, en <a href="#info" data-g="g-plata">Dinero</a>.',
-  inundacion:'Zonas afectadas por el agua según fuentes oficiales. No entres a zonas inundadas salvo para evacuar. El nivel del río en Asunción está en el <a href="https://emergencia.asuncion.gov.py/" target="_blank" rel="noopener">Portal Municipal de Emergencia</a>.',
-  corte:'Rutas, puentes y calles cerrados o con paso restringido según el MOPC y la Patrulla Caminera. Antes de viajar, confirmá en los canales oficiales del MOPC. Nunca cruces una calle, ruta o puente con agua encima.',
-  animales:'Si ves un animal atrapado en el agua, no entres solo: avisá a un grupo de rescate. Si hay personas en riesgo, llamá al <a href="tel:132">132</a>. Podés ayudar con alimento balanceado, medicamentos o transportadoras, o como hogar temporal: <a href="#puedo">ofrecelo acá</a>.'
+  agua:'ESSAP reparte agua, pero no publicó dónde. <a href="#info" data-g="g-agua">Cómo hacer segura el agua</a>.',
+  refugio:'Asunción: mapa oficial en el <a href="https://emergencia.asuncion.gov.py/" target="_blank" rel="noopener">Portal Municipal</a>.',
+  salud:'Emergencia médica: <a href="tel:141">141</a>. Confirmá antes de ir.',
+  acopio:'Preguntá qué hace falta antes de llevar.',
+  alimentos:'En un refugio, pedí que tu familia figure en el censo.',
+  energia:'¿Podés ofrecer carga? <a href="#puedo">Ofrecelo acá</a>.',
+  cajero:'Avisos de otras personas, sin verificar. Vencen a las 6 horas. <button class="btn sm" type="button" data-atm>Avisar sobre un cajero</button>',
+  inundacion:'No entres a zonas inundadas salvo para evacuar.',
+  corte:'Nunca cruces una calle, ruta o puente con agua encima.',
+  animales:'No entres solo al agua por un animal. Podés ofrecer alimento u hogar temporal <a href="#puedo">acá</a>.'
 };
 const EST = {confirmado:'Confirmado',pendiente:'Pendiente de verificación',reporte:'Reporte ciudadano'};
 
@@ -603,9 +605,9 @@ function ofList(){ return (DATA.ofertas || []).filter((o) => !S.depto || !o.depa
 function telWa(c){ let d = String(c || '').replace(/\D/g, ''); if(d.charAt(0) === '0') d = '595' + d.slice(1); return d.length >= 9 ? d : ''; }
 function renderOfertas(){
   const L = ofList(), n = L.length, t = (n === 1 ? '1 persona ofrece ayuda' : n + ' personas ofrecen ayuda') + (S.depto ? ' en ' + S.depto : '');
-  $('#depOf').innerHTML = '<b>' + esc(t) + '</b> · ver';
-  $('#necOf').textContent = 'Ver quién ofrece ayuda' + (S.depto ? ' en ' + S.depto : '') + ' (' + n + ')';
-  $('#ofScope').textContent = S.depto ? 'Ofertas de ' + S.depto + '. Para ver otras, cambiá el departamento en Inicio.' : 'Ofertas de todo el país. Elegí tu departamento en Inicio para ver las más cercanas.';
+  $('#depOf').innerHTML = '<b>Foro:</b> ' + esc(t) + ' y ' + (DATA.comunidad || []).filter((c) => !S.depto || c.departamento === S.depto).length + ' mensajes · ver';
+  $('#necOf').classList.add('hide');
+  $('#ofScope').textContent = S.depto || 'Todo el país';
   $('#ofList').innerHTML = L.map((o) => {
     const w = telWa(o.contacto), tel = String(o.contacto || '').replace(/[^0-9+]/g, ''), where = [o.ciudad, o.departamento].filter(Boolean).join(' · ');
     return '<article class="card pt of"><div class="cat">' + esc(where || 'Sin ciudad') + ' · publicada ' + esc(newsWhen(o.fecha)) + '</div><h3>' + esc(o.ofrece) + '</h3>' +
@@ -625,18 +627,18 @@ function renderCom(){
     return '<article class="card"><div class="meta"><span class="bd reporte">Reporte ciudadano</span><span>' + esc(COMT[c.tipo] || 'Aviso') + ' · ' + esc(newsWhen(c.fecha)) + '</span></div>' +
       '<p style="margin:8px 0 6px;overflow-wrap:anywhere">' + esc(c.texto) + '</p><div class="meta">' + esc([c.nombre || 'Sin nombre', c.ciudad, c.departamento].filter(Boolean).join(' · ')) + '</div>' +
       '<div class="acts">' + (w ? '<a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/' + w + '">WhatsApp</a>' : '') + '<button class="btn sm" type="button" data-rep="aviso:' + esc(c.id) + '">Reportar</button></div></article>';
-  }).join('') || '<p class="mut">Todavía no hay avisos' + (S.depto ? ' en ' + esc(S.depto) : '') + '. Si sabés de un lugar de ayuda que no está en la app, publicalo.</p>';
+  }).join('') || '<p class="mut">Todavía no hay avisos' + (S.depto ? ' en ' + esc(S.depto) : '') + '.</p>';
   $('#comMore').classList.toggle('hide', L.length <= COM_N);
 }
 function comForm(){
-  say('Publicar un aviso', '<p class="mut">Solo ayuda y avisos de la emergencia. Se publica al instante, con tu ciudad, como reporte ciudadano y bajo tu responsabilidad. No se permiten enlaces, ventas ni pedidos de dinero.</p><form id="fC" novalidate>' +
+  say('Publicar un aviso', '<p class="mut">Solo ayuda y avisos. Sin enlaces ni pedidos de dinero.</p><form id="fC" novalidate>' +
     '<div><label class="l" for="cTipo">¿Qué querés avisar?</label><select class="in" id="cTipo" name="clase"><option value="lugar">Un lugar de ayuda que no está en la app</option><option value="aviso">Un aviso útil (calle, cajero, refugio, agua)</option><option value="app">Algo sobre la app</option></select></div>' +
     '<div><label class="l" for="cTxt">Tu aviso <span class="hint">· hasta 300 letras</span></label><textarea class="in" id="cTxt" name="texto" maxlength="300" placeholder="Qué es, dónde queda y en qué horario"></textarea></div>' +
     '<div class="row2"><div><label class="l" for="cDep">Departamento</label><select class="in" id="cDep" name="departamento">' + depOpts(S.depto, 'Elegí') + '</select></div>' +
     '<div><label class="l" for="cCity">Ciudad</label><input class="in" id="cCity" name="ciudad" maxlength="60"></div></div>' +
     '<div class="row2"><div><label class="l" for="cNom">Nombre o apodo</label><input class="in" id="cNom" name="nombre" maxlength="40"></div>' +
     '<div><label class="l" for="cTel">Teléfono</label><input class="in" id="cTel" name="contacto" type="tel" maxlength="20" inputmode="tel"></div></div>' +
-    '<label class="cons"><input type="checkbox" name="mostrar"><span>Mostrar mi teléfono en el aviso. Si no lo marcás, no se publica: solo sirve para evitar abusos.</span></label>' +
+    '<label class="cons"><input type="checkbox" name="mostrar"><span>Mostrar mi teléfono</span></label>' +
     '<input class="hp" tabindex="-1" autocomplete="off" name="web" aria-hidden="true">' +
     '<p class="mut" id="errC" role="alert"></p><button class="btn pri" type="submit">Publicar aviso</button></form>');
   $('#fC').addEventListener('submit', (ev) => {
@@ -647,7 +649,7 @@ function comForm(){
     const r = {tipo:'comunidad', clase:g('clase'), texto:g('texto'), departamento:g('departamento'), ciudad:g('ciudad'), nombre:g('nombre'), contacto:g('contacto'), mostrar_contacto:!!fd.get('mostrar'), web:g('web')};
     if(!LIVE){ say('No se publicó', '<p>Esta versión de prueba todavía no está conectada a la base de datos.</p>'); return; }
     if(!navigator.onLine){ e.textContent = 'No hay conexión. Probá de nuevo cuando vuelva la señal.'; return; }
-    send(r).then((j) => { if(j && j.ok){ say('Publicado', '<p>Tu aviso ya está en la app. Se borra solo a las 48 horas. Si incluye enlaces o pedidos de dinero, no se muestra.</p>'); refresh(false); } else e.textContent = errMsg(j); })
+    send(r).then((j) => { if(j && j.ok){ say('Publicado', '<p>Tu aviso ya está en el foro.</p>'); refresh(false); } else e.textContent = errMsg(j); })
       .catch(() => { e.textContent = 'No se pudo enviar. Probá de nuevo.'; });
   });
 }
@@ -680,8 +682,8 @@ function renderDep(){
   const info = (DATA.deptos || []).find((d) => d.nombre === S.depto);
   const html = !S.depto ? '' : (info && info.nota)
     ? '<p class="' + (info.emergencia ? 'emer' : '') + '">' + (info.emergencia && !/^En emergencia/.test(info.nota) ? '<b>En emergencia.</b> ' : '') + esc(info.nota) + (safeUrl(info.fuente_url) ? ' <a href="' + esc(info.fuente_url) + '" target="_blank" rel="noopener">Fuente</a>' : '') + '</p>'
-    : '<p class="mut">No hay avisos oficiales específicos para ' + esc(S.depto) + ' en este momento.</p>';
-  $('#depInfo').innerHTML = S.depto ? html : '<p class="mut">Elegilo para ver zonas inundadas, rutas cortadas, cajeros y lugares de ayuda cerca tuyo.</p>';
+    : '';
+  $('#depInfo').innerHTML = S.depto ? html : '';
   const dn = $('#depNote'); dn.innerHTML = S.depto ? '<b>' + esc(S.depto) + '.</b> ' + html.replace(/^<p[^>]*>|<\/p>$/g, '') : ''; dn.classList.toggle('hide', !S.depto);
   const n = (f) => DATA.puntos.filter((p) => inDep(p) && f(p)).length;
   const ayuda = ['agua', 'refugio', 'salud', 'alimentos', 'acopio', 'animales', 'energia'];
@@ -864,7 +866,7 @@ function submitForm(form, kind, err, done){
     if(!navigator.onLine) return queued();
     send(p).then((j) => {
       if(!(j && j.ok)){ msg.textContent = errMsg(j); return; }
-      show('<div class="ok"><b>Recibido.</b> Número de seguimiento: ' + esc(j.id) + '. ' + (p.publicar ? 'Tu oferta ya aparece en la app con tu nombre, ciudad y teléfono (si incluye enlaces o publicidad, no se muestra). Se quita sola a los 14 días.' : 'Tu oferta quedó guardada sin publicarse.') + ' Nunca te vamos a pedir dinero ni claves.</div>' + coord + (kind === 'pedido' ? '<p class="mut">Si la situación empeora, llamá al 911, 132 o 141.</p>' : ''));
+      show('<div class="ok"><b>Recibido.</b> Número de seguimiento: ' + esc(j.id) + '. ' + (p.publicar ? 'Tu oferta ya está publicada.' : 'Tu oferta quedó guardada sin publicarse.') + '</div>' + coord + (kind === 'pedido' ? '<p class="mut">Si la situación empeora, llamá al 911, 132 o 141.</p>' : ''));
     }).catch(queued);
   };
 }
@@ -887,7 +889,7 @@ function report(id){
 }
 
 function atmReport(){
-  say('Avisar sobre un cajero', '<p class="mut">Se publica al instante como reporte ciudadano y vence a las 6 horas.</p><form id="fA" novalidate>' +
+  say('Avisar sobre un cajero', '<p class="mut">Se publica al instante. Vence a las 6 horas.</p><form id="fA" novalidate>' +
     '<div class="row2"><div><label class="l" for="aDep">Departamento</label><select class="in" id="aDep" name="departamento">' + depOpts(S.depto, 'Elegí') + '</select></div>' +
     '<div><label class="l" for="aCity">Ciudad</label><input class="in" id="aCity" name="ciudad" maxlength="50"></div></div>' +
     '<div><label class="l" for="aLugar">¿Dónde está?</label><input class="in" id="aLugar" name="lugar" maxlength="60" placeholder="Ej.: estación de servicio, shopping, sucursal"></div>' +
@@ -918,6 +920,7 @@ function route(){
 }
 function renderAll(){ if(deptoList().indexOf(S.depto) < 0) S.depto = ''; renderDep(); renderFresh(); renderNews(); renderOfertas(); renderCom(); renderAvisos(); renderQuick(); renderChips(); renderList(); renderCanales(); renderDonar(); }
 
+document.addEventListener('click', (ev) => { const c = ev.target.closest('.pt,.av .card'); if(c && !ev.target.closest('a,button')) c.classList.toggle('open'); });
 document.addEventListener('click', (ev) => {
   const t = ev.target.closest('[data-cat],[data-f],[data-rep],[data-sg],[data-g],[data-close],[data-reset],[data-atm],[data-go-of],[data-com]');
   if(!t) return;
