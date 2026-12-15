@@ -830,6 +830,7 @@ function flush(){
   const rest = []; let sent = 0;
   Promise.all(box.map((p) => send(p).then((j) => { if(j && j.ok) sent++; }).catch(() => { rest.push(p); }))).then(() => {
     store.set('outbox', rest);
+    if(sent) refresh(false);
     if(sent) say('Envío completado', '<p>Se enviaron ' + sent + ' formularios que habían quedado guardados.</p>');
   });
 }
@@ -867,7 +868,8 @@ function submitForm(form, kind, err, done){
     if(!navigator.onLine) return queued();
     send(p).then((j) => {
       if(!(j && j.ok)){ msg.textContent = errMsg(j); return; }
-      show('<div class="ok"><b>Recibido.</b> Número de seguimiento: ' + esc(j.id) + '. ' + (p.publicar ? 'Tu oferta ya está publicada.' : 'Tu oferta quedó guardada sin publicarse.') + '</div>' + coord + (kind === 'pedido' ? '<p class="mut">Si la situación empeora, llamá al 911, 132 o 141.</p>' : ''));
+      refresh(false);
+      show('<div class="ok"><b>Recibido.</b> Número de seguimiento: ' + esc(j.id) + '. ' + (p.publicar ? 'Tu oferta ya está publicada.' : 'Tu oferta quedó guardada sin publicarse.') + '</div>' + (p.publicar ? '<p><button class="btn pri" type="button" data-go-of>Ver en el foro</button></p>' : '') + coord + (kind === 'pedido' ? '<p class="mut">Si la situación empeora, llamá al 911, 132 o 141.</p>' : ''));
     }).catch(queued);
   };
 }
@@ -917,6 +919,7 @@ function route(){
   $$('.tabs a').forEach((a) => { if(a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   window.scrollTo(0, 0);
   $('#back').classList.toggle('hide', v === 'inicio');
+  if(v === 'necesito' && Date.now() - (store.get('fetched') || 0) > 15000) refresh(false);
   if(v === 'mapa' && F.view === 'mapa') drawMap();
 }
 function renderAll(){ if(deptoList().indexOf(S.depto) < 0) S.depto = ''; renderDep(); renderFresh(); renderNews(); renderOfertas(); renderCom(); renderAvisos(); renderQuick(); renderChips(); renderList(); renderCanales(); renderDonar(); }
