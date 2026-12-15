@@ -1,129 +1,81 @@
 # Paraguay Nos Ayudamos
 
-Web app gratuita y liviana para la emergencia por inundaciones y temporales en Paraguay (diciembre de 2026). Reúne en un solo lugar:
+Web app gratuita y liviana para la emergencia por inundaciones y temporales en Paraguay (diciembre de 2026). Todo está organizado **por departamento**:
 
-- los números de emergencia (911, 132, 141, 147 y 137),
-- avisos de situación con fuente y fecha,
-- un directorio y mapa de agua, refugios, salud, centros de acopio, alimentos, puntos de carga y cajeros,
+- números de emergencia (911, 132, 141, 147 y 137),
+- **últimas noticias** que se actualizan solas, siempre con fuente y hora,
+- **zonas inundadas** y **calles y rutas cortadas**, con desvíos cuando la fuente los informa,
+- agua, refugios, salud, alimentos, centros de acopio y puntos de carga,
+- **cajeros que funcionan**: solo los confirmados por el equipo, y cada dato vence a las 6 horas,
+- **animales**: refugios, rescate y cómo ayudar,
 - formularios privados y moderados para **pedir** y **ofrecer** ayuda,
-- guías prácticas para inundaciones, cortes de luz, agua segura, salud, batería, dinero y estafas.
+- guías prácticas y un registro público de donaciones para mantener la app.
 
-Pesa 68 KB (unos 20 KB comprimida), carga rápido en 3G, funciona sin conexión una vez abierta y comparte todo por WhatsApp.
+Pesa unos 105 KB (cerca de 28 KB comprimida), funciona sin conexión una vez abierta y comparte por WhatsApp.
 
 ![Pantallas de la app](capturas/pantallas.png)
 
-> **No es una app oficial.** Reúne información de fuentes oficiales y verificadas, siempre con fecha. No reemplaza a la SEN, a la Municipalidad ni a los servicios de emergencia.
+> **No es una app oficial.** No reemplaza a la SEN, a las municipalidades ni a los servicios de emergencia.
 
 ## Qué hay en este repositorio
 
 | Archivo o carpeta | Para qué sirve |
 | --- | --- |
-| `index.html` | La app completa: HTML, CSS, JavaScript y los datos iniciales. |
-| `sw.js` | Modo sin conexión (*service worker*). |
-| `manifest.webmanifest`, `icon*.png`, `icon.svg` | Instalación en la pantalla de inicio del teléfono. |
-| `admin/Code.gs` | Panel de administración y API para Google Sheets (Apps Script). |
-| `capturas/` | Capturas reales de la app en un teléfono. |
-| `herramientas/` | Plantillas, datos iniciales (`semilla.json`) y `build.py` para regenerar `index.html` y `admin/Code.gs`. |
+| `index.html` | La app completa, ya conectada a la base de datos. |
+| `admin.html` | Panel de moderación (pedidos, ofertas, reportes, lugares, avisos, noticias, canales, departamentos y finanzas). |
+| `sw.js`, `manifest.webmanifest`, `icon*` | Modo sin conexión e instalación en el teléfono. |
+| `supabase/schema.sql` | Tablas, permisos y funciones de la base de datos. Se puede ejecutar más de una vez. |
+| `supabase/seed.sql` | Datos iniciales con sus fuentes. |
+| `functions/api/datos.js` | Caché de 60 segundos para Cloudflare Pages (opcional, para mucho tráfico). |
+| `herramientas/` | Plantillas sin configurar y datos iniciales. |
 
-## Probarla ya
+## Cómo funciona
 
-Abrí `index.html` en el navegador. Sin configurar nada funciona como **versión de prueba**: muestra los datos verificados incluidos y avisa que los formularios todavía no envían nada.
+- **Base de datos:** Supabase (Postgres). El público no puede leer ni escribir tablas: solo puede llamar a dos funciones, `datos_publicos()` (lo publicado) y `enviar_formulario()` (pedidos, ofertas y reportes, con límite de envíos).
+- **La clave que está en `index.html` es pública por diseño** (clave publicable). La seguridad está en los permisos de la base, no en esconderla.
+- **Pedidos, ofertas y reportes** solo los ven los moderadores. Se borran 30 días después de cerrados.
+- **Noticias:** una tarea automática busca cada hora en fuentes oficiales y medios conocidos y las carga como `pendiente` con su enlace. La app las muestra como "automático, sin verificar por el equipo" hasta que un moderador toca **Verificado ahora**. Para ocultar una, desmarcá `publicado`.
+- **La app se actualiza sola** cada 5 minutos mientras está abierta y cada vez que se vuelve a ella.
+- **Cajeros, refugios y lugares de ayuda nunca se publican en automático:** los carga y verifica una persona.
 
-## Ponerla en marcha
+## Pasos para lanzar
 
-### 1. Panel de administración (15 minutos)
+1. **Moderadores.** En Supabase > SQL Editor:
+   ```sql
+   insert into public.moderadores (email, nombre, rol) values ('tu-email@ejemplo.com', 'Tu nombre', 'admin');
+   ```
+   Los demás moderadores van con rol `moderador`.
+2. **Inicio de sesión del panel.** En Supabase > Authentication:
+   - creá un usuario por cada moderador (Users > Add user, con su email),
+   - desactivá el registro público (Sign In / Providers > "Allow new users to sign up"),
+   - en URL Configuration poné la dirección pública de `admin.html` en *Site URL* y *Redirect URLs*.
+   El panel manda un enlace al email; no hay contraseñas.
+3. **Publicar.**
+   - *GitHub Pages* (el repositorio tiene que ser público): Settings > Pages > rama `main`, carpeta `/`.
+   - *Cloudflare Pages* (sirve con repositorio privado y aguanta más tráfico): conectá el repositorio, sin comando de compilación, carpeta de salida `/`. Agregá las variables `SUPABASE_URL` y `SUPABASE_KEY`, y en `index.html` poné `DATA_URL: '/api/datos'`. Así, aunque entren miles de personas a la vez, la base recibe cerca de una consulta por minuto.
+4. **Opcional.** En `CONFIG` de `index.html`: `WHATSAPP_COORD` (número de coordinación), `APP_URL` (enlace público) y `DONAR`.
+5. **Limpieza diaria.** Activá la extensión `pg_cron` y programá `select public.borrar_datos_vencidos();` (el ejemplo está al final de `schema.sql`).
+6. Cada vez que cambies `index.html`, cambiá `VERSION` en `sw.js`.
 
-1. Creá una hoja de cálculo de Google nueva y compartila **solo** con el equipo de moderación.
-2. Abrí **Extensiones > Apps Script**, borrá lo que haya, pegá el contenido de `admin/Code.gs` y guardá.
-3. Elegí la función `configurar` y tocá **Ejecutar**. Aceptá los permisos. Se crean seis pestañas:
-   - **Públicas** (azul): `PUNTOS`, `AVISOS`, `CANALES`. La app solo lee las filas con `publicado = SI`.
-   - **Privadas** (rojo): `PEDIDOS`, `OFERTAS`, `REPORTES`. La app solo agrega filas; nunca las lee.
-4. Volvé a la hoja y usá el menú **Nos Ayudamos > Cargar datos iniciales**.
-5. En Apps Script: **Implementar > Nueva implementación > Aplicación web**. Ejecutar como: **Yo**. Quién tiene acceso: **Cualquier usuario**. Copiá la URL que termina en `/exec`.
+## Donaciones para mantener la app
 
-### 2. Conectar la app
+El botón de donar aparece solo si `CONFIG.DONAR` tiene `url` y `titular`. Antes de activarlo:
 
-En `index.html`, buscá el bloque `CONFIG` y completalo:
+- la cuenta tiene que estar a nombre de una organización con personería jurídica, no de una persona;
+- el cobro lo hace la plataforma de pagos: la app nunca pide ni guarda datos de tarjetas o cuentas;
+- cada ingreso y cada gasto se carga en la pestaña **Finanzas** del panel, con comprobante, y se ve en la app.
 
-```js
-const CONFIG = {
-  API_URL: 'https://script.google.com/macros/s/XXXX/exec', // la URL del paso anterior
-  WHATSAPP_COORD: '',   // opcional: número de coordinación, formato 5959XXXXXXXX
-  APP_URL: ''           // opcional: el enlace público de la app
-};
-```
+Estas donaciones pagan solo el mantenimiento de la app. La ayuda a las familias va por los centros de acopio y las organizaciones.
 
-Si usás `herramientas/build.py`, hacé el cambio en `herramientas/plantilla-index.html` y regenerá.
+## Reglas de moderación
 
-### 3. Publicarla gratis
+- No publicar datos personales ni domicilios exactos de personas damnificadas.
+- Verificar un lugar antes de marcarlo como operativo, y volver a verificarlo cada día (cajeros: cada 6 horas).
+- No presentar un reporte ciudadano como hecho confirmado.
+- No enviar voluntarios a zonas inundadas o peligrosas.
+- No pedir contraseñas ni datos bancarios.
+- Nunca inventar coordenadas: un lugar aparece en el mapa solo si alguien confirmó su ubicación.
 
-- **Cloudflare Pages** (sirve con repositorio privado): conectá el repositorio, sin comando de compilación, carpeta de salida `/`.
-- **Netlify**: conectá el repositorio o arrastrá la carpeta a Netlify Drop.
-- **GitHub Pages**: en planes gratuitos necesita que el repositorio sea público. Después: *Settings > Pages > Deploy from a branch > main / root*.
+## Licencia
 
-Las tres dan HTTPS, que el modo sin conexión necesita.
-
-### 4. Antes de lanzar
-
-- [ ] Hay al menos una organización que recibe las derivaciones de pedidos y ofertas.
-- [ ] Hay moderadores con turnos, y solo ellos tienen acceso a la hoja.
-- [ ] Cada punto publicado tiene fuente, fecha y responsable de verificación.
-- [ ] Un abogado revisó el aviso de privacidad.
-- [ ] Diez personas la probaron en teléfonos de gama baja y con datos móviles.
-- [ ] `CONFIG.API_URL` está completo y un envío de prueba llegó a la hoja.
-
-## Operación diaria
-
-**Verificar.** Un punto es *Confirmado* solo si viene de una fuente oficial o alguien del equipo llamó o fue al lugar. Después de verificar, elegí la fila y usá **Nos Ayudamos > Marcar fila como verificada ahora**: guarda la fecha, la hora y quién lo hizo. La app avisa cuando un dato tiene más de 24 horas.
-
-**Ubicaciones.** Nunca inventes coordenadas. Al verificar en el lugar, en Google Maps mantené presionado el punto, copiá las coordenadas y pegalas en `lat` y `lng` (por ejemplo `-25.28` y `-57.63`). Solo los puntos con coordenadas aparecen en el mapa; los demás se ven en la lista, con el botón **Cómo llegar** por dirección.
-
-**Moderar pedidos y ofertas.** Cambiá `estado_gestion`: nuevo → contactado → derivado → resuelto o descartado. Al cerrar, la hoja anota la fecha sola. No compartas capturas de pedidos en grupos.
-
-**Reportes de error.** Llegan a `REPORTES`. Nunca cambian un dato público solos: alguien los revisa primero.
-
-**Borrar datos personales.** Usá **Nos Ayudamos > Borrar datos personales de más de 30 días** una vez por semana.
-
-**Actualizar la app.** Después de cambiar `index.html`, cambiá `VERSION` en `sw.js` para que los teléfonos descarguen la versión nueva.
-
-## Datos de la pestaña PUNTOS
-
-| Columna | Valores |
-| --- | --- |
-| `cat` | `agua`, `refugio`, `salud`, `acopio`, `alimentos`, `energia`, `cajero` |
-| `estado` | `confirmado`, `pendiente`, `reporte` (reporte ciudadano) |
-| `operativo` | `si`, `parcial`, `no`, `sin confirmar` |
-| `verificado` | Fecha y hora (la pone el menú) |
-| `publicado` | `SI` o `NO` |
-| `verificado_por`, `notas_internas` | Privadas: la app nunca las recibe |
-
-## Privacidad y seguridad
-
-- Los pedidos y ofertas no se publican nunca. La API no tiene ninguna forma de leerlos.
-- El formulario pide ciudad y barrio, nunca la dirección exacta.
-- Nadie pide contraseñas, datos bancarios ni dinero. La app no recibe pagos.
-- Los formularios tienen un campo trampa contra bots, tiempo mínimo de llenado y un límite de 5 envíos por teléfono cada 10 minutos.
-- El servidor neutraliza textos que empiezan con `=`, `+`, `-` o `@` para evitar fórmulas inyectadas en la hoja.
-- Todo dato externo se muestra como texto, nunca como HTML.
-- Nunca uses *Publicar en la web* en la hoja de Google.
-
-## Límites conocidos
-
-- Apps Script tiene un límite de ejecuciones simultáneas. La lectura se guarda en caché 2 minutos y cada teléfono guarda sus datos. Si el tráfico crece mucho, conviene servir un JSON estático o pasar a Supabase.
-- El mapa usa mosaicos de OpenStreetMap y necesita conexión; la lista funciona sin ella. Si el tráfico crece, conviene usar un proveedor de mosaicos propio.
-- Todavía no hay versión en guaraní. Debe hacerla un hablante nativo, no una traducción automática.
-- Los datos iniciales son del 14 y 15 de diciembre de 2026. Hay que verificarlos otra vez antes de lanzar.
-
-## Fuentes de los datos iniciales
-
-- [Municipalidad de Asunción: nivel del río y desplazados (14-dic)](https://www.asuncion.gov.py/dggrrd/rio-paraguay-sigue-en-ascenso-y-podria-alcanzar-los-820-metros-a-finales-de-diciembre-en-asuncion)
-- [Portal Municipal de Emergencia: refugios y centros de acopio](https://emergencia.asuncion.gov.py/)
-- [OPS/OMS: emergencia y Decreto 7320/2026 (9-dic)](https://www.paho.org/es/monitoreo-amenazas-naturales/monitoreo-amenazas-naturales-9-diciembre-2026)
-- [La Nación: usuarios sin luz según la ANDE (14-dic)](https://www.lanacion.com.py/tapa-lnpm/2026/12/14/ln-pm-edicion-del-14-de-diciembre/)
-- [Revista Plus: cobertura de agua de ESSAP (11-dic)](https://revistaplus.com.py/2026/12/11/essap-recupero-hasta-75-del-servicio-de-agua-potable-y-36-barrios-siguen-afectados/)
-- [ADN Digital: cisternas de ESSAP a hospitales (11-dic)](https://www.adndigital.com.py/essap-abastece-con-cisternas-a-cinco-hospitales-afectados-por-el-temporal/)
-- [ABC Color: hospitales tras el temporal (11-dic)](https://www.abc.com.py/nacionales/2026/12/11/sin-agua-ni-energia-estable-asi-funcionan-los-hospitales-a-tres-dias-del-temporal/)
-- [ABC Color: río en Asunción y Concepción (14-dic)](https://www.abc.com.py/clima/2026/12/14/rio-paraguay-sigue-subiendo-y-se-acerca-a-7-metros-en-asuncion/)
-- [teleSUR: asistencia de la SEN (12-dic)](https://www.telesurtv.net/paraguay-temporales-muertos-damnificadas/)
-- [Embajada de Alemania: números de emergencia de Paraguay](https://asuncion.diplo.de/resource/blob/2574456/e499ca532a5e1a660cd203c5f598556f/notrufnummern-data.pdf)
-- [CDC: agua segura en emergencias](https://www.cdc.gov/healthywater/emergency/es/drinking/making-water-safe.html)
+Código libre para uso humanitario y sin fines de lucro.

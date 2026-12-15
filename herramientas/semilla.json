@@ -8,7 +8,8 @@
       "estado": "confirmado",
       "fecha": "2026-12-14",
       "fuente": "Municipalidad de Asunción (DGGRRD)",
-      "fuente_url": "https://www.asuncion.gov.py/dggrrd/rio-paraguay-sigue-en-ascenso-y-podria-alcanzar-los-820-metros-a-finales-de-diciembre-en-asuncion"
+      "fuente_url": "https://www.asuncion.gov.py/dggrrd/rio-paraguay-sigue-en-ascenso-y-podria-alcanzar-los-820-metros-a-finales-de-diciembre-en-asuncion",
+      "departamentos": "Asunción"
     },
     {
       "id": "a2",
@@ -17,7 +18,8 @@
       "estado": "confirmado",
       "fecha": "2026-12-14",
       "fuente": "Municipalidad de Asunción",
-      "fuente_url": "https://emergencia.asuncion.gov.py/"
+      "fuente_url": "https://emergencia.asuncion.gov.py/",
+      "departamentos": "Asunción"
     },
     {
       "id": "a3",
@@ -26,7 +28,8 @@
       "estado": "confirmado",
       "fecha": "2026-12-14",
       "fuente": "ANDE, vía La Nación",
-      "fuente_url": "https://www.lanacion.com.py/tapa-lnpm/2026/12/14/ln-pm-edicion-del-14-de-diciembre/"
+      "fuente_url": "https://www.lanacion.com.py/tapa-lnpm/2026/12/14/ln-pm-edicion-del-14-de-diciembre/",
+      "departamentos": "Asunción, Central"
     },
     {
       "id": "a4",
@@ -35,7 +38,8 @@
       "estado": "confirmado",
       "fecha": "2026-12-11",
       "fuente": "ESSAP, vía Revista Plus",
-      "fuente_url": "https://revistaplus.com.py/2026/12/11/essap-recupero-hasta-75-del-servicio-de-agua-potable-y-36-barrios-siguen-afectados/"
+      "fuente_url": "https://revistaplus.com.py/2026/12/11/essap-recupero-hasta-75-del-servicio-de-agua-potable-y-36-barrios-siguen-afectados/",
+      "departamentos": "Asunción, Central"
     },
     {
       "id": "a5",
@@ -44,7 +48,8 @@
       "estado": "confirmado",
       "fecha": "2026-12-09",
       "fuente": "OPS/OMS, citando a la SEN",
-      "fuente_url": "https://www.paho.org/es/monitoreo-amenazas-naturales/monitoreo-amenazas-naturales-9-diciembre-2026"
+      "fuente_url": "https://www.paho.org/es/monitoreo-amenazas-naturales/monitoreo-amenazas-naturales-9-diciembre-2026",
+      "departamentos": ""
     },
     {
       "id": "a6",
@@ -53,7 +58,18 @@
       "estado": "confirmado",
       "fecha": "2026-12-14",
       "fuente": "DMH, vía ABC Color",
-      "fuente_url": "https://www.abc.com.py/clima/2026/12/14/rio-paraguay-sigue-subiendo-y-se-acerca-a-7-metros-en-asuncion/"
+      "fuente_url": "https://www.abc.com.py/clima/2026/12/14/rio-paraguay-sigue-subiendo-y-se-acerca-a-7-metros-en-asuncion/",
+      "departamentos": "Concepción"
+    },
+    {
+      "id": "a7",
+      "titulo": "32 puntos de rutas y caminos afectados",
+      "texto": "Según el MOPC, 24 están cerrados al tránsito, 5 solo admiten vehículos livianos y 3 exigen precaución. Hay cortes en San Pedro, Caazapá, Caaguazú, Canindeyú, Cordillera, Presidente Hayes, Alto Paraguay y Boquerón, entre otros.",
+      "estado": "confirmado",
+      "fecha": "2026-12-14",
+      "fuente": "MOPC, vía Diario Época",
+      "fuente_url": "https://www.diarioepoca.com/1397720-crisis-hidrologica-paraliza-paraguay",
+      "departamentos": ""
     }
   ],
   "puntos": [
@@ -64,7 +80,8 @@
       "ciudad": "Asunción",
       "zona": "Norte, Sur y Chacarita",
       "direccion": "",
-      "lat": "", "lng": "",
+      "lat": "",
+      "lng": "",
       "horario": "",
       "telefono": "",
       "estado": "confirmado",
@@ -72,7 +89,8 @@
       "detalle": "La lista y el mapa oficial de refugios por zona están en el Portal Municipal de Emergencia. Al 14 de diciembre había 6.935 familias desplazadas.",
       "fuente": "Municipalidad de Asunción",
       "fuente_url": "https://emergencia.asuncion.gov.py/",
-      "verificado": "2026-12-14"
+      "verificado": "2026-12-14",
+      "departamentos": "Asunción"
     },
     {
       "id": "p-agua-essap",
@@ -81,7 +99,8 @@
       "ciudad": "Asunción y área metropolitana",
       "zona": "",
       "direccion": "",
-      "lat": "", "lng": "",
+      "lat": "",
+      "lng": "",
       "horario": "",
       "telefono": "",
       "estado": "confirmado",
@@ -89,7 +108,8 @@
       "detalle": "ESSAP informó que reparte agua con camiones cisterna, canillas zonales instaladas en refugios y botellas para familias afectadas. No publicó la lista de lugares ni horarios: preguntá en tu refugio o a ESSAP.",
       "fuente": "ESSAP, vía Revista Plus",
       "fuente_url": "https://revistaplus.com.py/2026/12/11/essap-recupero-hasta-75-del-servicio-de-agua-potable-y-36-barrios-siguen-afectados/",
-      "verificado": "2026-12-11"
+      "verificado": "2026-12-11",
+      "departamentos": "Asunción, Central"
     },
     {
       "id": "p-alim-sen",
@@ -98,7 +118,8 @@
       "ciudad": "Zonas en emergencia",
       "zona": "",
       "direccion": "",
-      "lat": "", "lng": "",
+      "lat": "",
+      "lng": "",
       "horario": "",
       "telefono": "",
       "estado": "confirmado",
@@ -106,7 +127,8 @@
       "detalle": "La Secretaría de Emergencia Nacional entrega alimentos y artículos básicos a familias damnificadas censadas. Si estás en un refugio, pedí que tu familia figure en el censo.",
       "fuente": "SEN, vía teleSUR",
       "fuente_url": "https://www.telesurtv.net/paraguay-temporales-muertos-damnificadas/",
-      "verificado": "2026-12-12"
+      "verificado": "2026-12-12",
+      "departamentos": ""
     },
     {
       "id": "p-acopio-muni",
@@ -115,7 +137,8 @@
       "ciudad": "Asunción",
       "zona": "",
       "direccion": "Av. Mariscal López 5556",
-      "lat": "", "lng": "",
+      "lat": "",
+      "lng": "",
       "horario": "",
       "telefono": "",
       "estado": "confirmado",
@@ -123,7 +146,8 @@
       "detalle": "Centro de acopio de donaciones para familias damnificadas.",
       "fuente": "Portal Municipal de Emergencia",
       "fuente_url": "https://emergencia.asuncion.gov.py/",
-      "verificado": "2026-12-13"
+      "verificado": "2026-12-13",
+      "departamentos": "Asunción"
     },
     {
       "id": "p-acopio-japones",
@@ -132,7 +156,8 @@
       "ciudad": "Asunción",
       "zona": "",
       "direccion": "Domingo Portillo y Julio Correa",
-      "lat": "", "lng": "",
+      "lat": "",
+      "lng": "",
       "horario": "",
       "telefono": "",
       "estado": "confirmado",
@@ -140,7 +165,8 @@
       "detalle": "Centro de acopio de donaciones de la Municipalidad de Asunción.",
       "fuente": "Portal Municipal de Emergencia",
       "fuente_url": "https://emergencia.asuncion.gov.py/",
-      "verificado": "2026-12-13"
+      "verificado": "2026-12-13",
+      "departamentos": "Asunción"
     },
     {
       "id": "p-acopio-cm7",
@@ -149,7 +175,8 @@
       "ciudad": "Asunción",
       "zona": "",
       "direccion": "Avda. Gral. Santos c/ Intendentes Militares",
-      "lat": "", "lng": "",
+      "lat": "",
+      "lng": "",
       "horario": "",
       "telefono": "",
       "estado": "confirmado",
@@ -157,7 +184,8 @@
       "detalle": "Centro de acopio de donaciones de la Municipalidad de Asunción.",
       "fuente": "Portal Municipal de Emergencia",
       "fuente_url": "https://emergencia.asuncion.gov.py/",
-      "verificado": "2026-12-13"
+      "verificado": "2026-12-13",
+      "departamentos": "Asunción"
     },
     {
       "id": "p-acopio-cm5",
@@ -166,7 +194,8 @@
       "ciudad": "Asunción",
       "zona": "",
       "direccion": "Oliva esq. Independencia Nacional",
-      "lat": "", "lng": "",
+      "lat": "",
+      "lng": "",
       "horario": "",
       "telefono": "",
       "estado": "confirmado",
@@ -174,7 +203,8 @@
       "detalle": "Centro de acopio de donaciones de la Municipalidad de Asunción.",
       "fuente": "Portal Municipal de Emergencia",
       "fuente_url": "https://emergencia.asuncion.gov.py/",
-      "verificado": "2026-12-13"
+      "verificado": "2026-12-13",
+      "departamentos": "Asunción"
     },
     {
       "id": "p-acopio-manzana",
@@ -183,7 +213,8 @@
       "ciudad": "Asunción",
       "zona": "",
       "direccion": "Ayolas 129",
-      "lat": "", "lng": "",
+      "lat": "",
+      "lng": "",
       "horario": "",
       "telefono": "",
       "estado": "confirmado",
@@ -191,7 +222,8 @@
       "detalle": "Centro de acopio de donaciones de la Municipalidad de Asunción.",
       "fuente": "Portal Municipal de Emergencia",
       "fuente_url": "https://emergencia.asuncion.gov.py/",
-      "verificado": "2026-12-13"
+      "verificado": "2026-12-13",
+      "departamentos": "Asunción"
     },
     {
       "id": "p-acopio-sati",
@@ -200,7 +232,8 @@
       "ciudad": "Asunción",
       "zona": "",
       "direccion": "Municipalidad de Asunción, Bloque A",
-      "lat": "", "lng": "",
+      "lat": "",
+      "lng": "",
       "horario": "Recibe hasta el sábado 19 de diciembre",
       "telefono": "",
       "estado": "confirmado",
@@ -208,7 +241,8 @@
       "detalle": "Centro de acopio de donaciones de la Municipalidad de Asunción.",
       "fuente": "Portal Municipal de Emergencia",
       "fuente_url": "https://emergencia.asuncion.gov.py/",
-      "verificado": "2026-12-13"
+      "verificado": "2026-12-13",
+      "departamentos": "Asunción"
     },
     {
       "id": "p-acopio-ima",
@@ -217,7 +251,8 @@
       "ciudad": "Asunción",
       "zona": "",
       "direccion": "Pdte. Franco y Montevideo",
-      "lat": "", "lng": "",
+      "lat": "",
+      "lng": "",
       "horario": "",
       "telefono": "",
       "estado": "confirmado",
@@ -225,7 +260,8 @@
       "detalle": "Centro de acopio de donaciones de la Municipalidad de Asunción.",
       "fuente": "Portal Municipal de Emergencia",
       "fuente_url": "https://emergencia.asuncion.gov.py/",
-      "verificado": "2026-12-13"
+      "verificado": "2026-12-13",
+      "departamentos": "Asunción"
     },
     {
       "id": "p-salud-clinicas",
@@ -234,7 +270,8 @@
       "ciudad": "Área metropolitana de Asunción",
       "zona": "",
       "direccion": "",
-      "lat": "", "lng": "",
+      "lat": "",
+      "lng": "",
       "horario": "",
       "telefono": "",
       "estado": "pendiente",
@@ -242,7 +279,8 @@
       "detalle": "El 11 de diciembre recibía agua por camión cisterna de ESSAP y tenía cirugías afectadas. Confirmá la atención antes de trasladarte; en una emergencia llamá al 141.",
       "fuente": "ADN Digital y ABC Color",
       "fuente_url": "https://www.abc.com.py/nacionales/2026/12/11/sin-agua-ni-energia-estable-asi-funcionan-los-hospitales-a-tres-dias-del-temporal/",
-      "verificado": "2026-12-11"
+      "verificado": "2026-12-11",
+      "departamentos": "Asunción, Central"
     },
     {
       "id": "p-salud-ips",
@@ -251,7 +289,8 @@
       "ciudad": "Área metropolitana de Asunción",
       "zona": "",
       "direccion": "",
-      "lat": "", "lng": "",
+      "lat": "",
+      "lng": "",
       "horario": "",
       "telefono": "",
       "estado": "pendiente",
@@ -259,7 +298,8 @@
       "detalle": "El 11 de diciembre recibía agua por camión cisterna de ESSAP. Confirmá la atención antes de trasladarte; en una emergencia llamá al 141.",
       "fuente": "ADN Digital",
       "fuente_url": "https://www.adndigital.com.py/essap-abastece-con-cisternas-a-cinco-hospitales-afectados-por-el-temporal/",
-      "verificado": "2026-12-11"
+      "verificado": "2026-12-11",
+      "departamentos": "Asunción, Central"
     },
     {
       "id": "p-salud-trauma",
@@ -268,7 +308,8 @@
       "ciudad": "Área metropolitana de Asunción",
       "zona": "",
       "direccion": "",
-      "lat": "", "lng": "",
+      "lat": "",
+      "lng": "",
       "horario": "",
       "telefono": "",
       "estado": "pendiente",
@@ -276,7 +317,8 @@
       "detalle": "El 11 de diciembre recibía agua por camión cisterna de ESSAP. Confirmá la atención antes de trasladarte; en una emergencia llamá al 141.",
       "fuente": "ADN Digital",
       "fuente_url": "https://www.adndigital.com.py/essap-abastece-con-cisternas-a-cinco-hospitales-afectados-por-el-temporal/",
-      "verificado": "2026-12-11"
+      "verificado": "2026-12-11",
+      "departamentos": "Asunción, Central"
     },
     {
       "id": "p-salud-sanjorge",
@@ -285,7 +327,8 @@
       "ciudad": "Área metropolitana de Asunción",
       "zona": "",
       "direccion": "",
-      "lat": "", "lng": "",
+      "lat": "",
+      "lng": "",
       "horario": "",
       "telefono": "",
       "estado": "pendiente",
@@ -293,7 +336,8 @@
       "detalle": "El 11 de diciembre recibía agua por camión cisterna de ESSAP. Confirmá la atención antes de trasladarte; en una emergencia llamá al 141.",
       "fuente": "ADN Digital",
       "fuente_url": "https://www.adndigital.com.py/essap-abastece-con-cisternas-a-cinco-hospitales-afectados-por-el-temporal/",
-      "verificado": "2026-12-11"
+      "verificado": "2026-12-11",
+      "departamentos": "Asunción, Central"
     },
     {
       "id": "p-salud-lomapyta",
@@ -302,7 +346,8 @@
       "ciudad": "Área metropolitana de Asunción",
       "zona": "",
       "direccion": "",
-      "lat": "", "lng": "",
+      "lat": "",
+      "lng": "",
       "horario": "",
       "telefono": "",
       "estado": "pendiente",
@@ -310,21 +355,726 @@
       "detalle": "El 11 de diciembre recibía agua por camión cisterna de ESSAP. Confirmá la atención antes de trasladarte; en una emergencia llamá al 141.",
       "fuente": "ADN Digital",
       "fuente_url": "https://www.adndigital.com.py/essap-abastece-con-cisternas-a-cinco-hospitales-afectados-por-el-temporal/",
-      "verificado": "2026-12-11"
+      "verificado": "2026-12-11",
+      "departamentos": "Asunción, Central"
+    },
+    {
+      "id": "i-banado-sur",
+      "cat": "inundacion",
+      "nombre": "Bañado Sur",
+      "ciudad": "Asunción",
+      "zona": "",
+      "direccion": "",
+      "lat": "",
+      "lng": "",
+      "horario": "",
+      "telefono": "",
+      "estado": "confirmado",
+      "operativo": "",
+      "detalle": "3.667 familias desplazadas por la crecida del río Paraguay.",
+      "fuente": "Municipalidad de Asunción",
+      "fuente_url": "https://www.asuncion.gov.py/dggrrd/rio-paraguay-sigue-en-ascenso-y-podria-alcanzar-los-820-metros-a-finales-de-diciembre-en-asuncion",
+      "verificado": "2026-12-14",
+      "departamentos": "Asunción"
+    },
+    {
+      "id": "i-banado-norte",
+      "cat": "inundacion",
+      "nombre": "Bañado Norte",
+      "ciudad": "Asunción",
+      "zona": "",
+      "direccion": "",
+      "lat": "",
+      "lng": "",
+      "horario": "",
+      "telefono": "",
+      "estado": "confirmado",
+      "operativo": "",
+      "detalle": "2.653 familias desplazadas por la crecida del río Paraguay.",
+      "fuente": "Municipalidad de Asunción",
+      "fuente_url": "https://www.asuncion.gov.py/dggrrd/rio-paraguay-sigue-en-ascenso-y-podria-alcanzar-los-820-metros-a-finales-de-diciembre-en-asuncion",
+      "verificado": "2026-12-14",
+      "departamentos": "Asunción"
+    },
+    {
+      "id": "i-chacarita",
+      "cat": "inundacion",
+      "nombre": "Chacarita",
+      "ciudad": "Asunción",
+      "zona": "",
+      "direccion": "",
+      "lat": "",
+      "lng": "",
+      "horario": "",
+      "telefono": "",
+      "estado": "confirmado",
+      "operativo": "",
+      "detalle": "375 familias desplazadas por la crecida del río Paraguay.",
+      "fuente": "Municipalidad de Asunción",
+      "fuente_url": "https://www.asuncion.gov.py/dggrrd/rio-paraguay-sigue-en-ascenso-y-podria-alcanzar-los-820-metros-a-finales-de-diciembre-en-asuncion",
+      "verificado": "2026-12-14",
+      "departamentos": "Asunción"
+    },
+    {
+      "id": "i-ita-enramada",
+      "cat": "inundacion",
+      "nombre": "Itá Enramada",
+      "ciudad": "Asunción",
+      "zona": "",
+      "direccion": "",
+      "lat": "",
+      "lng": "",
+      "horario": "",
+      "telefono": "",
+      "estado": "confirmado",
+      "operativo": "",
+      "detalle": "Evacuaciones en curso desde el 9 de diciembre, con apoyo de los centros municipales.",
+      "fuente": "Municipalidad de Asunción, vía Elonce",
+      "fuente_url": "https://www.elonce.com/uid-895870",
+      "verificado": "2026-12-11",
+      "departamentos": "Asunción"
+    },
+    {
+      "id": "i-central",
+      "cat": "inundacion",
+      "nombre": "Zonas ribereñas de Central",
+      "ciudad": "",
+      "zona": "",
+      "direccion": "",
+      "lat": "",
+      "lng": "",
+      "horario": "",
+      "telefono": "",
+      "estado": "confirmado",
+      "operativo": "",
+      "detalle": "La SEN censó familias damnificadas por la crecida en Asunción, Central y Presidente Hayes: más de 4.300 en total. No se publicó la lista de localidades.",
+      "fuente": "SEN, vía RDN",
+      "fuente_url": "https://www.rdn.com.py/2026/12/12/crecida-del-rio-paraguay-mas-de-4-300-familias-afectadas",
+      "verificado": "2026-12-12",
+      "departamentos": "Central"
+    },
+    {
+      "id": "i-pdte-hayes",
+      "cat": "inundacion",
+      "nombre": "Zonas ribereñas de Presidente Hayes",
+      "ciudad": "",
+      "zona": "",
+      "direccion": "",
+      "lat": "",
+      "lng": "",
+      "horario": "",
+      "telefono": "",
+      "estado": "confirmado",
+      "operativo": "",
+      "detalle": "La SEN censó familias damnificadas por la crecida en Asunción, Central y Presidente Hayes: más de 4.300 en total. No se publicó la lista de localidades.",
+      "fuente": "SEN, vía RDN",
+      "fuente_url": "https://www.rdn.com.py/2026/12/12/crecida-del-rio-paraguay-mas-de-4-300-familias-afectadas",
+      "verificado": "2026-12-12",
+      "departamentos": "Presidente Hayes"
+    },
+    {
+      "id": "i-concepcion",
+      "cat": "inundacion",
+      "nombre": "Zona ribereña de Concepción",
+      "ciudad": "Concepción",
+      "zona": "",
+      "direccion": "",
+      "lat": "",
+      "lng": "",
+      "horario": "",
+      "telefono": "",
+      "estado": "confirmado",
+      "operativo": "",
+      "detalle": "El río Paraguay llegó a 7,69 m, por encima del nivel de desastre.",
+      "fuente": "DMH, vía ABC Color",
+      "fuente_url": "https://www.abc.com.py/clima/2026/12/14/rio-paraguay-sigue-subiendo-y-se-acerca-a-7-metros-en-asuncion/",
+      "verificado": "2026-12-14",
+      "departamentos": "Concepción"
+    },
+    {
+      "id": "i-pilar",
+      "cat": "inundacion",
+      "nombre": "Pilar: barrios anegados",
+      "ciudad": "Pilar",
+      "zona": "",
+      "direccion": "",
+      "lat": "",
+      "lng": "",
+      "horario": "",
+      "telefono": "",
+      "estado": "confirmado",
+      "operativo": "",
+      "detalle": "232 mm de lluvia hasta el mediodía del 14. La defensa costera protege la ciudad, pero hay anegamientos en barrios porque el desagüe pluvial no está terminado. Hay familias evacuadas; la Gobernación todavía no tiene la cifra.",
+      "fuente": "Gobernación de Ñeembucú, vía HOY",
+      "fuente_url": "https://www.hoy.com.py/nacionales/2026/12/14/como-llegar-al-norte-del-pais-habilitan-desvios-por-danos-en-puentes-de-san-pedro",
+      "verificado": "2026-12-14",
+      "departamentos": "Ñeembucú"
+    },
+    {
+      "id": "c-py08-jejui",
+      "cat": "corte",
+      "nombre": "Ruta PY08: puente sobre el río Jejuí (Liberación–General Resquín)",
+      "ciudad": "",
+      "zona": "",
+      "direccion": "",
+      "lat": "",
+      "lng": "",
+      "horario": "",
+      "telefono": "",
+      "estado": "confirmado",
+      "operativo": "no",
+      "detalle": "Cerrado. El MOPC trabaja con un pedraplén. Desvío al norte: PY03 hasta Santaní, PY22 por Villa del Rosario y San Pablo hasta Yacaré Ñe'ẽ, y PY11 hacia Santa Rosa del Aguaray, General Resquín o San Pedro del Ycuamandyyú.",
+      "fuente": "MOPC, vía HOY",
+      "fuente_url": "https://www.hoy.com.py/nacionales/2026/12/14/como-llegar-al-norte-del-pais-habilitan-desvios-por-danos-en-puentes-de-san-pedro",
+      "verificado": "2026-12-14",
+      "departamentos": "San Pedro"
+    },
+    {
+      "id": "c-d032-mboi",
+      "cat": "corte",
+      "nombre": "Ruta D032: puente sobre el arroyo Mbói (Liberación–Choré)",
+      "ciudad": "",
+      "zona": "",
+      "direccion": "",
+      "lat": "",
+      "lng": "",
+      "horario": "",
+      "telefono": "",
+      "estado": "confirmado",
+      "operativo": "no",
+      "detalle": "Cerrado desde el sábado 12: la losa de 15 m colapsó. Desvío: PY03 de Liberación a Santaní, PY22 hacia General Aquino y luego por Hugua Rey hasta Choré.",
+      "fuente": "MOPC, vía HOY y ABC Color",
+      "fuente_url": "https://www.hoy.com.py/nacionales/2026/12/14/como-llegar-al-norte-del-pais-habilitan-desvios-por-danos-en-puentes-de-san-pedro",
+      "verificado": "2026-12-14",
+      "departamentos": "San Pedro"
+    },
+    {
+      "id": "c-jejui-maracana",
+      "cat": "corte",
+      "nombre": "Paso del río Jejuí entre San Vicente Pancholo y Maracaná",
+      "ciudad": "",
+      "zona": "",
+      "direccion": "",
+      "lat": "",
+      "lng": "",
+      "horario": "",
+      "telefono": "",
+      "estado": "confirmado",
+      "operativo": "no",
+      "detalle": "La lluvia cortó el terraplén de acceso sur. Para llegar a Maracaná: entrar por el barrio San Pedro y seguir hasta Luz Bella por el sector sur.",
+      "fuente": "MOPC, vía HOY",
+      "fuente_url": "https://www.hoy.com.py/nacionales/2026/12/14/como-llegar-al-norte-del-pais-habilitan-desvios-por-danos-en-puentes-de-san-pedro",
+      "verificado": "2026-12-14",
+      "departamentos": "San Pedro, Canindeyú"
+    },
+    {
+      "id": "c-py03-km120",
+      "cat": "corte",
+      "nombre": "Ruta PY03, km 120 (Potrero Ybaté / 25 de Diciembre)",
+      "ciudad": "",
+      "zona": "",
+      "direccion": "",
+      "lat": "",
+      "lng": "",
+      "horario": "",
+      "telefono": "",
+      "estado": "pendiente",
+      "operativo": "parcial",
+      "detalle": "El agua cubre parte de la calzada; se circula a paso de hombre.",
+      "fuente": "Diario Época y reporte en redes",
+      "fuente_url": "https://www.diarioepoca.com/1397720-crisis-hidrologica-paraliza-paraguay",
+      "verificado": "2026-12-14",
+      "departamentos": "San Pedro"
+    },
+    {
+      "id": "c-py06-itapua",
+      "cat": "corte",
+      "nombre": "Ruta PY06: puente y cabeceras",
+      "ciudad": "",
+      "zona": "",
+      "direccion": "",
+      "lat": "",
+      "lng": "",
+      "horario": "",
+      "telefono": "",
+      "estado": "confirmado",
+      "operativo": "no",
+      "detalle": "Cerrado hasta que baje el agua y se inspeccione el puente. Afecta el acceso al Hospital General de Itapúa. No hay camino alternativo.",
+      "fuente": "Patrulla Caminera, vía Más Encarnación",
+      "fuente_url": "https://www.masencarnacion.com/articulo/patrulla-caminera-mantiene-cerrados-varios-tramos-de-rutas-en-itapua-por-inundaciones",
+      "verificado": "2026-12-14",
+      "departamentos": "Itapúa"
+    },
+    {
+      "id": "c-py01-caragua",
+      "cat": "corte",
+      "nombre": "Ruta PY01: puente Caraguatá",
+      "ciudad": "",
+      "zona": "",
+      "direccion": "",
+      "lat": "",
+      "lng": "",
+      "horario": "",
+      "telefono": "",
+      "estado": "confirmado",
+      "operativo": "no",
+      "detalle": "Cerrado al tránsito.",
+      "fuente": "Patrulla Caminera, vía Más Encarnación",
+      "fuente_url": "https://www.masencarnacion.com/articulo/patrulla-caminera-mantiene-cerrados-varios-tramos-de-rutas-en-itapua-por-inundaciones",
+      "verificado": "2026-12-14",
+      "departamentos": "Itapúa"
+    },
+    {
+      "id": "c-py01-km288",
+      "cat": "corte",
+      "nombre": "Ruta PY01, km 288 (cerca del peaje de General Delgado)",
+      "ciudad": "",
+      "zona": "",
+      "direccion": "",
+      "lat": "",
+      "lng": "",
+      "horario": "",
+      "telefono": "",
+      "estado": "confirmado",
+      "operativo": "no",
+      "detalle": "Cerrado por el desborde de un arroyo.",
+      "fuente": "Patrulla Caminera, vía Más Encarnación",
+      "fuente_url": "https://www.masencarnacion.com/articulo/patrulla-caminera-mantiene-cerrados-varios-tramos-de-rutas-en-itapua-por-inundaciones",
+      "verificado": "2026-12-14",
+      "departamentos": "Itapúa"
+    },
+    {
+      "id": "c-graneros",
+      "cat": "corte",
+      "nombre": "Sector Graneros, km 27 (acceso a La Paz y Nueva Alborada)",
+      "ciudad": "",
+      "zona": "",
+      "direccion": "",
+      "lat": "",
+      "lng": "",
+      "horario": "",
+      "telefono": "",
+      "estado": "confirmado",
+      "operativo": "no",
+      "detalle": "Inhabilitado al tránsito.",
+      "fuente": "Patrulla Caminera, vía Más Encarnación",
+      "fuente_url": "https://www.masencarnacion.com/articulo/patrulla-caminera-mantiene-cerrados-varios-tramos-de-rutas-en-itapua-por-inundaciones",
+      "verificado": "2026-12-14",
+      "departamentos": "Itapúa"
+    },
+    {
+      "id": "c-py08-tebicuary",
+      "cat": "corte",
+      "nombre": "Ruta PY08: puente sobre el Tebicuary (Yuty–Leandro Oviedo)",
+      "ciudad": "",
+      "zona": "",
+      "direccion": "",
+      "lat": "",
+      "lng": "",
+      "horario": "",
+      "telefono": "",
+      "estado": "confirmado",
+      "operativo": "parcial",
+      "detalle": "Circular con precaución: junta de dilatación dañada.",
+      "fuente": "MOPC, vía Diario Época",
+      "fuente_url": "https://www.diarioepoca.com/1397720-crisis-hidrologica-paraliza-paraguay",
+      "verificado": "2026-12-14",
+      "departamentos": "Caazapá"
+    },
+    {
+      "id": "c-apa-alfredo",
+      "cat": "corte",
+      "nombre": "Camino San Carlos del Apa–San Alfredo",
+      "ciudad": "",
+      "zona": "",
+      "direccion": "",
+      "lat": "",
+      "lng": "",
+      "horario": "",
+      "telefono": "",
+      "estado": "confirmado",
+      "operativo": "",
+      "detalle": "Daños graves en unos 45 km; el agua pasó por encima de tramos en Paso Barreto.",
+      "fuente": "MOPC, vía Diario Época",
+      "fuente_url": "https://www.diarioepoca.com/1397720-crisis-hidrologica-paraliza-paraguay",
+      "verificado": "2026-12-14",
+      "departamentos": "Concepción"
+    },
+    {
+      "id": "c-py05",
+      "cat": "corte",
+      "nombre": "Ruta PY05: Pozo Colorado–Concepción",
+      "ciudad": "",
+      "zona": "",
+      "direccion": "",
+      "lat": "",
+      "lng": "",
+      "horario": "",
+      "telefono": "",
+      "estado": "confirmado",
+      "operativo": "parcial",
+      "detalle": "Circular con precaución por obras.",
+      "fuente": "MOPC, vía Diario Época",
+      "fuente_url": "https://www.diarioepoca.com/1397720-crisis-hidrologica-paraliza-paraguay",
+      "verificado": "2026-12-14",
+      "departamentos": "Presidente Hayes, Concepción"
+    },
+    {
+      "id": "c-alto-paraguay",
+      "cat": "corte",
+      "nombre": "Caminos entre Toro Pampa, Bahía Negra y Puerto Casado",
+      "ciudad": "",
+      "zona": "",
+      "direccion": "",
+      "lat": "",
+      "lng": "",
+      "horario": "",
+      "telefono": "",
+      "estado": "confirmado",
+      "operativo": "no",
+      "detalle": "Interrumpidos después de más de 350 mm de lluvia en dos días.",
+      "fuente": "MOPC, vía Diario Época",
+      "fuente_url": "https://www.diarioepoca.com/1397720-crisis-hidrologica-paraliza-paraguay",
+      "verificado": "2026-12-14",
+      "departamentos": "Alto Paraguay"
+    },
+    {
+      "id": "c-neembucu-sur",
+      "cat": "corte",
+      "nombre": "Caminos de la zona sur de Ñeembucú",
+      "ciudad": "",
+      "zona": "",
+      "direccion": "",
+      "lat": "",
+      "lng": "",
+      "horario": "",
+      "telefono": "",
+      "estado": "pendiente",
+      "operativo": "no",
+      "detalle": "La Gobernación informó caminos cortados en el sur del departamento, sin detallar cuáles.",
+      "fuente": "Gobernación de Ñeembucú, vía HOY",
+      "fuente_url": "https://www.hoy.com.py/nacionales/2026/12/14/como-llegar-al-norte-del-pais-habilitan-desvios-por-danos-en-puentes-de-san-pedro",
+      "verificado": "2026-12-14",
+      "departamentos": "Ñeembucú"
+    },
+    {
+      "id": "p-animales-buenpastor",
+      "cat": "animales",
+      "nombre": "Refugio temporal de animales del ex Buen Pastor",
+      "ciudad": "Asunción",
+      "zona": "",
+      "direccion": "Predio de la ex Penitenciaría de Mujeres Casa del Buen Pastor",
+      "lat": "",
+      "lng": "",
+      "horario": "",
+      "telefono": "",
+      "estado": "confirmado",
+      "operativo": "parcial",
+      "detalle": "Lo gestiona la Dirección Nacional de Defensa, Salud y Bienestar Animal. El 14 de diciembre llegó al tope: 400 perros y gatos rescatados de las inundaciones de Asunción y Central. Por ahora no recibe más animales mientras habilita nuevos espacios. Pide aportes de personas, empresas y organizaciones: consultá qué hace falta antes de llevar.",
+      "fuente": "Dirección Nacional de Defensa, Salud y Bienestar Animal, vía HOY",
+      "fuente_url": "https://www.hoy.com.py/nacionales/2026/12/14/refugio-en-el-ex-buen-pastor-alcanza-400-animales-rescatados-y-no-puede-recibir-mas",
+      "verificado": "2026-12-14",
+      "departamentos": "Asunción"
     }
   ],
   "canales": [
-    {"id": "c911", "grupo": "emergencia", "nombre": "Sistema 911", "detalle": "Policía y emergencias", "tel": "911", "url": "", "fuente": "Embajada de Alemania en Asunción; Cámara de Diputados"},
-    {"id": "c132", "grupo": "emergencia", "nombre": "Bomberos Voluntarios (CBVP)", "detalle": "Rescate e incendios", "tel": "132", "url": "", "fuente": "Embajada de Alemania en Asunción; Cámara de Diputados"},
-    {"id": "c141", "grupo": "emergencia", "nombre": "SEME", "detalle": "Emergencias médicas y ambulancias", "tel": "141", "url": "", "fuente": "Embajada de Alemania en Asunción; Cámara de Diputados"},
-    {"id": "c147", "grupo": "emergencia", "nombre": "Fono Ayuda", "detalle": "Niñas, niños y adolescentes", "tel": "147", "url": "", "fuente": "Embajada de Alemania en Asunción; Cámara de Diputados"},
-    {"id": "c137", "grupo": "emergencia", "nombre": "Ministerio de la Mujer", "detalle": "Violencia contra la mujer", "tel": "137", "url": "", "fuente": "Cámara de Diputados"},
-    {"id": "c-portal", "grupo": "oficial", "nombre": "Portal Municipal de Emergencia (Asunción)", "detalle": "Mapa de refugios, nivel del río, centros de acopio y organizaciones para donar o hacer voluntariado.", "tel": "(021) 627 3000", "url": "https://emergencia.asuncion.gov.py/", "fuente": "Municipalidad de Asunción"},
-    {"id": "c-sen", "grupo": "oficial", "nombre": "Secretaría de Emergencia Nacional (SEN)", "detalle": "Comunicados oficiales en X: @senparaguay", "tel": "", "url": "https://x.com/senparaguay", "fuente": "SEN"},
-    {"id": "c-ande", "grupo": "oficial", "nombre": "ANDE", "detalle": "Avance del restablecimiento de la energía eléctrica.", "tel": "", "url": "https://www.ande.gov.py", "fuente": "ANDE"},
-    {"id": "c-essap", "grupo": "oficial", "nombre": "ESSAP", "detalle": "Avisos sobre el servicio de agua potable en X: @EssapSA", "tel": "", "url": "https://x.com/EssapSA", "fuente": "ESSAP"},
-    {"id": "c-salud", "grupo": "oficial", "nombre": "Ministerio de Salud Pública", "detalle": "Información sanitaria oficial.", "tel": "", "url": "https://www.mspbs.gov.py", "fuente": "MSPBS"},
-    {"id": "c-bcp", "grupo": "oficial", "nombre": "Banco Central del Paraguay", "detalle": "Única fuente oficial sobre la devolución de depósitos de Ueno Bank.", "tel": "", "url": "https://www.bcp.gov.py", "fuente": "BCP"},
-    {"id": "c-orgs", "grupo": "organizaciones", "nombre": "Organizaciones para voluntariado y donaciones", "detalle": "ADRA, Hábitat para la Humanidad, Pastoral Social, TECHO, Fe y Alegría, UNICEF y ASU Limpia. Sus contactos están en el Portal Municipal de Emergencia. La Municipalidad no recibe dinero directamente.", "tel": "", "url": "https://emergencia.asuncion.gov.py/", "fuente": "Portal Municipal de Emergencia"}
+    {
+      "id": "c911",
+      "grupo": "emergencia",
+      "nombre": "Sistema 911",
+      "detalle": "Policía y emergencias",
+      "tel": "911",
+      "url": "",
+      "fuente": "Embajada de Alemania en Asunción; Cámara de Diputados",
+      "departamentos": ""
+    },
+    {
+      "id": "c132",
+      "grupo": "emergencia",
+      "nombre": "Bomberos Voluntarios (CBVP)",
+      "detalle": "Rescate e incendios",
+      "tel": "132",
+      "url": "",
+      "fuente": "Embajada de Alemania en Asunción; Cámara de Diputados",
+      "departamentos": ""
+    },
+    {
+      "id": "c141",
+      "grupo": "emergencia",
+      "nombre": "SEME",
+      "detalle": "Emergencias médicas y ambulancias",
+      "tel": "141",
+      "url": "",
+      "fuente": "Embajada de Alemania en Asunción; Cámara de Diputados",
+      "departamentos": ""
+    },
+    {
+      "id": "c147",
+      "grupo": "emergencia",
+      "nombre": "Fono Ayuda",
+      "detalle": "Niñas, niños y adolescentes",
+      "tel": "147",
+      "url": "",
+      "fuente": "Embajada de Alemania en Asunción; Cámara de Diputados",
+      "departamentos": ""
+    },
+    {
+      "id": "c137",
+      "grupo": "emergencia",
+      "nombre": "Ministerio de la Mujer",
+      "detalle": "Violencia contra la mujer",
+      "tel": "137",
+      "url": "",
+      "fuente": "Cámara de Diputados",
+      "departamentos": ""
+    },
+    {
+      "id": "c-portal",
+      "grupo": "oficial",
+      "nombre": "Portal Municipal de Emergencia (Asunción)",
+      "detalle": "Mapa de refugios, nivel del río, centros de acopio y organizaciones para donar o hacer voluntariado.",
+      "tel": "(021) 627 3000",
+      "url": "https://emergencia.asuncion.gov.py/",
+      "fuente": "Municipalidad de Asunción",
+      "departamentos": "Asunción"
+    },
+    {
+      "id": "c-sen",
+      "grupo": "oficial",
+      "nombre": "Secretaría de Emergencia Nacional (SEN)",
+      "detalle": "Comunicados oficiales en X: @senparaguay",
+      "tel": "",
+      "url": "https://x.com/senparaguay",
+      "fuente": "SEN",
+      "departamentos": ""
+    },
+    {
+      "id": "c-ande",
+      "grupo": "oficial",
+      "nombre": "ANDE",
+      "detalle": "Avance del restablecimiento de la energía eléctrica.",
+      "tel": "",
+      "url": "https://www.ande.gov.py",
+      "fuente": "ANDE",
+      "departamentos": ""
+    },
+    {
+      "id": "c-essap",
+      "grupo": "oficial",
+      "nombre": "ESSAP",
+      "detalle": "Avisos sobre el servicio de agua potable en X: @EssapSA",
+      "tel": "",
+      "url": "https://x.com/EssapSA",
+      "fuente": "ESSAP",
+      "departamentos": ""
+    },
+    {
+      "id": "c-salud",
+      "grupo": "oficial",
+      "nombre": "Ministerio de Salud Pública",
+      "detalle": "Información sanitaria oficial.",
+      "tel": "",
+      "url": "https://www.mspbs.gov.py",
+      "fuente": "MSPBS",
+      "departamentos": ""
+    },
+    {
+      "id": "c-bcp",
+      "grupo": "oficial",
+      "nombre": "Banco Central del Paraguay",
+      "detalle": "Única fuente oficial sobre la devolución de depósitos de Ueno Bank.",
+      "tel": "",
+      "url": "https://www.bcp.gov.py",
+      "fuente": "BCP",
+      "departamentos": ""
+    },
+    {
+      "id": "c-orgs",
+      "grupo": "organizaciones",
+      "nombre": "Organizaciones para voluntariado y donaciones",
+      "detalle": "ADRA, Hábitat para la Humanidad, Pastoral Social, TECHO, Fe y Alegría, UNICEF y ASU Limpia. Sus contactos están en el Portal Municipal de Emergencia. La Municipalidad no recibe dinero directamente.",
+      "tel": "",
+      "url": "https://emergencia.asuncion.gov.py/",
+      "fuente": "Portal Municipal de Emergencia",
+      "departamentos": ""
+    }
+  ],
+  "deptos": [
+    {
+      "nombre": "Alto Paraguay",
+      "emergencia": true,
+      "nota": "En emergencia por el Decreto 7320/2026, desde el 9 de diciembre y por 30 días.",
+      "fuente_url": "https://www.paho.org/es/monitoreo-amenazas-naturales/monitoreo-amenazas-naturales-9-diciembre-2026"
+    },
+    {
+      "nombre": "Alto Paraná",
+      "emergencia": false,
+      "nota": "",
+      "fuente_url": ""
+    },
+    {
+      "nombre": "Amambay",
+      "emergencia": false,
+      "nota": "",
+      "fuente_url": ""
+    },
+    {
+      "nombre": "Asunción",
+      "emergencia": true,
+      "nota": "En emergencia por el Decreto 7320/2026, desde el 9 de diciembre y por 30 días.",
+      "fuente_url": "https://www.paho.org/es/monitoreo-amenazas-naturales/monitoreo-amenazas-naturales-9-diciembre-2026"
+    },
+    {
+      "nombre": "Boquerón",
+      "emergencia": true,
+      "nota": "En emergencia por el Decreto 7320/2026, desde el 9 de diciembre y por 30 días.",
+      "fuente_url": "https://www.paho.org/es/monitoreo-amenazas-naturales/monitoreo-amenazas-naturales-9-diciembre-2026"
+    },
+    {
+      "nombre": "Caaguazú",
+      "emergencia": false,
+      "nota": "",
+      "fuente_url": ""
+    },
+    {
+      "nombre": "Caazapá",
+      "emergencia": false,
+      "nota": "",
+      "fuente_url": ""
+    },
+    {
+      "nombre": "Canindeyú",
+      "emergencia": false,
+      "nota": "",
+      "fuente_url": ""
+    },
+    {
+      "nombre": "Central",
+      "emergencia": true,
+      "nota": "En emergencia por el Decreto 7320/2026, desde el 9 de diciembre y por 30 días.",
+      "fuente_url": "https://www.paho.org/es/monitoreo-amenazas-naturales/monitoreo-amenazas-naturales-9-diciembre-2026"
+    },
+    {
+      "nombre": "Concepción",
+      "emergencia": false,
+      "nota": "El río Paraguay superó el nivel de desastre: 7,69 m el 14 de diciembre.",
+      "fuente_url": "https://www.abc.com.py/clima/2026/12/14/rio-paraguay-sigue-subiendo-y-se-acerca-a-7-metros-en-asuncion/"
+    },
+    {
+      "nombre": "Cordillera",
+      "emergencia": true,
+      "nota": "En emergencia por el Decreto 7320/2026, desde el 9 de diciembre y por 30 días.",
+      "fuente_url": "https://www.paho.org/es/monitoreo-amenazas-naturales/monitoreo-amenazas-naturales-9-diciembre-2026"
+    },
+    {
+      "nombre": "Guairá",
+      "emergencia": false,
+      "nota": "",
+      "fuente_url": ""
+    },
+    {
+      "nombre": "Itapúa",
+      "emergencia": false,
+      "nota": "",
+      "fuente_url": ""
+    },
+    {
+      "nombre": "Misiones",
+      "emergencia": false,
+      "nota": "",
+      "fuente_url": ""
+    },
+    {
+      "nombre": "Ñeembucú",
+      "emergencia": false,
+      "nota": "Pilar registró 232 mm de lluvia; las 14 bombas de la defensa costera funcionan al máximo (14 de diciembre).",
+      "fuente_url": "https://www.hoy.com.py/nacionales/2026/12/14/alerta-en-asuncion-el-rio-paraguay-ya-esta-a-centimetros-de-los-7-metros"
+    },
+    {
+      "nombre": "Paraguarí",
+      "emergencia": false,
+      "nota": "",
+      "fuente_url": ""
+    },
+    {
+      "nombre": "Presidente Hayes",
+      "emergencia": true,
+      "nota": "En emergencia por el Decreto 7320/2026, desde el 9 de diciembre y por 30 días.",
+      "fuente_url": "https://www.paho.org/es/monitoreo-amenazas-naturales/monitoreo-amenazas-naturales-9-diciembre-2026"
+    },
+    {
+      "nombre": "San Pedro",
+      "emergencia": false,
+      "nota": "",
+      "fuente_url": ""
+    }
+  ],
+  "noticias": [
+    {
+      "id": "n1",
+      "titulo": "El refugio de animales del ex Buen Pastor llegó a su tope",
+      "resumen": "Tiene 400 perros y gatos rescatados y por ahora no recibe más. Defensa Animal prepara más espacio en el mismo predio.",
+      "fuente": "Diario HOY",
+      "fuente_url": "https://www.hoy.com.py/nacionales/2026/12/14/refugio-en-el-ex-buen-pastor-alcanza-400-animales-rescatados-y-no-puede-recibir-mas",
+      "fecha": "2026-12-14T14:12:00Z",
+      "estado": "pendiente",
+      "origen": "auto",
+      "departamentos": "Asunción"
+    },
+    {
+      "id": "n2",
+      "titulo": "San Pedro: desvíos para llegar al norte por puentes dañados",
+      "resumen": "El MOPC indicó caminos alternativos por las rutas PY03, PY22 y PY11 mientras siguen cerrados los puentes del Jejuí y del arroyo Mbói.",
+      "fuente": "Diario HOY",
+      "fuente_url": "https://www.hoy.com.py/nacionales/2026/12/14/como-llegar-al-norte-del-pais-habilitan-desvios-por-danos-en-puentes-de-san-pedro",
+      "fecha": "2026-12-14T15:00:00Z",
+      "estado": "pendiente",
+      "origen": "auto",
+      "departamentos": "San Pedro, Canindeyú"
+    },
+    {
+      "id": "n3",
+      "titulo": "El río Paraguay se acerca a los 7 metros en Asunción",
+      "resumen": "En Concepción ya superó el nivel de desastre, con 7,69 m, según la Dirección de Meteorología e Hidrología.",
+      "fuente": "ABC Color",
+      "fuente_url": "https://www.abc.com.py/clima/2026/12/14/rio-paraguay-sigue-subiendo-y-se-acerca-a-7-metros-en-asuncion/",
+      "fecha": "2026-12-14T15:00:00Z",
+      "estado": "pendiente",
+      "origen": "auto",
+      "departamentos": "Asunción, Concepción"
+    },
+    {
+      "id": "n4",
+      "titulo": "Itapúa: varios tramos de rutas siguen cerrados",
+      "resumen": "La Patrulla Caminera mantiene cortes en las rutas PY01 y PY06 y en el sector Graneros por las inundaciones.",
+      "fuente": "Más Encarnación",
+      "fuente_url": "https://www.masencarnacion.com/articulo/patrulla-caminera-mantiene-cerrados-varios-tramos-de-rutas-en-itapua-por-inundaciones",
+      "fecha": "2026-12-14T15:00:00Z",
+      "estado": "pendiente",
+      "origen": "auto",
+      "departamentos": "Itapúa"
+    },
+    {
+      "id": "n5",
+      "titulo": "La Municipalidad proyecta 8,20 m para fines de diciembre",
+      "resumen": "Es la estimación de la Dirección de Gestión de Riesgos para el río Paraguay en Asunción.",
+      "fuente": "Municipalidad de Asunción",
+      "fuente_url": "https://www.asuncion.gov.py/dggrrd/rio-paraguay-sigue-en-ascenso-y-podria-alcanzar-los-820-metros-a-finales-de-diciembre-en-asuncion",
+      "fecha": "2026-12-14T15:00:00Z",
+      "estado": "pendiente",
+      "origen": "auto",
+      "departamentos": "Asunción"
+    },
+    {
+      "id": "n6",
+      "titulo": "ESSAP recuperó hasta el 75 % del servicio de agua",
+      "resumen": "Al 11 de diciembre quedaban 36 barrios con problemas en el área metropolitana.",
+      "fuente": "Revista Plus",
+      "fuente_url": "https://revistaplus.com.py/2026/12/11/essap-recupero-hasta-75-del-servicio-de-agua-potable-y-36-barrios-siguen-afectados/",
+      "fecha": "2026-12-11T15:00:00Z",
+      "estado": "pendiente",
+      "origen": "auto",
+      "departamentos": "Asunción, Central"
+    }
   ]
 }
