@@ -71,3 +71,10 @@ grant execute on function public.datos_publicos() to anon, authenticated;
 grant execute on function public.enviar_formulario(jsonb) to anon, authenticated;
 grant execute on function public.es_moderador(text) to authenticated;
 grant execute on function public.verificar(text, text) to authenticated;
+do $mig$
+declare d text;
+begin
+  d := pg_get_functiondef('public.enviar_formulario(jsonb)'::regprocedure);
+  if position($a$if v_tipo <> 'reporte' and length(v_digitos) < 6 then$a$ in d) = 0 then raise exception 'ancla'; end if;
+  execute replace(d, $a$if v_tipo <> 'reporte' and length(v_digitos) < 6 then$a$, $b$if v_tipo not in ('reporte','comunidad') and length(v_digitos) < 6 then$b$);
+end $mig$;

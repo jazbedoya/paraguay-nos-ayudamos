@@ -106,6 +106,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .pt .det,.news a.n span,#com article p,.av .card p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .open .det,#com article.open p,.av .card.open p{display:block}
 .pt,.av .card{cursor:pointer}
+.btn.yel{background:#FFC400;border-color:#E0A800;color:#1a1300;font-weight:700}
 .bk{flex:none;width:44px;height:44px;margin-left:-8px;border:0;border-radius:12px;background:rgba(255,255,255,.16);display:grid;place-items:center;cursor:pointer;padding:0}
 .dep{margin-bottom:16px}
 .dep label{font-weight:700;font-size:18px}
@@ -282,7 +283,7 @@ textarea.in{min-height:84px;resize:vertical}
   <div class="safe" style="margin:10px 0">Nadie verificó estas ofertas. La ayuda es gratis: no pagues ni des claves. ¿Algo raro? Tocá Reportar.</div>
   <div id="ofList"></div>
 
-  <div class="sec" id="comSec"><h3>Mensajes de la comunidad</h3><button class="btn sm" type="button" data-com>Publicar un aviso</button></div>
+  <div class="sec" id="comSec"><h3>Mensajes de la comunidad</h3><button class="btn sm yel" type="button" data-com>Publicar un aviso</button></div>
   <p class="mut">Sin verificar. Se borran a las 48 horas.</p>
   <div class="av" id="com"></div>
   <button class="btn hide" type="button" id="comMore" style="width:100%;margin-top:8px">Ver más avisos</button>
@@ -494,7 +495,7 @@ const NOTE = {
   acopio:'Preguntá qué hace falta antes de llevar.',
   alimentos:'En un refugio, pedí que tu familia figure en el censo.',
   energia:'¿Podés ofrecer carga? <a href="#puedo">Ofrecelo acá</a>.',
-  cajero:'Avisos de otras personas, sin verificar. Vencen a las 6 horas. <button class="btn sm" type="button" data-atm>Avisar sobre un cajero</button>',
+  cajero:'Que no haya avisos no significa que no funcionen. Los avisos son de personas, sin verificar. Vencen a las 6 horas. <button class="btn sm" type="button" data-atm>Avisar sobre un cajero</button>',
   inundacion:'No entres a zonas inundadas salvo para evacuar.',
   corte:'Nunca cruces una calle, ruta o puente con agua encima.',
   animales:'No entres solo al agua por un animal. Podés ofrecer alimento u hogar temporal <a href="#puedo">acá</a>.'
@@ -637,15 +638,15 @@ function comForm(){
     '<div class="row2"><div><label class="l" for="cDep">Departamento</label><select class="in" id="cDep" name="departamento">' + depOpts(S.depto, 'Elegí') + '</select></div>' +
     '<div><label class="l" for="cCity">Ciudad</label><input class="in" id="cCity" name="ciudad" maxlength="60"></div></div>' +
     '<div class="row2"><div><label class="l" for="cNom">Nombre o apodo</label><input class="in" id="cNom" name="nombre" maxlength="40"></div>' +
-    '<div><label class="l" for="cTel">Teléfono</label><input class="in" id="cTel" name="contacto" type="tel" maxlength="20" inputmode="tel"></div></div>' +
-    '<label class="cons"><input type="checkbox" name="mostrar"><span>Mostrar mi teléfono</span></label>' +
+    '<div><label class="l" for="cTel">Teléfono <span class="hint">· opcional</span></label><input class="in" id="cTel" name="contacto" type="tel" maxlength="20" inputmode="tel"></div></div>' +
+    '<label class="cons"><input type="checkbox" name="mostrar"><span>Publicar mi teléfono en el aviso</span></label>' +
     '<input class="hp" tabindex="-1" autocomplete="off" name="web" aria-hidden="true">' +
     '<p class="mut" id="errC" role="alert"></p><button class="btn pri" type="submit">Publicar aviso</button></form>');
   $('#fC').addEventListener('submit', (ev) => {
     ev.preventDefault(); const fd = new FormData(ev.target), e = $('#errC'), g = (k) => String(fd.get(k) || '').trim();
     if(g('texto').length < 10){ e.textContent = 'Contá un poco más: qué es y dónde queda.'; return; }
     if(!g('departamento') || !g('ciudad')){ e.textContent = 'Elegí el departamento y escribí la ciudad.'; return; }
-    if(g('contacto').replace(/\D/g, '').length < 6){ e.textContent = 'Escribí tu teléfono. No se muestra si no lo marcás.'; return; }
+    if(fd.get('mostrar') && g('contacto').replace(/\D/g, '').length < 6){ e.textContent = 'Para publicar tu teléfono, escribilo.'; return; }
     const r = {tipo:'comunidad', clase:g('clase'), texto:g('texto'), departamento:g('departamento'), ciudad:g('ciudad'), nombre:g('nombre'), contacto:g('contacto'), mostrar_contacto:!!fd.get('mostrar'), web:g('web')};
     if(!LIVE){ say('No se publicó', '<p>Esta versión de prueba todavía no está conectada a la base de datos.</p>'); return; }
     if(!navigator.onLine){ e.textContent = 'No hay conexión. Probá de nuevo cuando vuelva la señal.'; return; }
@@ -690,7 +691,7 @@ function renderDep(){
   $('#depSum').innerHTML = [
     ['inundacion', n((p) => p.cat === 'inundacion'), 'zonas inundadas'],
     ['corte', n((p) => p.cat === 'corte'), 'rutas y calles cortadas'],
-    ['cajero', n((p) => p.cat === 'cajero' && p.operativo === 'si' && !isOld(p.verificado, 6)), 'cajeros que funcionan'],
+    ['cajero', n((p) => p.cat === 'cajero' && p.operativo === 'si' && !isOld(p.verificado, 6)) || '?', 'cajeros: avisá si uno funciona'],
     ['', n((p) => ayuda.indexOf(p.cat) > -1), 'lugares de ayuda']
   ].map((r) => '<button type="button" data-cat="' + r[0] + '"><b>' + r[1] + '</b>' + r[2] + '</button>').join('');
   $('#avScope').textContent = S.depto ? 'Avisos de ' + S.depto + ' y de todo el país.' : 'Avisos de todo el país.';

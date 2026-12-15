@@ -411,7 +411,7 @@ begin
   if v_tipo is null or v_tipo not in ('pedido','oferta','reporte','comunidad') then
     return json_build_object('ok', false, 'error', 'tipo');
   end if;
-  if v_tipo <> 'reporte' and length(v_digitos) < 6 then
+  if v_tipo not in ('reporte','comunidad') and length(v_digitos) < 6 then
     return json_build_object('ok', false, 'error', 'contacto');
   end if;
 
