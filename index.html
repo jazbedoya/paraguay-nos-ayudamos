@@ -145,6 +145,11 @@ button,input,select,textarea{font:inherit;color:inherit}
   <div class="card news" id="news"></div>
   <button class="btn hide" type="button" id="newsMore" style="width:100%;margin-top:8px">Ver más noticias</button>
 
+  <div class="sec"><h3>Avisos de la comunidad</h3><button class="btn sm" type="button" data-com>Publicar un aviso</button></div>
+  <p class="mut">Los escriben personas como vos: un lugar de ayuda que falta en la app, una calle cortada, un dato útil. Nadie los verificó. Se borran solos a las 48 horas.</p>
+  <div class="av" id="com"></div>
+  <button class="btn hide" type="button" id="comMore" style="width:100%;margin-top:8px">Ver más avisos</button>
+
   <div class="sec"><h3>Situación hoy</h3><a href="#info" data-g="g-ver" class="mut">Cómo verificamos</a></div>
   <p class="mut" id="avScope"></p>
   <div class="av" id="avisos"></div>
@@ -611,6 +616,41 @@ function renderOfertas(){
       '<button class="btn sm" type="button" data-rep="oferta:' + esc(o.id) + '">Reportar</button></div></article>';
   }).join('') || '<div class="card empty"><b>Todavía no hay ofertas publicadas' + (S.depto ? ' en ' + esc(S.depto) : '') + '.</b><p>Si podés ayudar, publicá la tuya.</p><a class="btn" href="#puedo">Puedo ayudar</a></div>';
 }
+const COMT = {lugar:'Lugar de ayuda', aviso:'Aviso útil', app:'Sobre la app'};
+let COM_N = 4;
+function renderCom(){
+  const L = (DATA.comunidad || []).filter((c) => !S.depto || c.departamento === S.depto);
+  $('#com').innerHTML = L.slice(0, COM_N).map((c) => {
+    const w = telWa(c.contacto);
+    return '<article class="card"><div class="meta"><span class="bd reporte">Reporte ciudadano</span><span>' + esc(COMT[c.tipo] || 'Aviso') + ' · ' + esc(newsWhen(c.fecha)) + '</span></div>' +
+      '<p style="margin:8px 0 6px;overflow-wrap:anywhere">' + esc(c.texto) + '</p><div class="meta">' + esc([c.nombre || 'Sin nombre', c.ciudad, c.departamento].filter(Boolean).join(' · ')) + '</div>' +
+      '<div class="acts">' + (w ? '<a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/' + w + '">WhatsApp</a>' : '') + '<button class="btn sm" type="button" data-rep="aviso:' + esc(c.id) + '">Reportar</button></div></article>';
+  }).join('') || '<p class="mut">Todavía no hay avisos' + (S.depto ? ' en ' + esc(S.depto) : '') + '. Si sabés de un lugar de ayuda que no está en la app, publicalo.</p>';
+  $('#comMore').classList.toggle('hide', L.length <= COM_N);
+}
+function comForm(){
+  say('Publicar un aviso', '<p class="mut">Solo ayuda y avisos de la emergencia. Se publica al instante, con tu ciudad, como reporte ciudadano y bajo tu responsabilidad. No se permiten enlaces, ventas ni pedidos de dinero.</p><form id="fC" novalidate>' +
+    '<div><label class="l" for="cTipo">¿Qué querés avisar?</label><select class="in" id="cTipo" name="clase"><option value="lugar">Un lugar de ayuda que no está en la app</option><option value="aviso">Un aviso útil (calle, cajero, refugio, agua)</option><option value="app">Algo sobre la app</option></select></div>' +
+    '<div><label class="l" for="cTxt">Tu aviso <span class="hint">· hasta 300 letras</span></label><textarea class="in" id="cTxt" name="texto" maxlength="300" placeholder="Qué es, dónde queda y en qué horario"></textarea></div>' +
+    '<div class="row2"><div><label class="l" for="cDep">Departamento</label><select class="in" id="cDep" name="departamento">' + depOpts(S.depto, 'Elegí') + '</select></div>' +
+    '<div><label class="l" for="cCity">Ciudad</label><input class="in" id="cCity" name="ciudad" maxlength="60"></div></div>' +
+    '<div class="row2"><div><label class="l" for="cNom">Nombre o apodo</label><input class="in" id="cNom" name="nombre" maxlength="40"></div>' +
+    '<div><label class="l" for="cTel">Teléfono</label><input class="in" id="cTel" name="contacto" type="tel" maxlength="20" inputmode="tel"></div></div>' +
+    '<label class="cons"><input type="checkbox" name="mostrar"><span>Mostrar mi teléfono en el aviso. Si no lo marcás, no se publica: solo sirve para evitar abusos.</span></label>' +
+    '<input class="hp" tabindex="-1" autocomplete="off" name="web" aria-hidden="true">' +
+    '<p class="mut" id="errC" role="alert"></p><button class="btn pri" type="submit">Publicar aviso</button></form>');
+  $('#fC').addEventListener('submit', (ev) => {
+    ev.preventDefault(); const fd = new FormData(ev.target), e = $('#errC'), g = (k) => String(fd.get(k) || '').trim();
+    if(g('texto').length < 10){ e.textContent = 'Contá un poco más: qué es y dónde queda.'; return; }
+    if(!g('departamento') || !g('ciudad')){ e.textContent = 'Elegí el departamento y escribí la ciudad.'; return; }
+    if(g('contacto').replace(/\D/g, '').length < 6){ e.textContent = 'Escribí tu teléfono. No se muestra si no lo marcás.'; return; }
+    const r = {tipo:'comunidad', clase:g('clase'), texto:g('texto'), departamento:g('departamento'), ciudad:g('ciudad'), nombre:g('nombre'), contacto:g('contacto'), mostrar_contacto:!!fd.get('mostrar'), web:g('web')};
+    if(!LIVE){ say('No se publicó', '<p>Esta versión de prueba todavía no está conectada a la base de datos.</p>'); return; }
+    if(!navigator.onLine){ e.textContent = 'No hay conexión. Probá de nuevo cuando vuelva la señal.'; return; }
+    send(r).then((j) => { if(j && j.ok){ say('Publicado', '<p>Tu aviso ya está en la app. Se borra solo a las 48 horas. Si incluye enlaces o pedidos de dinero, no se muestra.</p>'); refresh(false); } else e.textContent = errMsg(j); })
+      .catch(() => { e.textContent = 'No se pudo enviar. Probá de nuevo.'; });
+  });
+}
 function renderQuick(){
   $('#quick').innerHTML = Object.keys(SHORT).map((k) => '<button type="button" data-cat="' + k + '"><i style="background:' + CATS[k].c + '"></i>' + esc(SHORT[k]) + '</button>').join('') +
     '<button type="button" data-g="g-agua"><i style="background:var(--blue)"></i>Guías</button>';
@@ -779,7 +819,7 @@ function send(payload){
   const req = fetch(CONFIG.SUPABASE_URL + '/rest/v1/rpc/enviar_formulario', {method:'POST', headers:sbHeaders(), body:JSON.stringify({datos:payload})});
   return req.then((r) => { if(r.status >= 500) throw new Error('servidor'); return r.json(); });
 }
-const ERR = {limite:'Ya recibimos varios envíos de este teléfono. Esperá 10 minutos. Si es urgente, llamá al 911, 132 o 141.', contacto:'Revisá el teléfono o WhatsApp.', tipo:'No se pudo guardar. Actualizá la app y probá de nuevo.'};
+const ERR = {limite:'Ya recibimos varios envíos de este teléfono. Esperá 10 minutos. Si es urgente, llamá al 911, 132 o 141.', contacto:'Revisá el teléfono o WhatsApp.', tipo:'No se pudo guardar. Actualizá la app y probá de nuevo.', aviso:'Revisá el aviso: elegí el departamento, escribí la ciudad y al menos 10 letras.'};
 const errMsg = (j) => ERR[j && j.error] || 'No se pudo guardar. Probá de nuevo en unos minutos.';
 function flush(){
   if(!LIVE || !navigator.onLine) return;
@@ -833,7 +873,8 @@ function submitForm(form, kind, err, done){
 function say(title, html){ $('#mT').textContent = title; $('#mB').innerHTML = html + '<p><button class="btn" type="button" data-close>Cerrar</button></p>'; $('#modal').classList.remove('hide'); }
 function report(id){
   const of = /^oferta:/.test(id) ? (DATA.ofertas || []).find((x) => 'oferta:' + x.id === id) : null;
-  const p = of ? {id:id, nombre:'Oferta de ' + (of.nombre || 'voluntario') + ': ' + of.ofrece} : DATA.puntos.find((x) => x.id === id);
+  const av = /^aviso:/.test(id) ? (DATA.comunidad || []).find((x) => 'aviso:' + x.id === id) : null;
+  const p = av ? {id:id, nombre:'Aviso: ' + String(av.texto).slice(0, 80)} : of ? {id:id, nombre:'Oferta de ' + (of.nombre || 'voluntario') + ': ' + of.ofrece} : DATA.puntos.find((x) => x.id === id);
   say('Reportar un error', '<p class="mut">' + (p ? esc(p.nombre) : 'Información de la app') + '</p><form id="fR" novalidate><div><label class="l" for="rMot">¿Qué está mal?</label><select class="in" id="rMot" name="motivo"><option>Está cerrado o no funciona</option><option>La dirección está mal</option><option>El horario está mal</option><option>Ya no tiene lo que dice</option><option>Otro</option></select></div><div><label class="l" for="rTxt">Contanos más <span class="hint">· opcional</span></label><textarea class="in" id="rTxt" name="texto" maxlength="300"></textarea></div><div><label class="l" for="rTel">Tu contacto <span class="hint">· opcional</span></label><input class="in" id="rTel" name="contacto" maxlength="20" inputmode="tel"></div><button class="btn pri" type="submit">Enviar reporte</button></form>');
   $('#fR').addEventListener('submit', (ev) => {
     ev.preventDefault(); const fd = new FormData(ev.target);
@@ -875,12 +916,13 @@ function route(){
   $('#back').classList.toggle('hide', v === 'inicio');
   if(v === 'mapa' && F.view === 'mapa') drawMap();
 }
-function renderAll(){ if(deptoList().indexOf(S.depto) < 0) S.depto = ''; renderDep(); renderFresh(); renderNews(); renderOfertas(); renderAvisos(); renderQuick(); renderChips(); renderList(); renderCanales(); renderDonar(); }
+function renderAll(){ if(deptoList().indexOf(S.depto) < 0) S.depto = ''; renderDep(); renderFresh(); renderNews(); renderOfertas(); renderCom(); renderAvisos(); renderQuick(); renderChips(); renderList(); renderCanales(); renderDonar(); }
 
 document.addEventListener('click', (ev) => {
-  const t = ev.target.closest('[data-cat],[data-f],[data-rep],[data-sg],[data-g],[data-close],[data-reset],[data-atm],[data-go-of]');
+  const t = ev.target.closest('[data-cat],[data-f],[data-rep],[data-sg],[data-g],[data-close],[data-reset],[data-atm],[data-go-of],[data-com]');
   if(!t) return;
   if(t.dataset.atm !== undefined){ atmReport(); return; }
+  if(t.dataset.com !== undefined){ comForm(); return; }
   if(t.dataset.goOf !== undefined){ location.hash = '#necesito'; setTimeout(() => $('#ofSec').scrollIntoView({block:'start'}), 80); return; }
   if(t.dataset.cat !== undefined){ ev.preventDefault(); F.cat = t.dataset.cat; renderChips(); renderList(); location.hash = '#mapa'; route(); }
   else if(t.dataset.f !== undefined){ F.cat = t.dataset.f; renderChips(); renderList(); }
@@ -912,6 +954,7 @@ $('#back').addEventListener('click', () => {
   if(NAV > 0){ NAV -= 2; history.back(); } else location.hash = '#inicio';
 });
 $('#refresh').addEventListener('click', () => refresh(true));
+$('#comMore').addEventListener('click', () => { COM_N += 10; renderCom(); });
 $('#newsMore').addEventListener('click', () => { NEWS_N += 10; renderNews(); });
 /* Como un diario: se actualiza solo cada 5 minutos mientras la app está a la vista, y al volver a ella. */
 const EVERY = 5 * 60 * 1000;

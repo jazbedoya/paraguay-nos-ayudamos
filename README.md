@@ -43,12 +43,19 @@ Pesa unos 105 KB (cerca de 28 KB comprimida), funciona sin conexión una vez abi
 La app está pensada para andar sola:
 
 - **Ofertas de ayuda:** se publican al instante con la autorización de quien ofrece y bajo su responsabilidad. Tienen que llevar nombre y ciudad. No se publican si traen enlaces o palabras típicas de estafas, se quitan solas a los 14 días y se ocultan solas con 3 reportes.
+- **Avisos de la comunidad:** cualquiera publica un aviso corto (un lugar de ayuda que falta, un dato útil, algo sobre la app) con su ciudad. Sale como "reporte ciudadano", sin correo y sin teléfono salvo que la persona lo elija; vence a las 48 horas y se oculta con 3 reportes. No hay respuestas ni hilos.
 - **Quien necesita ayuda no deja datos:** ve la lista y elige a quién escribir.
 - **Cajeros:** cada aviso se publica como "reporte ciudadano" y vence a las 6 horas.
 - **Noticias:** las carga la tarea automática, con enlace a la fuente.
 - Hay un límite de 5 envíos por teléfono cada 10 minutos.
 
 El panel `admin.html` es opcional: sirve para ocultar algo a mano o corregir un dato. Los pasos 1 y 2 de abajo solo hacen falta si lo vas a usar.
+
+## Publicar en 2 minutos, sin GitHub
+
+1. Entrá a [app.netlify.com/drop](https://app.netlify.com/drop) (o a Cloudflare Pages > Create > Upload assets).
+2. Arrastrá la carpeta descomprimida de este proyecto.
+3. Te da un enlace público: esa es la app, ya conectada a la base de datos.
 
 ## Pasos para lanzar
 

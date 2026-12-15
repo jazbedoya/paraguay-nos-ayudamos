@@ -96,6 +96,7 @@ const T = {
   pedidos:  {n:'Pedidos',  priv:true, dep:'departamento', order:'recibido', title:(r) => r.necesidades || 'Pedido', show:['departamento','ciudad','barrio','personas','nombre','contacto','comentario'], edit:['estado_gestion','derivado_a','responsable','notas']},
   ofertas:  {n:'Ofertas',  priv:true, dep:'departamento', order:'recibido', title:(r) => r.ofrece || 'Oferta', show:['departamento','ciudad','detalle','disponibilidad','nombre','contacto','comentario'], edit:['publicado','estado_gestion','derivado_a','responsable','notas']},
   reportes: {n:'Reportes', priv:true, dep:'departamento', order:'recibido', title:(r) => (r.motivo || 'Reporte') + (r.punto_nombre ? ' · ' + r.punto_nombre : ''), show:['departamento','texto','contacto','punto_id'], edit:['estado_gestion','responsable','notas']},
+  comunidad:{n:'Comunidad', dep:'departamento', order:'recibido', title:(r) => r.texto, show:['tipo','departamento','ciudad','nombre','contacto','recibido'], edit:['publicado']},
   puntos:   {n:'Lugares',  dep:'departamentos', order:'actualizado', verify:true, title:(r) => r.nombre, show:['cat','departamentos','ciudad','direccion','estado','operativo','verificado','verificado_por'], edit:['publicado','cat','nombre','departamentos','ciudad','zona','direccion','lat','lng','horario','telefono','estado','operativo','detalle','fuente','fuente_url','notas_internas']},
   avisos:   {n:'Avisos',   dep:'departamentos', order:'orden', asc:true, verify:true, title:(r) => r.titulo, show:['departamentos','estado','fecha','fuente'], edit:['publicado','titulo','texto','departamentos','estado','fuente','fuente_url','orden']},
   canales:  {n:'Canales',  dep:'departamentos', order:'orden', asc:true, title:(r) => r.nombre, show:['grupo','departamentos','tel','url'], edit:['publicado','grupo','nombre','detalle','departamentos','tel','url','fuente','orden']},
@@ -115,7 +116,7 @@ function tabs(){
   const priv = T[TAB].priv;
   $('#fEst').innerHTML = priv ? '<option value="activos">Abiertos</option><option value="">Todos</option>' + ENUM.estado_gestion.map((e) => '<option>' + e + '</option>').join('')
                               : '<option value="">Todos</option><option value="pub">Publicados</option><option value="nopub">Ocultos</option>';
-  $('#nuevo').classList.toggle('hide', !!priv || !!T[TAB].fixed);
+  $('#nuevo').classList.toggle('hide', !!priv || !!T[TAB].fixed || TAB === 'comunidad');
   $('#fDep').innerHTML = '<option value="">Todos los departamentos</option>' + DEPTOS.map((d) => '<option>' + esc(d) + '</option>').join('');
   $('#fDep').classList.toggle('hide', !T[TAB].dep);
 }

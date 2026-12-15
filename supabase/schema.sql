@@ -162,6 +162,22 @@ alter table public.ofertas drop constraint if exists ofertas_publicado_con_permi
 alter table public.ofertas add constraint ofertas_publicado_con_permiso check (not publicado or publicar);
 create index if not exists ofertas_pub_idx on public.ofertas (recibido desc) where publicado;
 
+-- Avisos de la comunidad: tablón corto, sin respuestas. Se publican solos como "reporte ciudadano",
+-- vencen a las 48 horas y se ocultan con 3 reportes. El teléfono se muestra solo si la persona lo elige.
+create table if not exists public.comunidad (
+  id               text primary key,
+  recibido         timestamptz not null default now(),
+  publicado        boolean not null default false,
+  tipo             text not null check (tipo in ('lugar','aviso','app')),
+  texto            text not null check (length(texto) between 10 and 300),
+  nombre           text not null default '',
+  ciudad           text not null default '',
+  departamento     text not null default '',
+  contacto         text not null default '',
+  mostrar_contacto boolean not null default false
+);
+create index if not exists comunidad_pub_idx on public.comunidad (recibido desc) where publicado;
+
 create table if not exists public.reportes (
   id             text primary key,
   recibido       timestamptz not null default now(),
@@ -269,6 +285,16 @@ begin
   end loop;
 end $$;
 
+alter table public.comunidad enable row level security;
+revoke all on public.comunidad from anon, authenticated;
+grant select, update, delete on public.comunidad to authenticated;
+drop policy if exists mod_select on public.comunidad;
+drop policy if exists mod_update on public.comunidad;
+drop policy if exists admin_delete on public.comunidad;
+create policy mod_select on public.comunidad for select to authenticated using ((select public.es_moderador()));
+create policy mod_update on public.comunidad for update to authenticated using ((select public.es_moderador())) with check ((select public.es_moderador()));
+create policy admin_delete on public.comunidad for delete to authenticated using ((select public.es_moderador('admin')));
+
 drop policy if exists ver_propio on public.moderadores;
 create policy ver_propio on public.moderadores for select to authenticated
   using (email = lower(coalesce((select auth.jwt()) ->> 'email', '')) or (select public.es_moderador('admin')));
@@ -333,6 +359,11 @@ returns json language sql stable security definer set search_path = public as $$
       from (select * from public.ofertas
             where publicar and publicado and estado_gestion not in ('resuelto','descartado') and recibido > now() - interval '14 days'
             order by recibido desc limit 200) o), '[]'::json),
+    'comunidad', coalesce((
+      select json_agg(json_build_object('id', id, 'tipo', tipo, 'texto', texto, 'nombre', nombre, 'ciudad', ciudad,
+                                        'departamento', departamento, 'contacto', case when mostrar_contacto then contacto else '' end,
+                                        'fecha', to_char(recibido at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"')) order by recibido desc)
+      from (select * from public.comunidad where publicado and recibido > now() - interval '48 hours' order by recibido desc limit 100) c), '[]'::json),
     'deptos', coalesce((
       select json_agg(json_build_object('nombre', nombre, 'emergencia', emergencia, 'nota', nota, 'fuente_url', fuente_url) order by nombre)
       from public.departamentos), '[]'::json),
@@ -377,7 +408,7 @@ begin
   if coalesce(datos ->> 'web', '') <> '' then
     return json_build_object('ok', true, 'id', 'OK');      -- campo trampa: un bot, no se guarda
   end if;
-  if v_tipo is null or v_tipo not in ('pedido','oferta','reporte') then
+  if v_tipo is null or v_tipo not in ('pedido','oferta','reporte','comunidad') then
     return json_build_object('ok', false, 'error', 'tipo');
   end if;
   if v_tipo <> 'reporte' and length(v_digitos) < 6 then
@@ -414,6 +445,16 @@ begin
     update public.ofertas o set publicado = true
      where o.id = v_id and o.publicar and o.nombre <> '' and o.ciudad <> ''
        and (o.ofrece || ' ' || o.detalle || ' ' || o.nombre || ' ' || o.ciudad) !~* '(https?:|www\.|\.com|\.net|\.py/|t\.me|pr[eé]stamo|cr[eé]dito|inversi[oó]n|cripto|bitcoin|gan[aá] dinero|casino|apuesta)';
+  elsif v_tipo = 'comunidad' then
+    if (datos ->> 'clase') is null or (datos ->> 'clase') not in ('lugar','aviso','app')
+       or length(public.texto(datos ->> 'texto', 300)) < 10 or public.texto(datos ->> 'ciudad', 60) = '' or v_depto = '' then
+      return json_build_object('ok', false, 'error', 'aviso');
+    end if;
+    insert into public.comunidad (id, tipo, texto, nombre, ciudad, departamento, contacto, mostrar_contacto, publicado)
+    values (v_id, datos ->> 'clase', public.texto(datos ->> 'texto', 300), public.texto(datos ->> 'nombre', 40),
+            public.texto(datos ->> 'ciudad', 60), v_depto, v_contacto, coalesce(datos ->> 'mostrar_contacto', '') = 'true',
+            (public.texto(datos ->> 'texto', 300) || ' ' || public.texto(datos ->> 'nombre', 40) || ' ' || public.texto(datos ->> 'ciudad', 60))
+              !~* '(https?:|www\.|\.com|\.net|\.py/|t\.me|pr[eé]stamo|cr[eé]dito|inversi[oó]n|cripto|bitcoin|gan[aá] dinero|casino|apuesta|transfer[ií]|dep[oó]sit[aáeo]|giro)');
   else
     insert into public.reportes (id, departamento, punto_id, punto_nombre, motivo, texto, contacto)
     values (v_id, v_depto, public.texto(datos ->> 'punto_id', 40), public.texto(datos ->> 'punto_nombre', 160),
@@ -425,6 +466,11 @@ begin
          and (select count(*) from public.reportes r where r.punto_id = datos ->> 'punto_id') >= 3;
     end if;
     -- Aviso de cajero: se publica al instante como "reporte ciudadano" y vence a las 6 horas.
+    if (datos ->> 'punto_id') like 'aviso:%' then
+      update public.comunidad c set publicado = false
+       where 'aviso:' || c.id = datos ->> 'punto_id'
+         and (select count(*) from public.reportes r where r.punto_id = datos ->> 'punto_id') >= 3;
+    end if;
     if (datos ->> 'punto_id') = 'cajero' and v_depto <> '' and length(public.texto(datos ->> 'punto_nombre', 160)) >= 3 then
       insert into public.puntos (id, publicado, cat, nombre, estado, operativo, detalle, fuente, verificado, verificado_por, departamentos)
       values ('k-' || lower(substr(v_id, 3)), true, 'cajero', public.texto(datos ->> 'punto_nombre', 160), 'reporte',
@@ -464,6 +510,7 @@ begin
   delete from public.pedidos  where resuelto_en < now() - interval '30 days'; get diagnostics k = row_count; n := n + k;
   delete from public.ofertas  where resuelto_en < now() - interval '30 days'; get diagnostics k = row_count; n := n + k;
   delete from public.reportes where resuelto_en < now() - interval '30 days'; get diagnostics k = row_count; n := n + k;
+  delete from public.comunidad where recibido < now() - interval '30 days';
   delete from public.limites  where desde < now() - interval '1 day';
   return n;
 end $$;
